@@ -1,9 +1,28 @@
 ﻿<Application x:Class="AntennaControlUnit.App"
              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:system="clr-namespace:System;assembly=System.Runtime"
+             xmlns:materialDesign="http://materialdesigninxaml.net/winfx/xaml/themes"
              xmlns:local="clr-namespace:AntennaControlUnit"
              StartupUri="MainWindow.xaml">
     <Application.Resources>
-         
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <materialDesign:BundledTheme BaseTheme="Light" PrimaryColor="Teal" SecondaryColor="Lime" />
+                <ResourceDictionary Source="pack://application:,,,/MaterialDesignThemes.Wpf;component/Themes/MaterialDesign3.Defaults.xaml" />
+                <ResourceDictionary Source="pack://application:,,,/MaterialDesignColors;component/Themes/Recommended/Primary/MaterialDesignColor.Teal.xaml" />
+                <ResourceDictionary Source="pack://application:,,,/MaterialDesignColors;component/Themes/Recommended/Secondary/MaterialDesignColor.Lime.xaml" />
+                <ResourceDictionary Source="pack://application:,,,/MaterialDesignColors;component/Themes/MaterialDesignColor.Red.Named.xaml" />
+                <ResourceDictionary Source="pack://application:,,,/MaterialDesignColors;component/Themes/MaterialDesignColor.Yellow.Named.xaml" />
+                <ResourceDictionary Source="/MwCommonTools;component/Themes/Generic.xaml" />
+                <ResourceDictionary Source="pack://application:,,,/AntennaControlUnit;component/Styles/AppResources.xaml" />
+                <ResourceDictionary Source="pack://application:,,,/AntennaControlUnit;component/Styles/OverrideResources.xaml" />
+            </ResourceDictionary.MergedDictionaries>
+            <system:String x:Key="AppName">AntennaControlUnit</system:String>
+            <system:String x:Key="WindowTitle">Antenna Control Unit</system:String>
+            <system:String x:Key="PreferenceWindowTitle">環境設定</system:String>
+            <FontFamily x:Key="DefaultFontFamily">Meiryo</FontFamily>
+            <system:Double x:Key="DefaultFontSize">14</system:Double>
+        </ResourceDictionary>
     </Application.Resources>
 </Application>

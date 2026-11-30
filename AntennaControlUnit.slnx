@@ -1,3 +1,8 @@
 <Solution>
+  <Folder Name="/ソリューション項目/" />
+  <Folder Name="/ソリューション項目/Docs/">
+    <File Path="Directory.Build.props" />
+  </Folder>
   <Project Path="AntennaControlUnit/AntennaControlUnit.csproj" />
+  <Project Path="submodules/MwCommonTools/MwCommonTools/MwCommonTools.csproj" />
 </Solution>

@@ -1,0 +1,3 @@
+[submodule "submodules/MwCommonTools"]
+	path = submodules/MwCommonTools
+	url = git@github.com:ooishi1976/MwCommonTools.git

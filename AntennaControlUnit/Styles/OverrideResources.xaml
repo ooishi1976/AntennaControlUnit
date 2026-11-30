@@ -1,0 +1,29 @@
+﻿<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:system="clr-namespace:System;assembly=System.Runtime">
+    <FontFamily x:Key="MessageDialogFontFamily">Meiryo</FontFamily>
+    <system:Double x:Key="MessageDialogFontSize">14</system:Double>
+    <Color x:Key="MessageDialogPanelColor">Transparent</Color>
+    <Style x:Key="MessageDialogButtonStyle" TargetType="Button">
+        <Setter Property="FontFamily" Value="{DynamicResource MessageDialogFontFamily}" />
+        <Setter Property="FontSize" Value="{DynamicResource MessageDialogFontSize}" />
+        <Setter Property="HorizontalContentAlignment" Value="Center" />
+        <Setter Property="VerticalContentAlignment" Value="Center" />
+        <Setter Property="MinWidth" Value="100" />
+        <Setter Property="Height" Value="28" />
+        <Setter Property="Margin" Value="3, 3, 5, 3" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="Button">
+                    <Border Background="{TemplateBinding Background}"
+                                BorderBrush="{TemplateBinding BorderBrush}"
+                                BorderThickness="{TemplateBinding BorderThickness}"
+                                CornerRadius="3">
+                        <ContentPresenter HorizontalAlignment="Center"
+                                          VerticalAlignment="Center"/>
+                    </Border>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+</ResourceDictionary>
