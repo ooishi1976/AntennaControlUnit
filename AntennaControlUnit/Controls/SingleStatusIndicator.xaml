@@ -1,0 +1,52 @@
+<UserControl x:Class="AntennaControlUnit.Controls.SingleStatusIndicator"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:local="clr-namespace:AntennaControlUnit.Controls"
+             mc:Ignorable="d"
+             x:Name="root"
+             d:DesignHeight="90" d:DesignWidth="180">
+    <UserControl.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="/AntennaControlUnit;component/Styles/AppResources.xaml" />
+            </ResourceDictionary.MergedDictionaries>
+        </ResourceDictionary>
+    </UserControl.Resources>
+
+    <Border BorderBrush="{Binding HeaderBackground, ElementName=root, TargetNullValue={StaticResource GroupBgColor}}"
+            BorderThickness="1"
+            Padding="0"
+            CornerRadius="{StaticResource StatusLabelOuterCornerRadius}">
+        <Grid>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <RowDefinition />
+            </Grid.RowDefinitions>
+
+            <Border Grid.Row="0"
+                    Background="{Binding HeaderBackground, ElementName=root, TargetNullValue={StaticResource GroupBgColor}}"
+                    CornerRadius="{StaticResource StatusLabelHeaderCornerRadius}">
+                <Label Foreground="{Binding HeaderForeground, ElementName=root, TargetNullValue={StaticResource GroupColor}}"
+                       Margin="0"
+                       Padding="0"
+                       HorizontalContentAlignment="Center">
+                    <Label.Content>
+                        <TextBlock Text="{Binding Header, ElementName=root}" Style="{StaticResource BodyTextBlock}" />
+                    </Label.Content>
+                </Label>
+            </Border>
+
+            <!-- 2行目そのものをランプとして塗る(枠は付けない) -->
+            <Border Grid.Row="1"
+                    Background="{Binding LampBackground, ElementName=root}"
+                    CornerRadius="{StaticResource StatusLabelFooterCornerRadius}">
+                <ContentPresenter Margin="6"
+                                  HorizontalAlignment="Center"
+                                  VerticalAlignment="Center"
+                                  Content="{Binding DisplayContent, ElementName=root}" />
+            </Border>
+        </Grid>
+    </Border>
+</UserControl>

@@ -7,19 +7,27 @@
 
     <SolidColorBrush x:Key="TextBoxBgColor" Color="LightGray" Opacity="0.5"/>
 
+    <Style x:Key="CaptionTextBlock" TargetType="TextBlock">
+        <Setter Property="VerticalAlignment" Value="Center"/>
+        <Setter Property="Margin" Value="4, 0"/>
+    </Style>
+    
     <Style x:Key="CaptionLabel" TargetType="Label" BasedOn="{StaticResource CommonLabel}">
         <Setter Property="VerticalAlignment" Value="Center" />
         <Setter Property="VerticalContentAlignment" Value="Center" />
         <Setter Property="Margin" Value="0, 0, 0, 0" />
         <Setter Property="Padding" Value="3, 0, 3, 0" />
-        <Setter Property="FontSize" Value="16" />
+        <Setter Property="FontSize" Value="{StaticResource CaptionFontSize}" />
     </Style>
+    
     <Style x:Key="SubCaptionLabel" TargetType="Label" BasedOn="{StaticResource CommonLabel}">
         <Setter Property="VerticalAlignment" Value="Bottom" />
         <Setter Property="VerticalContentAlignment" Value="Bottom" />
         <Setter Property="Margin" Value="0, 0, 0, 0" />
         <Setter Property="Padding" Value="3, 0, 0, 0" />
+        <Setter Property="FontSize" Value="{StaticResource CaptionFontSize}" />
     </Style>
+    
     <Style x:Key="UnitLabel" TargetType="Label" BasedOn="{StaticResource CommonLabel}">
         <Setter Property="VerticalAlignment" Value="Bottom" />
         <Setter Property="VerticalContentAlignment" Value="Bottom" />
@@ -33,11 +41,11 @@
         <Setter Property="Margin" Value="3, 3" />
         <Setter Property="materialDesign:ValidationAssist.Suppress" Value="True" />
     </Style>
-    <Style x:Key="NoteTextBlock" TargetType="TextBlock" BasedOn="{StaticResource BodyNoticeTextBlock}">
+    
+    <Style x:Key="ErrorNoticeTextBlock" TargetType="TextBlock" BasedOn="{StaticResource BodyNoticeTextBlock}">
         <Setter Property="Margin" Value="4, -3, 0, 3" />
         <Setter Property="Foreground" Value="{StaticResource NoteFgColor}" />
     </Style>
-    <!-- Style TargetType="TextBlock" BasedOn="{StaticResource NoteTextBlock}"/-->
 
     <!-- NumericUpDown風定義 (S)-->
     <Style TargetType="TextBox" BasedOn="{StaticResource NormalTextBox}">

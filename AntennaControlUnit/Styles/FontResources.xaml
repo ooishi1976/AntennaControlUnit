@@ -1,0 +1,17 @@
+﻿<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:system="clr-namespace:System;assembly=System.Runtime">
+    <FontFamily x:Key="DefaultFontFamily">Meiryo</FontFamily>
+    <system:Double x:Key="DefaultFontSize">12</system:Double>
+
+    <FontFamily x:Key="MessageDialogFontFamily">Meiryo</FontFamily>
+    <system:Double x:Key="MessageDialogFontSize">12</system:Double>
+
+    <system:Double x:Key="GroupHeaderFontSize">12</system:Double>
+    <system:Double x:Key="CaptionFontSize">12</system:Double>
+    <system:Double x:Key="NoticeFontSize">12</system:Double>
+    <system:Double x:Key="BodyFontSize">12</system:Double>
+    <system:Double x:Key="OptionMenuFontSize">18</system:Double>
+
+    <system:Double x:Key="CommonButtonFontSize">12</system:Double>
+</ResourceDictionary>

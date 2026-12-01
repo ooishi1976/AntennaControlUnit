@@ -1,11 +1,11 @@
-﻿<Application x:Class="AntennaControlUnit.App"
+﻿<local:AppBase x:Class="AntennaControlUnit.App"
              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:system="clr-namespace:System;assembly=System.Runtime"
              xmlns:materialDesign="http://materialdesigninxaml.net/winfx/xaml/themes"
              xmlns:local="clr-namespace:AntennaControlUnit"
-             StartupUri="MainWindow.xaml">
-    <Application.Resources>
+             Startup="Application_Startup" Exit="Application_Exit">
+    <local:AppBase.Resources>
         <ResourceDictionary>
             <ResourceDictionary.MergedDictionaries>
                 <materialDesign:BundledTheme BaseTheme="Light" PrimaryColor="Teal" SecondaryColor="Lime" />
@@ -21,8 +21,6 @@
             <system:String x:Key="AppName">AntennaControlUnit</system:String>
             <system:String x:Key="WindowTitle">Antenna Control Unit</system:String>
             <system:String x:Key="PreferenceWindowTitle">環境設定</system:String>
-            <FontFamily x:Key="DefaultFontFamily">Meiryo</FontFamily>
-            <system:Double x:Key="DefaultFontSize">14</system:Double>
         </ResourceDictionary>
-    </Application.Resources>
-</Application>
+    </local:AppBase.Resources>
+</local:AppBase>

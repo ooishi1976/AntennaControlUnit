@@ -1,4 +1,6 @@
-﻿using System.Text;
+﻿using System;
+using System.Collections.Generic;
+using System.Text;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Data;
@@ -9,13 +11,14 @@ using System.Windows.Media.Imaging;
 using System.Windows.Navigation;
 using System.Windows.Shapes;
 
-namespace AntennaControlUnit;
+namespace AntennaControlUnit.Views.Main;
+
 /// <summary>
-/// Interaction logic for MainWindow.xaml
+/// RfIcStatusPanel.xaml の相互作用ロジック
 /// </summary>
-public partial class MainWindow : Window
+public partial class ModuleSelectionPanel : UserControl
 {
-    public MainWindow()
+    public ModuleSelectionPanel()
     {
         InitializeComponent();
     }

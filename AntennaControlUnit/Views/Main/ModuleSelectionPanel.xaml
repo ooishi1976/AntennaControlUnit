@@ -1,0 +1,93 @@
+﻿<UserControl x:Class="AntennaControlUnit.Views.Main.ModuleSelectionPanel"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:materialDesign="http://materialdesigninxaml.net/winfx/xaml/themes"
+             xmlns:views="clr-namespace:AntennaControlUnit.Views.Main"
+             xmlns:models="clr-namespace:AntennaControlUnit.ViewModels.Main"
+             mc:Ignorable="d" 
+             d:DataContext="{d:DesignInstance models:ModuleSelectionPanelViewModel, IsDesignTimeCreatable=False}"
+             d:DesignHeight="450" d:DesignWidth="1980">
+    <UserControl.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="/AntennaControlUnit;component/Styles/Main/ModuleSelectionPanelResources.xaml" />
+            </ResourceDictionary.MergedDictionaries>
+        </ResourceDictionary>
+    </UserControl.Resources>
+    <Grid TextElement.FontSize="{StaticResource BodyFontSize}">
+        <Grid.Resources>
+            <Style TargetType="TextBlock" BasedOn="{StaticResource CaptionTextBlock}"/>
+        </Grid.Resources>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="Auto" />
+            <ColumnDefinition Width="Auto" />
+            <ColumnDefinition Width="Auto" />
+            <ColumnDefinition Width="Auto" />
+            <ColumnDefinition Width="Auto" />
+            <ColumnDefinition Width="Auto" />
+            <ColumnDefinition Width="Auto" />
+            <ColumnDefinition Width="Auto" />
+            <ColumnDefinition Width="Auto" />
+            <ColumnDefinition Width="Auto" />
+            <ColumnDefinition Width="Auto" />
+            <ColumnDefinition Width="Auto" />
+            <ColumnDefinition Width="Auto" />
+            <ColumnDefinition Width="Auto" />
+
+            <ColumnDefinition Width="Auto" />
+            <ColumnDefinition Width="Auto" />
+            <ColumnDefinition Width="Auto" />
+            <ColumnDefinition Width="Auto" />
+            <ColumnDefinition Width="Auto" />
+            <ColumnDefinition Width="Auto" />
+
+        </Grid.ColumnDefinitions>
+        <TextBlock  Grid.Column="0" Text="種類" />
+        <ComboBox Grid.Column="1"
+                  ItemsSource="{Binding ModuleKindItems}"
+                  DisplayMemberPath="Value"
+                  SelectedValuePath="Key"
+                  SelectedValue="{Binding ModuleKind}"/>
+        <TextBlock Grid.Column="2" Text="系統" />
+        <ComboBox Grid.Column="3" 
+                  ItemsSource="{Binding ModuleGroupItems}" 
+                  DisplayMemberPath="Value"
+                  SelectedValuePath="Key"
+                  SelectedValue="{Binding ModuleGroups}" />
+        <Border Grid.Column="4" Style="{StaticResource VerticalSeparator}"/>
+        <TextBlock Grid.Column="5" Text="RF-IC" />
+        <TextBlock Grid.Column="6" Text="電源" />
+        <ToggleButton Grid.Column="7" Style="{StaticResource CommonToggleButton}" />
+        <TextBlock Grid.Column="8" Text="RF出力" />
+        <ToggleButton Grid.Column="9" Style="{StaticResource CommonToggleButton}" />
+        
+        <Border Grid.Column="10" Style="{StaticResource VerticalSeparator}"/>
+        <TextBlock Grid.Column="11" Text="偏波" />
+
+        <TextBlock Grid.Column="12" Text="送信" />
+
+        <ListBox Grid.Column="13" Style="{StaticResource CommonSegmentedListBox}"
+                 SelectedIndex="0">
+            <ListBoxItem Content="右" />
+            <ListBoxItem Content="左" />
+        </ListBox>
+
+        <TextBlock Grid.Column="14" Text="受信" />
+
+        <ListBox Grid.Column="15" Style="{StaticResource CommonSegmentedListBox}"
+                 SelectedIndex="0">
+            <ListBoxItem Content="右" />
+            <ListBoxItem Content="左" />
+        </ListBox>
+        
+        <Border Grid.Column="16" Style="{StaticResource VerticalSeparator}"/>
+        <TextBlock Grid.Column="17" Text="VNA" />
+
+        <TextBlock Grid.Column="18" Text="RF出力" />
+
+        <ToggleButton Grid.Column="19" Style="{StaticResource CommonToggleButton}" />
+
+    </Grid>
+</UserControl>
