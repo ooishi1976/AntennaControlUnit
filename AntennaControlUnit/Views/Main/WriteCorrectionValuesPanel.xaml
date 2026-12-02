@@ -1,4 +1,4 @@
-﻿<UserControl x:Class="AntennaControlUnit.View.Main.WriteCorrectionValuesPanel"
+﻿<UserControl x:Class="AntennaControlUnit.Views.Main.WriteCorrectionValuesPanel"
              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 

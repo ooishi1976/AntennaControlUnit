@@ -1,8 +1,8 @@
 ﻿using System.Configuration;
 using System.Data;
 using System.Windows;
+using AntennaControlUnit.Services;
 using AntennaControlUnit.Shared;
-using AntennaControlUnit.View.Main;
 using AntennaControlUnit.ViewModels;
 using AntennaControlUnit.ViewModels.Main;
 using AntennaControlUnit.Views;
@@ -37,7 +37,6 @@ public partial class App : AppBase
         services.AddTransient<RfIcControlPanel>();
         services.AddTransient<RevTestPanel>();
         services.AddTransient<AxialRatioCorrectionTestPanel>();
-        services.AddTransient<BeamSteeringTestPanel>();
         services.AddTransient<RadiationPatternTestPanel>();
         services.AddTransient<WriteCorrectionValuesPanel>();
 
@@ -52,8 +51,12 @@ public partial class App : AppBase
         services.AddSingleton<RevTestPanelViewModel>();
         services.AddSingleton<AxialRatioCorrectionTestPanelViewModel>();
         services.AddSingleton<RadiationPatternTestPanelViewModel>();
-        services.AddSingleton<BeamSteeringTestPanelViewModel>();
+        // ビーム走査の部品は、使う試験パネルごとに別のインスタンスにする
+        services.AddTransient<BeamSteeringControlViewModel>();
         services.AddSingleton<WriteCorrectionValuesPanelViewModel>();
+
+        // サービス
+        services.AddSingleton<TestResultFileStore>();
     }
 }
 

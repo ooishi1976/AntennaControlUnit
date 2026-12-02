@@ -3,4 +3,9 @@
     <ResourceDictionary.MergedDictionaries>
         <ResourceDictionary Source="pack://application:,,,/AntennaControlUnit;component/Styles/SettingsPanelResources.xaml" />
     </ResourceDictionary.MergedDictionaries>
+    <Style TargetType="ComboBox" BasedOn="{StaticResource CommonComboBox}">
+        <Setter Property="MinWidth" Value="100" />
+        <Setter Property="Margin" Value="3" />
+    </Style>
+
 </ResourceDictionary>

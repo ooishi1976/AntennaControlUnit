@@ -34,7 +34,7 @@
                 </Button>
             </Grid>
         </GroupBox>
-        <GroupBox Header="試験操作">
+        <GroupBox Header="REV試験">
             <Grid>
                 <Grid.ColumnDefinitions>
                     <ColumnDefinition Width="auto" SharedSizeGroup="Caption1" />
@@ -51,26 +51,19 @@
                 </Grid.RowDefinitions>
 
                 <TextBlock Grid.Row="0" Grid.Column="0" Text="実施" />
-                <Grid Grid.Row="0" Grid.Column="1" Grid.ColumnSpan="2">
-                    <Grid.ColumnDefinitions>
-                        <ColumnDefinition SharedSizeGroup="RadioButtonColumn" />
-                        <ColumnDefinition SharedSizeGroup="RadioButtonColumn" />
-                        <ColumnDefinition SharedSizeGroup="RadioButtonColumn" />
-                    </Grid.ColumnDefinitions>
-                    <RadioButton Grid.Column="0" Content="全て" />
-                    <RadioButton Grid.Column="1" Content="範囲指定" />
-                    <RadioButton Grid.Column="2" Content="チェック" />
-                </Grid>
+                <ListBox Grid.Row="0" Grid.Column="1" Grid.ColumnSpan="2" HorizontalAlignment="Left"
+                     Style="{StaticResource CommonSegmentedListBox}" SelectedIndex="0">
+                    <ListBoxItem Content="全て" />
+                    <ListBoxItem Content="範囲指定" />
+                    <ListBoxItem Content="チェック" />
+                </ListBox>
                 
                 <TextBlock Grid.Row="1" Grid.Column="0" Text="演算方式" />
-                <Grid Grid.Row="1" Grid.Column="1" Grid.ColumnSpan="2">
-                    <Grid.ColumnDefinitions>
-                        <ColumnDefinition SharedSizeGroup="RadioButtonColumn" />
-                        <ColumnDefinition SharedSizeGroup="RadioButtonColumn" />
-                    </Grid.ColumnDefinitions>
-                    <RadioButton Grid.Column="0" Content="古典的REV法" />
-                    <RadioButton Grid.Column="1" Content="開発方式" />
-                </Grid>
+                <ListBox Grid.Row="1" Grid.Column="1" Grid.ColumnSpan="2" HorizontalAlignment="Left"
+                     Style="{StaticResource CommonSegmentedListBox}" SelectedIndex="0">
+                    <ListBoxItem Content="REV法" />
+                    <ListBoxItem Content="開発方式" />
+                </ListBox>
 
                 <TextBlock Grid.Row="2" Grid.Column="0" Grid.RowSpan="2" Text="Port範囲" />
                 <TextBox Grid.Row="2" Grid.Column="1" />

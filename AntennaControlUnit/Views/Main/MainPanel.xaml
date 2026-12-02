@@ -18,14 +18,14 @@
     </UserControl.Resources>
     <DockPanel LastChildFill="True">
         <Grid DockPanel.Dock="Top">
-            <Grid.RowDefinitions>
-                <RowDefinition Height="auto" />
-                <RowDefinition Height="auto" />
-            </Grid.RowDefinitions>
-            <materialDesign:Card Grid.Row="0" Style="{StaticResource GroupCardStyle}">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="auto" />
+                <ColumnDefinition />
+            </Grid.ColumnDefinitions>
+            <materialDesign:Card Grid.Row="0" Grid.Column="0" Style="{StaticResource GroupCardStyle}" Padding="3, 3, 10, 3">
                 <views:ModuleSelectionPanel DataContext="{Binding ModuleSelectionPanelViewModel}" />
             </materialDesign:Card>
-            <materialDesign:Card Grid.Row="1" Style="{StaticResource GroupCardStyle}">
+            <materialDesign:Card Grid.Row="0" Grid.Column="1" Style="{StaticResource GroupCardStyle}">
                 <views:RfIcStatusPanel DataContext="{Binding RfIcStatusPanelViewModel}" />
             </materialDesign:Card>
         </Grid>

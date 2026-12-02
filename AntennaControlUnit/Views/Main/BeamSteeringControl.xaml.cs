@@ -11,14 +11,14 @@ using System.Windows.Media.Imaging;
 using System.Windows.Navigation;
 using System.Windows.Shapes;
 
-namespace AntennaControlUnit.View.Main;
+namespace AntennaControlUnit.Views.Main;
 
 /// <summary>
-/// BeamSteeringTestPanel.xaml の相互作用ロジック
+/// BeamSteeringControl.xaml の相互作用ロジック
 /// </summary>
-public partial class BeamSteeringTestPanel : UserControl
+public partial class BeamSteeringControl : UserControl
 {
-    public BeamSteeringTestPanel()
+    public BeamSteeringControl()
     {
         InitializeComponent();
     }

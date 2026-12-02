@@ -11,7 +11,7 @@ using System.Windows.Media.Imaging;
 using System.Windows.Navigation;
 using System.Windows.Shapes;
 
-namespace AntennaControlUnit.View.Main;
+namespace AntennaControlUnit.Views.Main;
 
 /// <summary>
 /// AxialRatioCorrectionTestPanel.xaml の相互作用ロジック

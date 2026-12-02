@@ -9,7 +9,6 @@ using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Data;
 using AntennaControlUnit.Models;
-using AntennaControlUnit.View.Main;
 using AntennaControlUnit.Views.Main;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;

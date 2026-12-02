@@ -42,15 +42,27 @@
                 </ListBox.ItemTemplate>
             </ListBox>
         </materialDesign:Card>
-        <StackPanel DockPanel.Dock="Right" Grid.IsSharedSizeScope="True" >
-            <ContentControl Content="{Binding VnaPanel}" />
-            <ContentControl Content="{Binding RfIcPanel}" />
-            <ContentControl Content="{Binding TestPanel}" />
-        </StackPanel>
-        <materialDesign:Card Style="{StaticResource GroupCardStyle}">
-            <StackPanel HorizontalAlignment="Stretch" VerticalAlignment="Stretch">
-                <TextBlock Text="(ﾟдﾟ)ｳﾏｰ" />
-            </StackPanel>
-        </materialDesign:Card>
+        <Grid>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition />
+                <ColumnDefinition Width="5" />
+                <ColumnDefinition Width="auto"/>
+            </Grid.ColumnDefinitions>
+            <materialDesign:Card Style="{StaticResource GroupCardStyle}">
+                <StackPanel HorizontalAlignment="Stretch" VerticalAlignment="Stretch">
+                    <TextBlock Text="(ﾟдﾟ)ｳﾏｰ" />
+                </StackPanel>
+            </materialDesign:Card>
+            <GridSplitter Grid.Column="1" 
+                          HorizontalAlignment="Stretch" 
+                          Style="{StaticResource HoverSplitterStyle}" />
+            <ScrollViewer Grid.Column="2" VerticalScrollBarVisibility="Auto">
+                <StackPanel Grid.IsSharedSizeScope="True">
+                    <ContentControl Content="{Binding VnaPanel}" />
+                    <ContentControl Content="{Binding RfIcPanel}" />
+                    <ContentControl Content="{Binding TestPanel}" />
+                </StackPanel>
+            </ScrollViewer>
+        </Grid>
     </DockPanel>
 </UserControl>
