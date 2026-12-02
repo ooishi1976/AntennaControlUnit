@@ -104,7 +104,7 @@ public abstract partial class AbstractMainWindowViewModel : ObservableObject
     /// <summary>
     /// リージョン登録
     /// </summary>
-    private void RegisterRegions()
+    protected virtual void RegisterRegions()
     {
         ContentService.RegisterRegion(nameof(MainContent), this);
     }

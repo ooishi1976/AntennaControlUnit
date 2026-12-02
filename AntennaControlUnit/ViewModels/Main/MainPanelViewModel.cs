@@ -6,8 +6,11 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows;
+using System.Windows.Controls;
 using System.Windows.Data;
 using AntennaControlUnit.Models;
+using AntennaControlUnit.View.Main;
+using AntennaControlUnit.Views.Main;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using Microsoft.Extensions.Logging;
@@ -23,18 +26,76 @@ namespace AntennaControlUnit.ViewModels.Main;
 public partial class MainPanelViewModel : AbstractMainPanelViewModel
 {
     /// <summary>
+    /// テストメニューのグループ名: 試験
+    /// </summary>
+    private const string TestMenuGroupTest = "Test";
+
+    /// <summary>
+    /// テストメニューのグループ名: 書込み
+    /// </summary>
+    private const string TestMenuGroupWrite = "Write";
+
+    /// <summary>
     /// Windowクラス
     /// </summary>
     [ObservableProperty]
     public partial Window? Owner { get; set; } = null;
 
+    /// <summary>
+    /// コンテンツサービス
+    /// </summary>
     protected IContentService ContentService { get; set; }
 
+    /// <summary>
+    /// VNAパネル
+    /// </summary>
+    [ObservableProperty]
+    public partial UserControl? VnaPanel { get; set; }
+
+    /// <summary>
+    /// RF-ICパネル
+    /// </summary>
+    [ObservableProperty]
+    public partial UserControl? RfIcPanel { get; set; }
+
+    /// <summary>
+    /// テストパネル
+    /// </summary>
+    [ObservableProperty]
+    public partial UserControl? TestPanel { get; set; }
+
+    /// <summary>
+    /// モジュール選択パネルモデル
+    /// </summary>
     [ObservableProperty]
     public partial ModuleSelectionPanelViewModel ModuleSelectionPanelViewModel { get; set; }
 
+    /// <summary>
+    /// RF-IC状態パネルモデル
+    /// </summary>
     [ObservableProperty]
     public partial RfIcStatusPanelViewModel RfIcStatusPanelViewModel { get; set; }
+
+    /// <summary>
+    /// 選択しているメニュー
+    /// </summary>
+    [ObservableProperty]
+    public partial OptionMenuItem? SelectedMenu { get; set; }
+
+    partial void OnSelectedMenuChanged(OptionMenuItem? value)
+    {
+        if (value is OptionMenuItem item)
+        {
+            item.Command?.Execute(null);
+        }
+    }
+
+    /// <summary>
+    /// テストメニュー
+    /// </summary>
+    public CollectionViewSource TestMenuSource { get; private set; } = new();
+
+    private ObservableCollection<OptionMenuItem> TestMenuItems { get; set; }
 
     /// <summary>
     /// コンストラクタ
@@ -51,11 +112,20 @@ public partial class MainPanelViewModel : AbstractMainPanelViewModel
         VisitCommand = new AsyncRelayCommand(VisitAsync);
         var optionMenuItems = CreateOptionMenu();
         OptionMenuViewSource.Source　= optionMenuItems;
+
+        TestMenuItems = CreateTestMenuItems();
+        TestMenuSource.Source = TestMenuItems;
+
+        // グループ単位で区切り線を出すため、グループ名でグループ分けする
+        TestMenuSource.GroupDescriptions.Add(new PropertyGroupDescription(nameof(OptionMenuItem.Group)));
+
+        RegisterRegion();
     }
 
     /// <inheritdoc/>
     protected override Task VisitAsync()
     {
+        SelectedMenu = TestMenuItems[0];
         return Task.CompletedTask;
     }
 
@@ -81,5 +151,73 @@ public partial class MainPanelViewModel : AbstractMainPanelViewModel
     protected override bool CanExecuteShowPreference()
     {
         return true;
+    }
+
+    private void RegisterRegion()
+    {
+        ContentService.RegisterRegion(nameof(VnaPanel), this);
+        ContentService.RegisterRegion(nameof(RfIcPanel), this);
+        ContentService.RegisterRegion(nameof(TestPanel), this);
+    }
+
+    private ObservableCollection<OptionMenuItem> CreateTestMenuItems()
+    {
+        return
+        [
+            new OptionMenuItem()
+            {
+                Name = "REV",
+                IconKind = MaterialDesignThemes.Wpf.PackIconKind.Rotate_3dVariant,
+                Command = ShowRevTestCommand,
+                Group = TestMenuGroupTest
+            },
+            new OptionMenuItem()
+            {
+                Name = "軸比補正",
+                IconKind = MaterialDesignThemes.Wpf.PackIconKind.EllipseOutline,
+                Command = ShowAxialRatioCorrectionTestCommand,
+                Group = TestMenuGroupTest
+            },
+            new OptionMenuItem()
+            {
+                Name = "放射パターン",
+                IconKind = MaterialDesignThemes.Wpf.PackIconKind.Radar,
+                Command = ShowRadiationPatternTestCommand,
+                Group = TestMenuGroupTest
+            },
+            new OptionMenuItem()
+            {
+                Name = "補正値書込",
+                IconKind = MaterialDesignThemes.Wpf.PackIconKind.Memory,
+                Command = ShowWriteWriteCorrectionValuesCommand,
+                Group = TestMenuGroupWrite
+            },
+        ];
+    }
+
+    [RelayCommand]
+    private void ShowRevTest()
+    {
+        ContentService.Navigate<VnaControlPanel, VnaControlPanelViewModel>(nameof(VnaPanel));
+        ContentService.Navigate<RfIcControlPanel, RfIcControlPanelViewModel>(nameof(RfIcPanel));
+        ContentService.Navigate<RevTestPanel, RevTestPanelViewModel>(nameof(TestPanel));
+    }
+
+    [RelayCommand]
+    private void ShowAxialRatioCorrectionTest()
+    {
+        ContentService.Navigate<AxialRatioCorrectionTestPanel, AxialRatioCorrectionTestPanelViewModel>(nameof(TestPanel));
+    }
+
+    [RelayCommand]
+    private void ShowRadiationPatternTest()
+    {
+        ContentService.Navigate<RadiationPatternTestPanel, RadiationPatternTestPanelViewModel>(nameof(TestPanel));
+    }
+
+    [RelayCommand]
+    private void ShowWriteWriteCorrectionValues()
+    {
+        ContentService.Navigate<WriteCorrectionValuesPanel, WriteCorrectionValuesPanelViewModel>(nameof(TestPanel));
     }
 }

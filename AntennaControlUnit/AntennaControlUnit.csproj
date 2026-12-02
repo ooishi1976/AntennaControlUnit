@@ -17,4 +17,19 @@
     <ProjectReference Include="..\submodules\MwCommonTools\MwCommonTools\MwCommonTools.csproj" />
   </ItemGroup>
 
+  <ItemGroup>
+    <Compile Update="Views\Main\BeamSteeringTestPanel.xaml.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Update="Views\Main\RfIcControlPanel.xaml.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Update="Views\Main\VnaControlPanel.xaml.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Update="Views\Main\WriteCorrectionValuesPanel.xaml.cs">
+      <SubType>Code</SubType>
+    </Compile>
+  </ItemGroup>
+
 </Project>

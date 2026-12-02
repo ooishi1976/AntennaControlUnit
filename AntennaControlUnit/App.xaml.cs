@@ -2,6 +2,7 @@
 using System.Data;
 using System.Windows;
 using AntennaControlUnit.Shared;
+using AntennaControlUnit.View.Main;
 using AntennaControlUnit.ViewModels;
 using AntennaControlUnit.ViewModels.Main;
 using AntennaControlUnit.Views;
@@ -32,13 +33,27 @@ public partial class App : AppBase
         // View
         services.AddTransient<MainWindow>();
         services.AddTransient<MainPanel>();
+        services.AddTransient<VnaControlPanel>();
+        services.AddTransient<RfIcControlPanel>();
+        services.AddTransient<RevTestPanel>();
+        services.AddTransient<AxialRatioCorrectionTestPanel>();
+        services.AddTransient<BeamSteeringTestPanel>();
+        services.AddTransient<RadiationPatternTestPanel>();
+        services.AddTransient<WriteCorrectionValuesPanel>();
 
         // VM
         services.AddSingleton<AppStatusModel>();
         services.AddSingleton<MainWindowViewModel>();
         services.AddSingleton<MainPanelViewModel>();
         services.AddSingleton<ModuleSelectionPanelViewModel>();
+        services.AddSingleton<VnaControlPanelViewModel>();
+        services.AddSingleton<RfIcControlPanelViewModel>();
         services.AddSingleton<RfIcStatusPanelViewModel>();
+        services.AddSingleton<RevTestPanelViewModel>();
+        services.AddSingleton<AxialRatioCorrectionTestPanelViewModel>();
+        services.AddSingleton<RadiationPatternTestPanelViewModel>();
+        services.AddSingleton<BeamSteeringTestPanelViewModel>();
+        services.AddSingleton<WriteCorrectionValuesPanelViewModel>();
     }
 }
 

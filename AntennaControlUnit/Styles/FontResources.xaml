@@ -7,11 +7,12 @@
     <FontFamily x:Key="MessageDialogFontFamily">Meiryo</FontFamily>
     <system:Double x:Key="MessageDialogFontSize">12</system:Double>
 
-    <system:Double x:Key="GroupHeaderFontSize">12</system:Double>
+    <system:Double x:Key="GroupHeaderFontSize">14</system:Double>
     <system:Double x:Key="CaptionFontSize">12</system:Double>
     <system:Double x:Key="NoticeFontSize">12</system:Double>
     <system:Double x:Key="BodyFontSize">12</system:Double>
     <system:Double x:Key="OptionMenuFontSize">18</system:Double>
+    <system:Double x:Key="TestMenuFontSize">14</system:Double>
 
     <system:Double x:Key="CommonButtonFontSize">12</system:Double>
 </ResourceDictionary>

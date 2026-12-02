@@ -87,9 +87,16 @@
         <Setter Property="materialDesign:ColorZoneAssist.Mode" Value="SecondaryLight"/>
         <Setter Property="materialDesign:GroupBoxAssist.HeaderPadding" Value="9, 4, 9, 4" />
         <Setter Property="Margin" Value="5" />
-        <Style.Resources>
-            <Style TargetType="TextBlock" BasedOn="{StaticResource GroupHeaderTextBlock}"/>
-        </Style.Resources>
+        <!-- 見出しだけにスタイルを当てる。
+             Style.ResourcesにTextBlockの暗黙スタイルを置くと、中身のTextBlockにも当たり、
+             パネル側のResourcesに書いたスタイルが効かなくなるため。 -->
+        <Setter Property="HeaderTemplate">
+            <Setter.Value>
+                <DataTemplate>
+                    <TextBlock Text="{Binding}" Style="{StaticResource GroupHeaderTextBlock}" />
+                </DataTemplate>
+            </Setter.Value>
+        </Setter>
     </Style>
 
     <Style x:Key="CommonLabel" TargetType="Label" BasedOn="{StaticResource MaterialDesignLabel}">

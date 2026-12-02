@@ -57,13 +57,14 @@
                   SelectedValuePath="Key"
                   SelectedValue="{Binding ModuleGroups}" />
         <Border Grid.Column="4" Style="{StaticResource VerticalSeparator}"/>
+        <!--
         <TextBlock Grid.Column="5" Text="RF-IC" />
         <TextBlock Grid.Column="6" Text="電源" />
-        <ToggleButton Grid.Column="7" Style="{StaticResource CommonToggleButton}" />
+        <ToggleButton Grid.Column="7" Style="{StaticResource SmToggleButton}" />
         <TextBlock Grid.Column="8" Text="RF出力" />
-        <ToggleButton Grid.Column="9" Style="{StaticResource CommonToggleButton}" />
-        
+        <ToggleButton Grid.Column="9" Style="{StaticResource SmToggleButton}" />
         <Border Grid.Column="10" Style="{StaticResource VerticalSeparator}"/>
+        -->
         <TextBlock Grid.Column="11" Text="偏波" />
 
         <TextBlock Grid.Column="12" Text="送信" />
@@ -81,13 +82,14 @@
             <ListBoxItem Content="右" />
             <ListBoxItem Content="左" />
         </ListBox>
-        
+
+        <!--
         <Border Grid.Column="16" Style="{StaticResource VerticalSeparator}"/>
         <TextBlock Grid.Column="17" Text="VNA" />
 
         <TextBlock Grid.Column="18" Text="RF出力" />
 
-        <ToggleButton Grid.Column="19" Style="{StaticResource CommonToggleButton}" />
-
+        <ToggleButton Grid.Column="19" Style="{StaticResource SmToggleButton}" />
+        -->
     </Grid>
 </UserControl>

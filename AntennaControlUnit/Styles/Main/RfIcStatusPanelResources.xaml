@@ -5,6 +5,4 @@
     </ResourceDictionary.MergedDictionaries>
     <SolidColorBrush x:Key="HeaderFgColor" Color="White"/>
     <SolidColorBrush x:Key="HeaderBgColor" Color="SteelBlue"/>
-    
-    
 </ResourceDictionary>

@@ -8,7 +8,7 @@
              xmlns:models="clr-namespace:AntennaControlUnit.ViewModels.Main"
              mc:Ignorable="d"
              d:DataContext="{d:DesignInstance models:MainPanelViewModel, IsDesignTimeCreatable=False}"
-             d:DesignHeight="1024" d:DesignWidth="800">
+             d:DesignHeight="1024" d:DesignWidth="1920">
     <UserControl.Resources>
         <ResourceDictionary>
             <ResourceDictionary.MergedDictionaries>
@@ -29,5 +29,6 @@
                 <views:RfIcStatusPanel DataContext="{Binding RfIcStatusPanelViewModel}" />
             </materialDesign:Card>
         </Grid>
+        <views:MainTestPanel DataContext="{Binding }" />
     </DockPanel>
 </UserControl>

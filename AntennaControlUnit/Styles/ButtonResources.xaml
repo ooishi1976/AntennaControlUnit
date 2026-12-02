@@ -29,6 +29,9 @@
     <Style x:Key="CommonToggleButton" TargetType="ToggleButton" BasedOn="{StaticResource MaterialDesignSwitchToggleButton}">
         <Setter Property="HorizontalAlignment" Value="Left" />
         <Setter Property="VerticalAlignment" Value="Center" />
+    </Style>
+    
+    <Style x:Key="SmToggleButton" TargetType="ToggleButton" BasedOn="{StaticResource CommonToggleButton}">
         <Setter Property="LayoutTransform">
             <Setter.Value>
                 <TransformGroup>

@@ -23,4 +23,10 @@ public partial class OptionMenuItem : ObservableObject
 
     [ObservableProperty]
     public partial bool IsEnabled { get; set; } = true;
+
+    /// <summary>
+    /// メニューのグループ名。グループ分けする一覧で、区切りの単位に使う。
+    /// </summary>
+    [ObservableProperty]
+    public partial string Group { get; set; } = string.Empty;
 }

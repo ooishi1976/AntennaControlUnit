@@ -1,0 +1,56 @@
+﻿<UserControl x:Class="AntennaControlUnit.Views.Main.MainTestPanel"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:materialDesign="http://materialdesigninxaml.net/winfx/xaml/themes"
+             xmlns:dataModels="clr-namespace:AntennaControlUnit.Models"
+             xmlns:views="clr-namespace:AntennaControlUnit.Views.Main"
+             xmlns:models="clr-namespace:AntennaControlUnit.ViewModels.Main"
+             mc:Ignorable="d"
+             d:DataContext="{d:DesignInstance models:MainPanelViewModel, IsDesignTimeCreatable=False}"
+             d:DesignHeight="1024" d:DesignWidth="1920">
+    <UserControl.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="/AntennaControlUnit;component/Styles/Main/MainTestPanelResources.xaml" />
+            </ResourceDictionary.MergedDictionaries>
+        </ResourceDictionary>
+    </UserControl.Resources>
+    <DockPanel LastChildFill="True">
+        <materialDesign:Card DockPanel.Dock="Left" Style="{StaticResource GroupCardStyle}">
+            <ListBox ItemsSource="{Binding TestMenuSource.View}"
+                     SelectedItem="{Binding SelectedMenu}"
+                     HorizontalContentAlignment="Stretch">
+                <ListBox.GroupStyle>
+                    <!-- AlternationCountはグループ数より大きくし、先頭グループだけを0番にする -->
+                    <GroupStyle AlternationCount="100"
+                                ContainerStyle="{StaticResource TestMenuGroupItemStyle}" />
+                </ListBox.GroupStyle>
+                <ListBox.ItemTemplate>
+                    <DataTemplate DataType="dataModels:OptionMenuItem">
+                        <DataTemplate.Resources>
+                            <Style TargetType="TextBlock" BasedOn="{StaticResource CaptionTextBlock}"/>
+                        </DataTemplate.Resources>
+                        <StackPanel Orientation="Vertical"
+                                    TextElement.FontSize="{StaticResource BodyFontSize}">
+                            <materialDesign:PackIcon Kind="{Binding IconKind}" 
+                                                     Style="{StaticResource TestMenuIconStyle}" />
+                            <TextBlock Text="{Binding Name}" Style="{StaticResource TestMenuTextBlockStyle}"/>
+                        </StackPanel>
+                    </DataTemplate>
+                </ListBox.ItemTemplate>
+            </ListBox>
+        </materialDesign:Card>
+        <StackPanel DockPanel.Dock="Right" Grid.IsSharedSizeScope="True" >
+            <ContentControl Content="{Binding VnaPanel}" />
+            <ContentControl Content="{Binding RfIcPanel}" />
+            <ContentControl Content="{Binding TestPanel}" />
+        </StackPanel>
+        <materialDesign:Card Style="{StaticResource GroupCardStyle}">
+            <StackPanel HorizontalAlignment="Stretch" VerticalAlignment="Stretch">
+                <TextBlock Text="(ﾟдﾟ)ｳﾏｰ" />
+            </StackPanel>
+        </materialDesign:Card>
+    </DockPanel>
+</UserControl>
