@@ -40,6 +40,8 @@ public partial class App : AppBase
         services.AddTransient<RadiationPatternTestPanel>();
         services.AddTransient<WriteCorrectionValuesPanel>();
         services.AddTransient<CorrectionTableViewPanel>();
+        // 素子マップは作り直すと時間がかかるため、1つを使い回す
+        services.AddSingleton<ElementMapPanel>();
 
         // VM
         services.AddSingleton<AppStatusModel>();
@@ -55,6 +57,7 @@ public partial class App : AppBase
         // ビーム走査の部品は、使う試験パネルごとに別のインスタンスにする
         services.AddTransient<BeamSteeringControlViewModel>();
         services.AddSingleton<WriteCorrectionValuesPanelViewModel>();
+        services.AddSingleton<ElementMapPanelViewModel>();
 
         // サービス
         services.AddSingleton<TestResultFileStore>();

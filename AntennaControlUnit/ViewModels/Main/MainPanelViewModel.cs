@@ -231,8 +231,8 @@ public partial class MainPanelViewModel : AbstractMainPanelViewModel
     {
         ShowDevicePanels(showVna: true);
         ContentService.Navigate<RevTestPanel, RevTestPanelViewModel>(nameof(TestPanel));
-        // 素子マップを作るまで、中央は空にする
-        CenterPanel = null;
+        // 試験のメニューでは、中央に素子マップを出す
+        ContentService.Navigate<ElementMapPanel, ElementMapPanelViewModel>(nameof(CenterPanel));
     }
 
     [RelayCommand]
@@ -240,7 +240,7 @@ public partial class MainPanelViewModel : AbstractMainPanelViewModel
     {
         ShowDevicePanels(showVna: true);
         ContentService.Navigate<AxialRatioCorrectionTestPanel, AxialRatioCorrectionTestPanelViewModel>(nameof(TestPanel));
-        CenterPanel = null;
+        ContentService.Navigate<ElementMapPanel, ElementMapPanelViewModel>(nameof(CenterPanel));
     }
 
     [RelayCommand]
@@ -248,7 +248,7 @@ public partial class MainPanelViewModel : AbstractMainPanelViewModel
     {
         ShowDevicePanels(showVna: true);
         ContentService.Navigate<RadiationPatternTestPanel, RadiationPatternTestPanelViewModel>(nameof(TestPanel));
-        CenterPanel = null;
+        ContentService.Navigate<ElementMapPanel, ElementMapPanelViewModel>(nameof(CenterPanel));
     }
 
     [RelayCommand]

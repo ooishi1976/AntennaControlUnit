@@ -1,0 +1,122 @@
+<UserControl x:Class="AntennaControlUnit.Views.Main.ElementMapPanel"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:converters="clr-namespace:AntennaControlUnit.Converters"
+             xmlns:models="clr-namespace:AntennaControlUnit.ViewModels.Main"
+             mc:Ignorable="d"
+             d:DataContext="{d:DesignInstance models:ElementMapPanelViewModel, IsDesignTimeCreatable=True}"
+             d:DesignHeight="900" d:DesignWidth="1300">
+    <UserControl.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="/AntennaControlUnit;component/Styles/Main/TestPanelCommonResources.xaml" />
+            </ResourceDictionary.MergedDictionaries>
+            <converters:PhaseToBrushConverter x:Key="PhaseToBrushConverter" />
+
+            <!-- タイルの中身 -->
+            <DataTemplate x:Key="ColorTileTemplate">
+                <Grid />
+            </DataTemplate>
+            <DataTemplate x:Key="NumberTileTemplate">
+                <TextBlock Text="{Binding Number, StringFormat={}{0:000}}" FontSize="16" Foreground="Black"
+                           HorizontalAlignment="Center" VerticalAlignment="Center" />
+            </DataTemplate>
+            <DataTemplate x:Key="DetailTileTemplate">
+                <TextBlock Text="{Binding DetailText}" FontSize="10" LineHeight="13" LineStackingStrategy="BlockLineHeight" Foreground="Black"
+                           TextAlignment="Right" HorizontalAlignment="Right" VerticalAlignment="Bottom" Margin="6,4" />
+            </DataTemplate>
+        </ResourceDictionary>
+    </UserControl.Resources>
+    <DockPanel>
+        <!-- 表示の操作 -->
+        <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" Margin="3">
+            <TextBlock Text="port" />
+            <ListBox Style="{StaticResource CommonSegmentedListBox}" SelectedIndex="{Binding SelectedPortIndex}">
+                <ListBoxItem Content="A" />
+                <ListBoxItem Content="B" />
+            </ListBox>
+            <Button Content="全体表示" Click="OnFitClick" />
+            <TextBlock Text="拡大" />
+            <Slider Width="220" Minimum="0.2" Maximum="3" Value="{Binding Zoom}" VerticalAlignment="Center" />
+            <TextBlock Text="{Binding Zoom, StringFormat={}{0:P0}}" />
+        </StackPanel>
+
+        <!-- 選んだ素子の内容 -->
+        <TextBlock DockPanel.Dock="Bottom" Margin="6"
+                   Text="{Binding SelectedElement.SummaryText, FallbackValue=素子をクリックすると内容を表示します}" />
+
+        <!-- 素子マップ。Ctrl+ホイールで拡大・縮小する -->
+        <ScrollViewer x:Name="MapScroll" HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Auto"
+                      PreviewMouseWheel="OnMapMouseWheel">
+            <!-- 拡大はRenderTransformで行い、素子のレイアウトをやり直さない。
+                 スクロール範囲は外側のCanvasの大きさで決める(Canvasは子を切り抜かない) -->
+            <Canvas Width="{Binding ScaledWidth}" Height="{Binding ScaledHeight}"
+                    HorizontalAlignment="Left" VerticalAlignment="Top">
+            <!-- 縮小すると素子の境目が画素の端数になるため、輪郭のぼかしを切って薄い線が出ないようにする -->
+            <ListBox ItemsSource="{Binding Elements}" SelectedItem="{Binding SelectedElement}"
+                     Width="{Binding MapWidth}" Height="{Binding MapHeight}"
+                     RenderOptions.EdgeMode="Aliased">
+                <ListBox.RenderTransform>
+                    <ScaleTransform ScaleX="{Binding DataContext.Zoom, RelativeSource={RelativeSource AncestorType=UserControl}}"
+                                    ScaleY="{Binding DataContext.Zoom, RelativeSource={RelativeSource AncestorType=UserControl}}" />
+                </ListBox.RenderTransform>
+                <!-- 内側のScrollViewerを持たない形にして、外側のScrollViewerでスクロールする -->
+                <ListBox.Template>
+                    <ControlTemplate TargetType="ListBox">
+                        <ItemsPresenter />
+                    </ControlTemplate>
+                </ListBox.Template>
+                <ListBox.ItemsPanel>
+                    <ItemsPanelTemplate>
+                        <Canvas Width="{Binding MapWidth}" Height="{Binding MapHeight}" />
+                    </ItemsPanelTemplate>
+                </ListBox.ItemsPanel>
+                <ListBox.ItemContainerStyle>
+                    <Style TargetType="ListBoxItem">
+                        <!-- Canvas.Left/TopはCanvasの直接の子(ListBoxItem)に付ける -->
+                        <Setter Property="Canvas.Left" Value="{Binding Left}" />
+                        <Setter Property="Canvas.Top" Value="{Binding Top}" />
+                        <Setter Property="Width" Value="{Binding Width}" />
+                        <Setter Property="Height" Value="{Binding Height}" />
+                        <!-- テーマの既定スタイルが持つ、親を探すバインドを打ち消す -->
+                        <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+                        <Setter Property="VerticalContentAlignment" Value="Stretch" />
+                        <Setter Property="FocusVisualStyle" Value="{x:Null}" />
+                        <!-- MaterialDesignの余白や飾りを外して、色の四角だけにする -->
+                        <Setter Property="Template">
+                            <Setter.Value>
+                                <ControlTemplate TargetType="ListBoxItem">
+                                    <!-- 色だけの段階では隙間を付けない。縮小すると隙間が一部の行にだけ出て、縞に見えるため -->
+                                    <Border x:Name="TileFrame" Background="{Binding SetPhase, Converter={StaticResource PhaseToBrushConverter}}">
+                                        <Grid>
+                                            <!-- 拡大率の段階で中身を差し替え、小さいときは文字の部品を作らない -->
+                                            <ContentPresenter x:Name="Tile" Content="{Binding}"
+                                                              ContentTemplate="{StaticResource ColorTileTemplate}" />
+                                            <Border x:Name="SelectionFrame" BorderBrush="Black" BorderThickness="3" Visibility="Collapsed" />
+                                        </Grid>
+                                    </Border>
+                                    <ControlTemplate.Triggers>
+                                        <DataTrigger Binding="{Binding DetailLevel}" Value="Number">
+                                            <Setter TargetName="Tile" Property="ContentTemplate" Value="{StaticResource NumberTileTemplate}" />
+                                            <Setter TargetName="TileFrame" Property="Margin" Value="1" />
+                                        </DataTrigger>
+                                        <DataTrigger Binding="{Binding DetailLevel}" Value="Detail">
+                                            <Setter TargetName="Tile" Property="ContentTemplate" Value="{StaticResource DetailTileTemplate}" />
+                                            <Setter TargetName="TileFrame" Property="Margin" Value="1" />
+                                        </DataTrigger>
+                                        <Trigger Property="IsSelected" Value="True">
+                                            <Setter TargetName="SelectionFrame" Property="Visibility" Value="Visible" />
+                                        </Trigger>
+                                    </ControlTemplate.Triggers>
+                                </ControlTemplate>
+                            </Setter.Value>
+                        </Setter>
+                    </Style>
+                </ListBox.ItemContainerStyle>
+            </ListBox>
+            </Canvas>
+        </ScrollViewer>
+    </DockPanel>
+</UserControl>
