@@ -208,11 +208,28 @@ public partial class MainPanelViewModel : AbstractMainPanelViewModel
         ];
     }
 
+    /// <summary>
+    /// 右の列の上に出す、装置の操作パネルを切り替える
+    /// </summary>
+    /// <param name="showVna">VNAのパネルを出すか</param>
+    private void ShowDevicePanels(bool showVna)
+    {
+        if (showVna)
+        {
+            ContentService.Navigate<VnaControlPanel, VnaControlPanelViewModel>(nameof(VnaPanel));
+        }
+        else
+        {
+            // 本実装では、VNAのRF出力がONのまま隠れないようにする(OFFにしてから隠すなど)
+            VnaPanel = null;
+        }
+        ContentService.Navigate<RfIcControlPanel, RfIcControlPanelViewModel>(nameof(RfIcPanel));
+    }
+
     [RelayCommand]
     private void ShowRevTest()
     {
-        ContentService.Navigate<VnaControlPanel, VnaControlPanelViewModel>(nameof(VnaPanel));
-        ContentService.Navigate<RfIcControlPanel, RfIcControlPanelViewModel>(nameof(RfIcPanel));
+        ShowDevicePanels(showVna: true);
         ContentService.Navigate<RevTestPanel, RevTestPanelViewModel>(nameof(TestPanel));
         // 素子マップを作るまで、中央は空にする
         CenterPanel = null;
@@ -221,6 +238,7 @@ public partial class MainPanelViewModel : AbstractMainPanelViewModel
     [RelayCommand]
     private void ShowAxialRatioCorrectionTest()
     {
+        ShowDevicePanels(showVna: true);
         ContentService.Navigate<AxialRatioCorrectionTestPanel, AxialRatioCorrectionTestPanelViewModel>(nameof(TestPanel));
         CenterPanel = null;
     }
@@ -228,6 +246,7 @@ public partial class MainPanelViewModel : AbstractMainPanelViewModel
     [RelayCommand]
     private void ShowRadiationPatternTest()
     {
+        ShowDevicePanels(showVna: true);
         ContentService.Navigate<RadiationPatternTestPanel, RadiationPatternTestPanelViewModel>(nameof(TestPanel));
         CenterPanel = null;
     }
@@ -235,6 +254,8 @@ public partial class MainPanelViewModel : AbstractMainPanelViewModel
     [RelayCommand]
     private void ShowWriteWriteCorrectionValues()
     {
+        // 補正値の書込みにVNAは使わないため、隠す
+        ShowDevicePanels(showVna: false);
         // 開いたときは選択を解除して、中央の表を空にする
         _writeCorrectionValuesPanelViewModel.SelectedRow = null;
         ContentService.Navigate<WriteCorrectionValuesPanel, WriteCorrectionValuesPanelViewModel>(nameof(TestPanel));

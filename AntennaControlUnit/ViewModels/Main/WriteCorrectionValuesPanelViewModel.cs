@@ -8,6 +8,7 @@ using System.Windows;
 using System.Windows.Data;
 using AntennaControlUnit.Models;
 using CommunityToolkit.Mvvm.ComponentModel;
+using CommunityToolkit.Mvvm.Input;
 
 namespace AntennaControlUnit.ViewModels.Main;
 
@@ -44,6 +45,15 @@ public partial class WriteCorrectionValuesPanelViewModel : ObservableObject
     [ObservableProperty]
     public partial CorrectionTableRow? SelectedRow { get; set; }
 
+    [ObservableProperty]
+    public partial string WriteTargetFileName { get; set; } = string.Empty;
+
+    [ObservableProperty]
+    public partial int WriteTargetCount { get; set; } = 0;
+
+    [ObservableProperty]
+    public partial int WriteCompleteCount { get; set; } = 0;
+
     /// <summary>
     /// 中央の表に出す行(X=port、Y=値)
     /// </summary>
@@ -54,6 +64,11 @@ public partial class WriteCorrectionValuesPanelViewModel : ObservableObject
     {
         LoadRows(value?.FileName);
     }
+
+    [ObservableProperty]
+    [NotifyCanExecuteChangedFor(nameof(WriteCorrectionValuesCommand))]
+    [NotifyCanExecuteChangedFor(nameof(CancelWriteCorrectionValuesCommand))]
+    public partial bool IsWritingCorretcionValue { get; set; } = false;
 
     /// <summary>
     /// コンストラクタ
@@ -74,6 +89,72 @@ public partial class WriteCorrectionValuesPanelViewModel : ObservableObject
             PropertyName = "FileName", Direction = ListSortDirection.Descending
         });
         FileListViewSource.IsLiveSortingRequested = true;
+    }
+
+
+
+    private bool CanWriteCorrectionValue()
+    {
+        return !IsWritingCorretcionValue;
+    }
+
+    private bool CanCancelWriteCorrectionValue()
+    {
+        return IsWritingCorretcionValue;
+    }
+
+    private CancellationTokenSource? cts;
+
+    [RelayCommand(CanExecute = nameof(CanWriteCorrectionValue))]
+    private async Task WriteCorrectionValuesAsync()
+    {
+        IsWritingCorretcionValue = true;
+        var tokenSoruce = new CancellationTokenSource();
+        var token = tokenSoruce.Token;
+        var target = GetTargetFileList();
+        WriteTargetCount = target.Count;
+        try
+        {
+            cts = tokenSoruce;
+            await Task.Run(async () =>
+            {
+                foreach (var file in target) 
+                { 
+                    token.ThrowIfCancellationRequested();
+
+                    WriteCompleteCount++;
+                    WriteTargetFileName = file.FileName;
+                    await Task.Delay(3000, CancellationToken.None);
+                }
+            }, tokenSoruce.Token);
+        }
+        catch (OperationCanceledException)
+        {
+            // 処理なし
+        }
+        catch (Exception)
+        {
+            // TODO 
+        }
+        finally
+        {
+            tokenSoruce.Dispose();
+            cts = null;
+            IsWritingCorretcionValue = false;
+            WriteCompleteCount = 0;
+            WriteTargetCount = 0;
+        }
+    }
+
+    [RelayCommand(CanExecute = nameof(CanCancelWriteCorrectionValue))]
+    private void CancelWriteCorrectionValues()
+    {
+        cts?.Cancel();
+    }
+
+    private List<CorrectionTableRow> GetTargetFileList()
+    {
+        return FileListViewSource.View.Cast<CorrectionTableRow>().Where(x => x.IsSelected).ToList();
     }
 
     /// <summary>

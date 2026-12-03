@@ -55,7 +55,7 @@
             <GridSplitter Grid.Column="1" 
                           HorizontalAlignment="Stretch" 
                           Style="{StaticResource HoverSplitterStyle}" />
-            <ScrollViewer Grid.Column="2" VerticalScrollBarVisibility="Auto">
+            <ScrollViewer Grid.Column="2" VerticalScrollBarVisibility="Auto" Focusable="False">
                 <StackPanel Grid.IsSharedSizeScope="True">
                     <ContentControl Content="{Binding VnaPanel}" />
                     <ContentControl Content="{Binding RfIcPanel}" />
