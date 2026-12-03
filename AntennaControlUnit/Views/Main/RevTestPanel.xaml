@@ -27,9 +27,9 @@
                 </Grid.ColumnDefinitions>
                 <TextBlock Grid.Row="0" Grid.Column="0" Text="ファイル  " />
                 <TextBox Grid.Row="0" Grid.Column="1" />
-                <Button Grid.Row="0" Grid.Column="2">
+                <Button Grid.Row="0" Grid.Column="2" Style="{StaticResource ImageButton}">
                     <Button.Content>
-                        <materialDesign:PackIcon Kind="DotsHorizontal" Style="{StaticResource ButtonIconStyle}"/>
+                        <materialDesign:PackIcon Kind="DotsHorizontal" />
                     </Button.Content>
                 </Button>
             </Grid>
@@ -67,9 +67,9 @@
 
                 <TextBlock Grid.Row="2" Grid.Column="0" Grid.RowSpan="2" Text="Port範囲" />
                 <TextBox Grid.Row="2" Grid.Column="1" />
-                <Button Grid.Row="2" Grid.Column="2">
+                <Button Grid.Row="2" Grid.Column="2" Style="{StaticResource ImageButton}">
                     <Button.Content>
-                        <materialDesign:PackIcon Kind="DotsHorizontal" Style="{StaticResource ButtonIconStyle}"/>
+                        <materialDesign:PackIcon Kind="DotsHorizontal" />
                     </Button.Content>
                 </Button>
                 <TextBlock Grid.Row="3" Grid.Column="1" Text="Port: xxx ～ xxx" />

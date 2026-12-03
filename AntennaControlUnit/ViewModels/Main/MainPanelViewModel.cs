@@ -64,6 +64,12 @@ public partial class MainPanelViewModel : AbstractMainPanelViewModel
     public partial UserControl? TestPanel { get; set; }
 
     /// <summary>
+    /// 中央パネル
+    /// </summary>
+    [ObservableProperty]
+    public partial UserControl? CenterPanel { get; set; }
+
+    /// <summary>
     /// モジュール選択パネルモデル
     /// </summary>
     [ObservableProperty]
@@ -90,6 +96,11 @@ public partial class MainPanelViewModel : AbstractMainPanelViewModel
     }
 
     /// <summary>
+    /// 補正値書込の操作パネルモデル
+    /// </summary>
+    private readonly WriteCorrectionValuesPanelViewModel _writeCorrectionValuesPanelViewModel;
+
+    /// <summary>
     /// テストメニュー
     /// </summary>
     public CollectionViewSource TestMenuSource { get; private set; } = new();
@@ -102,9 +113,11 @@ public partial class MainPanelViewModel : AbstractMainPanelViewModel
     public MainPanelViewModel(
         IContentService contentService,
         ModuleSelectionPanelViewModel moduleSelectionPanelViewModel,
-        RfIcStatusPanelViewModel rfIcStatusPanelViewModel)
-    { 
+        RfIcStatusPanelViewModel rfIcStatusPanelViewModel,
+        WriteCorrectionValuesPanelViewModel writeCorrectionValuesPanelViewModel)
+    {
         ContentService = contentService;
+        _writeCorrectionValuesPanelViewModel = writeCorrectionValuesPanelViewModel;
         ModuleSelectionPanelViewModel = moduleSelectionPanelViewModel;
         RfIcStatusPanelViewModel = rfIcStatusPanelViewModel;
 
@@ -157,6 +170,7 @@ public partial class MainPanelViewModel : AbstractMainPanelViewModel
         ContentService.RegisterRegion(nameof(VnaPanel), this);
         ContentService.RegisterRegion(nameof(RfIcPanel), this);
         ContentService.RegisterRegion(nameof(TestPanel), this);
+        ContentService.RegisterRegion(nameof(CenterPanel), this);
     }
 
     private ObservableCollection<OptionMenuItem> CreateTestMenuItems()
@@ -200,23 +214,30 @@ public partial class MainPanelViewModel : AbstractMainPanelViewModel
         ContentService.Navigate<VnaControlPanel, VnaControlPanelViewModel>(nameof(VnaPanel));
         ContentService.Navigate<RfIcControlPanel, RfIcControlPanelViewModel>(nameof(RfIcPanel));
         ContentService.Navigate<RevTestPanel, RevTestPanelViewModel>(nameof(TestPanel));
+        // 素子マップを作るまで、中央は空にする
+        CenterPanel = null;
     }
 
     [RelayCommand]
     private void ShowAxialRatioCorrectionTest()
     {
         ContentService.Navigate<AxialRatioCorrectionTestPanel, AxialRatioCorrectionTestPanelViewModel>(nameof(TestPanel));
+        CenterPanel = null;
     }
 
     [RelayCommand]
     private void ShowRadiationPatternTest()
     {
         ContentService.Navigate<RadiationPatternTestPanel, RadiationPatternTestPanelViewModel>(nameof(TestPanel));
+        CenterPanel = null;
     }
 
     [RelayCommand]
     private void ShowWriteWriteCorrectionValues()
     {
+        // 開いたときは選択を解除して、中央の表を空にする
+        _writeCorrectionValuesPanelViewModel.SelectedRow = null;
         ContentService.Navigate<WriteCorrectionValuesPanel, WriteCorrectionValuesPanelViewModel>(nameof(TestPanel));
+        ContentService.Navigate<CorrectionTableViewPanel, WriteCorrectionValuesPanelViewModel>(nameof(CenterPanel));
     }
 }

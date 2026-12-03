@@ -1,0 +1,28 @@
+<UserControl x:Class="AntennaControlUnit.Views.Main.CorrectionTableViewPanel"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:materialDesign="http://materialdesigninxaml.net/winfx/xaml/themes"
+             xmlns:models="clr-namespace:AntennaControlUnit.ViewModels.Main"
+             mc:Ignorable="d"
+             d:DataContext="{d:DesignInstance models:WriteCorrectionValuesPanelViewModel, IsDesignTimeCreatable=False}"
+             d:DesignHeight="800" d:DesignWidth="900">
+    <UserControl.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="/AntennaControlUnit;component/Styles/Main/CorrectionTableViewPanelResources.xaml" />
+            </ResourceDictionary.MergedDictionaries>
+        </ResourceDictionary>
+    </UserControl.Resources>
+    <Grid Margin="3 ">
+        <!-- 選んだテーブルの中身を読み取り専用で表示する(編集は入れない)。枠はMainTestPanel側のCardを使う -->
+        <DataGrid ItemsSource="{Binding Rows}"
+              Style="{StaticResource DataViewDataGrid}">
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="port" Width="100" Binding="{Binding X}" />
+                <DataGridTextColumn Header="値" Width="*" Binding="{Binding Y}" />
+            </DataGrid.Columns>
+        </DataGrid>
+    </Grid>
+</UserControl>

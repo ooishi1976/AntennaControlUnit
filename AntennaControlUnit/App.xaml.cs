@@ -39,6 +39,7 @@ public partial class App : AppBase
         services.AddTransient<AxialRatioCorrectionTestPanel>();
         services.AddTransient<RadiationPatternTestPanel>();
         services.AddTransient<WriteCorrectionValuesPanel>();
+        services.AddTransient<CorrectionTableViewPanel>();
 
         // VM
         services.AddSingleton<AppStatusModel>();

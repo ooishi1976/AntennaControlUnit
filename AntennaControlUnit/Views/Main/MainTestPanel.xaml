@@ -46,12 +46,11 @@
             <Grid.ColumnDefinitions>
                 <ColumnDefinition />
                 <ColumnDefinition Width="5" />
-                <ColumnDefinition Width="auto"/>
+                <!-- 右の列はAutoにすると、中の「*」の列(DataGridの列やTextBox)がつぶれるため、幅を指定する -->
+                <ColumnDefinition Width="420" MinWidth="360" />
             </Grid.ColumnDefinitions>
             <materialDesign:Card Style="{StaticResource GroupCardStyle}">
-                <StackPanel HorizontalAlignment="Stretch" VerticalAlignment="Stretch">
-                    <TextBlock Text="(ﾟдﾟ)ｳﾏｰ" />
-                </StackPanel>
+                <ContentControl Content="{Binding CenterPanel}" />
             </materialDesign:Card>
             <GridSplitter Grid.Column="1" 
                           HorizontalAlignment="Stretch" 

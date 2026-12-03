@@ -38,29 +38,29 @@
 
             <TextBlock Grid.Row="0" Grid.Column="0" Text="REV補正データ" />
             <TextBox Grid.Row="0" Grid.Column="1" />
-            <Button Grid.Row="0" Grid.Column="2">
-                <materialDesign:PackIcon Kind="DotsHorizontal" Style="{StaticResource ButtonIconStyle}"/>
+            <Button Grid.Row="0" Grid.Column="2" Style="{StaticResource ImageButton}">
+                <materialDesign:PackIcon Kind="DotsHorizontal" />
             </Button>
 
             <TextBlock Grid.Row="1" Grid.Column="0" Text="軸比補正データ" />
             <TextBox Grid.Row="1" Grid.Column="1" />
-            <Button Grid.Row="1" Grid.Column="2">
-                <materialDesign:PackIcon Kind="DotsHorizontal" Style="{StaticResource ButtonIconStyle}"/>
+            <Button Grid.Row="1" Grid.Column="2" Style="{StaticResource ImageButton}">
+                <materialDesign:PackIcon Kind="DotsHorizontal" />
             </Button>
 
             <!-- 軸比補正用Portの指定(Ka帯のみ)。軸比補正機能がONのときだけ使う。
                  軸比補正データと同じファイルか、.iniで足りるかは顧客に確認中 -->
             <TextBlock Grid.Row="2" Grid.Column="0" Text="軸比補正用Port" />
             <TextBox Grid.Row="2" Grid.Column="1" />
-            <Button Grid.Row="2" Grid.Column="2">
-                <materialDesign:PackIcon Kind="DotsHorizontal" Style="{StaticResource ButtonIconStyle}"/>
+            <Button Grid.Row="2" Grid.Column="2" Style="{StaticResource ImageButton}">
+                <materialDesign:PackIcon Kind="DotsHorizontal" />
             </Button>
 
             <!-- 特定PortのON/OFF制御(要求機能 4-3) -->
             <TextBlock Grid.Row="3" Grid.Column="0" Text="Port ON/OFF" />
             <TextBox Grid.Row="3" Grid.Column="1" />
-            <Button Grid.Row="3" Grid.Column="2">
-                <materialDesign:PackIcon Kind="DotsHorizontal" Style="{StaticResource ButtonIconStyle}"/>
+            <Button Grid.Row="3" Grid.Column="2" Style="{StaticResource ImageButton}">
+                <materialDesign:PackIcon Kind="DotsHorizontal" />
             </Button>
 
             <!-- 動作周波数はVNA設定の値を映すだけにする（変更はVNA設定で行う） -->

@@ -4,6 +4,11 @@
     <ResourceDictionary.MergedDictionaries>
         <ResourceDictionary Source="/AntennaControlUnit;component/Styles/FontResources.xaml" />
     </ResourceDictionary.MergedDictionaries>
+    <!-- MaterialDesignのDataGridCellは、文字色を親の行から取るバインドを持つ。
+         表の行を入れ替えると、捨てられるセルでバインドエラーになるため、アプリ全体で打ち消す。
+         MaterialDesignの表を使うときは、その表にスタイルを明示して指定する -->
+    <Style TargetType="DataGridCell" />
+
     <Color x:Key="MessageDialogPanelColor">Transparent</Color>
     <Style x:Key="MessageDialogButtonStyle" TargetType="Button">
         <Setter Property="FontFamily" Value="{DynamicResource MessageDialogFontFamily}" />

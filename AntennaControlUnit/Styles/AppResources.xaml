@@ -24,6 +24,8 @@
     <SolidColorBrush x:Key="StatusBgColor" Color="LightCyan" />
     <SolidColorBrush x:Key="StatusWarnBgColor" Color="NavajoWhite" />
     <SolidColorBrush x:Key="NoteFgColor" Color="{StaticResource RedPrimary900}" />
+    <!-- 表の、1行おきの背景色 -->
+    <SolidColorBrush x:Key="AlternatingRowBgColor" Color="#EEF7F6" />
     <!-- SolidColorBrush x:Key="DebugBgColor" Color="#FF8000" /-->
     <SolidColorBrush x:Key="DebugBgColor" Color="NavajoWhite" />
     <SolidColorBrush x:Key="EmergencyFillColor" Color="{StaticResource RedSecondary400}" />

@@ -67,4 +67,52 @@
         <Setter Property="Margin" Value="3" />
         <Setter Property="Padding" Value="3" />
     </Style>
+
+    <!-- 余白の小さい表。MaterialDesignのDataGridは使わず、WPF標準の見た目を土台にする -->
+    <Style x:Key="CommonDataGrid" TargetType="DataGrid">
+        <Setter Property="RowStyle" Value="{x:Null}" />
+        <Setter Property="CellStyle" Value="{x:Null}" />
+        <Setter Property="ColumnHeaderStyle" Value="{x:Null}" />
+        <Setter Property="RowHeaderStyle" Value="{x:Null}" />
+        <Setter Property="IsReadOnly" Value="True" />
+        <Setter Property="AutoGenerateColumns" Value="False" />
+        <Setter Property="CanUserAddRows" Value="False" />
+        <Setter Property="CanUserSortColumns" Value="False" />
+        <Setter Property="HeadersVisibility" Value="Column" />
+        <Setter Property="SelectionMode" Value="Single" />
+        <Setter Property="RowHeight" Value="28" />
+        <Setter Property="Background" Value="White" />
+        <Setter Property="BorderBrush" Value="Silver" />
+        <Setter Property="GridLinesVisibility" Value="Horizontal" />
+        <Setter Property="HorizontalGridLinesBrush" Value="#E0E0E0" />
+        <Setter Property="AlternationCount" Value="2" />
+        <!-- 色はAppResourcesにあり、このファイルより後に定義されるため、DynamicResourceで参照する -->
+        <Setter Property="AlternatingRowBackground" Value="{DynamicResource AlternatingRowBgColor}" />
+        <Style.Resources>
+            <!-- アプリ全体に当たるMaterialDesignの暗黙スタイルを打ち消す -->
+            <Style TargetType="DataGridRow" />
+            <!-- 標準のセルは中身が上に寄るため、テンプレートで上下の中央に置く。
+                 列にElementStyleを指定しなくても(自動で作る列でも)そろう -->
+            <Style TargetType="DataGridCell">
+                <Setter Property="Padding" Value="4,0" />
+                <Setter Property="Template">
+                    <Setter.Value>
+                        <ControlTemplate TargetType="DataGridCell">
+                            <Border Padding="{TemplateBinding Padding}"
+                                    Background="{TemplateBinding Background}"
+                                    BorderBrush="{TemplateBinding BorderBrush}"
+                                    BorderThickness="{TemplateBinding BorderThickness}"
+                                    SnapsToDevicePixels="True">
+                                <ContentPresenter VerticalAlignment="Center"
+                                                  SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}" />
+                            </Border>
+                        </ControlTemplate>
+                    </Setter.Value>
+                </Setter>
+            </Style>
+            <Style TargetType="DataGridColumnHeader">
+                <Setter Property="Padding" Value="4" />
+            </Style>
+        </Style.Resources>
+    </Style>
 </ResourceDictionary>
