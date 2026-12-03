@@ -14,10 +14,10 @@ public partial class ModuleSelectionPanelViewModel : ObservableObject
     [ObservableProperty]
     public partial Dictionary<ModuleKinds, string> ModuleKindItems { get; set; } = new ()
     {
-        { ModuleKinds.Kind1, "種類１" },
-        { ModuleKinds.Kind2, "種類２" },
-        { ModuleKinds.Kind3, "種類３" },
-        { ModuleKinds.Kind4, "種類４" },
+        { ModuleKinds.Kind1, "Ka帯送信" },
+        { ModuleKinds.Kind2, "Ka帯受信" },
+        { ModuleKinds.Kind3, "X帯送信" },
+        { ModuleKinds.Kind4, "X帯受信" },
     };
 
     /// <summary>

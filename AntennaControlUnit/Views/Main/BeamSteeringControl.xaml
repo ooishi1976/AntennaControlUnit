@@ -34,8 +34,6 @@
                 <RowDefinition Height="Auto" />
                 <RowDefinition Height="Auto" />
                 <RowDefinition Height="Auto" />
-                <RowDefinition Height="Auto" />
-                <RowDefinition Height="Auto" />
             </Grid.RowDefinitions>
 
             <TextBlock Grid.Row="0" Grid.Column="0" Text="REV補正データ" />
@@ -50,43 +48,58 @@
                 <materialDesign:PackIcon Kind="DotsHorizontal" Style="{StaticResource ButtonIconStyle}"/>
             </Button>
 
-            <!-- 動作周波数はVNA設定の値を映すだけにする（変更はVNA設定で行う） -->
-            <TextBlock Grid.Row="2" Grid.Column="0" Text="動作周波数" />
-            <TextBox Grid.Row="2" Grid.Column="1" IsReadOnly="True" />
-            <TextBlock Grid.Row="2" Grid.Column="2" Text="MHz" Grid.ColumnSpan="2" />
+            <!-- 軸比補正用Portの指定(Ka帯のみ)。軸比補正機能がONのときだけ使う。
+                 軸比補正データと同じファイルか、.iniで足りるかは顧客に確認中 -->
+            <TextBlock Grid.Row="2" Grid.Column="0" Text="軸比補正用Port" />
+            <TextBox Grid.Row="2" Grid.Column="1" />
+            <Button Grid.Row="2" Grid.Column="2">
+                <materialDesign:PackIcon Kind="DotsHorizontal" Style="{StaticResource ButtonIconStyle}"/>
+            </Button>
 
-            <TextBlock Grid.Row="3" Grid.Column="0" Text="走査角 θ0" />
+            <!-- 特定PortのON/OFF制御(要求機能 4-3) -->
+            <TextBlock Grid.Row="3" Grid.Column="0" Text="Port ON/OFF" />
             <TextBox Grid.Row="3" Grid.Column="1" />
-            <TextBlock Grid.Row="3" Grid.Column="2" Text="deg" Grid.ColumnSpan="2" />
+            <Button Grid.Row="3" Grid.Column="2">
+                <materialDesign:PackIcon Kind="DotsHorizontal" Style="{StaticResource ButtonIconStyle}"/>
+            </Button>
 
-            <TextBlock Grid.Row="4" Grid.Column="0" Text="走査角 φ0" />
-            <TextBox Grid.Row="4" Grid.Column="1" />
-            <TextBlock Grid.Row="4" Grid.Column="2" Text="deg" Grid.ColumnSpan="2" />
+            <!-- 動作周波数はVNA設定の値を映すだけにする（変更はVNA設定で行う） -->
+            <TextBlock Grid.Row="4" Grid.Column="0" Text="動作周波数" />
+            <TextBox Grid.Row="4" Grid.Column="1" IsReadOnly="True" />
+            <TextBlock Grid.Row="4" Grid.Column="2" Text="MHz" Grid.ColumnSpan="2" />
 
-            <TextBlock Grid.Row="5" Grid.Column="0" Text="偏波 送信" />
-            <ListBox Grid.Row="5" Grid.Column="1" Grid.ColumnSpan="2" HorizontalAlignment="Left"
-                     Style="{StaticResource CommonSegmentedListBox}" SelectedIndex="0">
-                <ListBoxItem Content="なし" />
-                <ListBoxItem Content="右" />
-                <ListBoxItem Content="左" />
-            </ListBox>
+            <TextBlock Grid.Row="5" Grid.Column="0" Text="走査角 θ0" />
+            <TextBox Grid.Row="5" Grid.Column="1" />
+            <TextBlock Grid.Row="5" Grid.Column="2" Text="deg" Grid.ColumnSpan="2" />
 
-            <TextBlock Grid.Row="6" Grid.Column="0" Text="偏波 受信" />
-            <ListBox Grid.Row="6" Grid.Column="1" Grid.ColumnSpan="2" HorizontalAlignment="Left"
-                     Style="{StaticResource CommonSegmentedListBox}" SelectedIndex="0">
-                <ListBoxItem Content="なし" />
-                <ListBoxItem Content="右" />
-                <ListBoxItem Content="左" />
-            </ListBox>
+            <TextBlock Grid.Row="6" Grid.Column="0" Text="走査角 φ0" />
+            <TextBox Grid.Row="6" Grid.Column="1" />
+            <TextBlock Grid.Row="6" Grid.Column="2" Text="deg" Grid.ColumnSpan="2" />
 
-            <TextBlock Grid.Row="7" Grid.Column="0" Text="軸比補正機能" />
+            <TextBlock Grid.Row="7" Grid.Column="0" Text="偏波 送信" />
             <ListBox Grid.Row="7" Grid.Column="1" Grid.ColumnSpan="2" HorizontalAlignment="Left"
+                     Style="{StaticResource CommonSegmentedListBox}" SelectedIndex="0">
+                <ListBoxItem Content="なし" />
+                <ListBoxItem Content="右" />
+                <ListBoxItem Content="左" />
+            </ListBox>
+
+            <TextBlock Grid.Row="8" Grid.Column="0" Text="偏波 受信" />
+            <ListBox Grid.Row="8" Grid.Column="1" Grid.ColumnSpan="2" HorizontalAlignment="Left"
+                     Style="{StaticResource CommonSegmentedListBox}" SelectedIndex="0">
+                <ListBoxItem Content="なし" />
+                <ListBoxItem Content="右" />
+                <ListBoxItem Content="左" />
+            </ListBox>
+
+            <TextBlock Grid.Row="9" Grid.Column="0" Text="軸比補正機能" />
+            <ListBox Grid.Row="9" Grid.Column="1" Grid.ColumnSpan="2" HorizontalAlignment="Left"
                      Style="{StaticResource CommonSegmentedListBox}" SelectedIndex="0">
                 <ListBoxItem Content="なし" />
                 <ListBoxItem Content="あり" />
             </ListBox>
 
-            <Button Grid.Row="8" Grid.Column="1" Grid.ColumnSpan="2" HorizontalAlignment="Left"
+            <Button Grid.Row="10" Grid.Column="1" Grid.ColumnSpan="2" HorizontalAlignment="Left"
                     Content="ビーム走査開始" />
         </Grid>
     </GroupBox>
