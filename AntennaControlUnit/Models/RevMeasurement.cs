@@ -1,0 +1,77 @@
+﻿using System;
+using System.Linq;
+
+namespace AntennaControlUnit.Models;
+
+/// <summary>
+/// REVの1port分の測定結果と、一次フーリエ級数展開で求めたCos近似曲線
+/// </summary>
+public class RevMeasurement
+{
+    /// <summary>
+    /// 素子番号
+    /// </summary>
+    public int ElementNumber { get; }
+
+    /// <summary>
+    /// port名(A、B)
+    /// </summary>
+    public string PortName { get; }
+
+    /// <summary>
+    /// 位相状態ごとの角度[°]
+    /// </summary>
+    public double[] Angles { get; }
+
+    /// <summary>
+    /// 位相状態ごとの透過係数レベル
+    /// </summary>
+    public double[] Levels { get; }
+
+    /// <summary>
+    /// 近似曲線の平均値
+    /// </summary>
+    private readonly double _mean;
+
+    /// <summary>
+    /// 近似曲線のcosの係数
+    /// </summary>
+    private readonly double _cos;
+
+    /// <summary>
+    /// 近似曲線のsinの係数
+    /// </summary>
+    private readonly double _sin;
+
+    /// <summary>
+    /// 近似曲線の山から谷までの大きさ
+    /// </summary>
+    public double PeakToPeak => 2.0 * Math.Sqrt(_cos * _cos + _sin * _sin);
+
+    /// <summary>
+    /// コンストラクタ
+    /// </summary>
+    /// <param name="elementNumber">素子番号</param>
+    /// <param name="portName">port名</param>
+    /// <param name="levels">位相状態の順に並んだ透過係数レベル。位相状態は1周を等分する</param>
+    public RevMeasurement(int elementNumber, string portName, double[] levels)
+    {
+        ElementNumber = elementNumber;
+        PortName = portName;
+        Levels = levels;
+        Angles = Enumerable.Range(0, levels.Length).Select(i => i * 360.0 / levels.Length).ToArray();
+        _mean = levels.Average();
+        _cos = 2.0 * levels.Zip(Angles, (level, angle) => level * Math.Cos(ToRadian(angle))).Average();
+        _sin = 2.0 * levels.Zip(Angles, (level, angle) => level * Math.Sin(ToRadian(angle))).Average();
+    }
+
+    /// <summary>
+    /// 指定した角度の、近似曲線の値
+    /// </summary>
+    public double GetFitLevel(double angle)
+    {
+        return _mean + _cos * Math.Cos(ToRadian(angle)) + _sin * Math.Sin(ToRadian(angle));
+    }
+
+    private static double ToRadian(double angle) => angle * Math.PI / 180.0;
+}

@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Input;
@@ -16,6 +16,11 @@ public partial class ElementMapPanel : UserControl
     /// 最初の表示で全体表示にしたか
     /// </summary>
     private bool _isFitted = false;
+
+    /// <summary>
+    /// 全体表示にしたときの拡大率。この拡大率のままなら、表示の大きさが変わったら全体表示にし直す
+    /// </summary>
+    private double _fitZoom = double.NaN;
 
     public ElementMapPanel()
     {
@@ -38,6 +43,46 @@ public partial class ElementMapPanel : UserControl
         FitToView();
     }
 
+    private void OnMapDoubleClick(object sender, MouseButtonEventArgs e)
+    {
+        if (DataContext is ElementMapPanelViewModel viewModel && viewModel.OpenRevGraphCommand.CanExecute(null))
+        {
+            viewModel.OpenRevGraphCommand.Execute(null);
+        }
+    }
+
+    private void OnMapSizeChanged(object sender, SizeChangedEventArgs e)
+    {
+        if (DataContext is ElementMapPanelViewModel viewModel && viewModel.Zoom == _fitZoom)
+        {
+            // レイアウトの途中で拡大率を変えないよう、後で行う
+            Dispatcher.BeginInvoke(FitToView, DispatcherPriority.Loaded);
+        }
+    }
+
+    private void OnMapKeyDown(object sender, KeyEventArgs e)
+    {
+        var (dx, dy) = e.Key switch
+        {
+            Key.Left => (-1, 0),
+            Key.Right => (1, 0),
+            Key.Up => (0, -1),
+            Key.Down => (0, 1),
+            _ => (0, 0),
+        };
+        if (DataContext is ElementMapPanelViewModel viewModel && (dx, dy) != (0, 0) && sender is ListBox map)
+        {
+            viewModel.MoveSelection(dx, dy);
+            if (map.ItemContainerGenerator.ContainerFromItem(viewModel.SelectedElement) is ListBoxItem item)
+            {
+                item.Focus();
+                item.BringIntoView();
+            }
+            // 標準の矢印キーの動き(並び順の移動とスクロール)は使わない
+            e.Handled = true;
+        }
+    }
+
     private void OnMapMouseWheel(object sender, MouseWheelEventArgs e)
     {
         if (Keyboard.Modifiers.HasFlag(ModifierKeys.Control) && DataContext is ElementMapPanelViewModel viewModel)
@@ -57,6 +102,7 @@ public partial class ElementMapPanel : UserControl
         {
             var zoom = Math.Min(MapScroll.ActualWidth / viewModel.MapWidth, MapScroll.ActualHeight / viewModel.MapHeight);
             viewModel.Zoom = Math.Clamp(zoom, 0.2, 3.0);
+            _fitZoom = viewModel.Zoom;
         }
     }
 }

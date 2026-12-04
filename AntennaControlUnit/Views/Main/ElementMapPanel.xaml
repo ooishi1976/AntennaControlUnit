@@ -1,4 +1,4 @@
-<UserControl x:Class="AntennaControlUnit.Views.Main.ElementMapPanel"
+﻿<UserControl x:Class="AntennaControlUnit.Views.Main.ElementMapPanel"
              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
@@ -6,7 +6,7 @@
              xmlns:converters="clr-namespace:AntennaControlUnit.Converters"
              xmlns:models="clr-namespace:AntennaControlUnit.ViewModels.Main"
              mc:Ignorable="d"
-             d:DataContext="{d:DesignInstance models:ElementMapPanelViewModel, IsDesignTimeCreatable=True}"
+             d:DataContext="{d:DesignInstance models:ElementMapPanelViewModel, IsDesignTimeCreatable=False}"
              d:DesignHeight="900" d:DesignWidth="1300">
     <UserControl.Resources>
         <ResourceDictionary>
@@ -43,12 +43,23 @@
             <TextBlock Text="{Binding Zoom, StringFormat={}{0:P0}}" />
         </StackPanel>
 
-        <!-- 選んだ素子の内容 -->
-        <TextBlock DockPanel.Dock="Bottom" Margin="6"
-                   Text="{Binding SelectedElement.SummaryText, FallbackValue=素子をクリックすると内容を表示します}" />
+        <!-- 選んだ素子の内容。REV試験で素子マップだけを出しているときは、測定済みの素子をグラフで開ける(ダブルクリックでも開く) -->
+        <StackPanel DockPanel.Dock="Bottom" Orientation="Horizontal" MinHeight="38">
+            <Button Content="グラフを見る" Command="{Binding OpenRevGraphCommand}">
+                <Button.Visibility>
+                    <Binding Path="IsRevGraphButtonVisible">
+                        <Binding.Converter>
+                            <BooleanToVisibilityConverter />
+                        </Binding.Converter>
+                    </Binding>
+                </Button.Visibility>
+            </Button>
+            <TextBlock Margin="6" VerticalAlignment="Center"
+                       Text="{Binding SelectedElement.SummaryText, FallbackValue=素子をクリックすると内容を表示します}" />
+        </StackPanel>
 
         <!-- 素子マップ。Ctrl+ホイールで拡大・縮小する -->
-        <ScrollViewer x:Name="MapScroll" HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Auto"
+        <ScrollViewer x:Name="MapScroll" SizeChanged="OnMapSizeChanged" HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Auto"
                       PreviewMouseWheel="OnMapMouseWheel">
             <!-- 拡大はRenderTransformで行い、素子のレイアウトをやり直さない。
                  スクロール範囲は外側のCanvasの大きさで決める(Canvasは子を切り抜かない) -->
@@ -57,7 +68,9 @@
             <!-- 縮小すると素子の境目が画素の端数になるため、輪郭のぼかしを切って薄い線が出ないようにする -->
             <ListBox ItemsSource="{Binding Elements}" SelectedItem="{Binding SelectedElement}"
                      Width="{Binding MapWidth}" Height="{Binding MapHeight}"
-                     RenderOptions.EdgeMode="Aliased">
+                     RenderOptions.EdgeMode="Aliased"
+                     MouseDoubleClick="OnMapDoubleClick"
+                     PreviewKeyDown="OnMapKeyDown">
                 <ListBox.RenderTransform>
                     <ScaleTransform ScaleX="{Binding DataContext.Zoom, RelativeSource={RelativeSource AncestorType=UserControl}}"
                                     ScaleY="{Binding DataContext.Zoom, RelativeSource={RelativeSource AncestorType=UserControl}}" />

@@ -1,9 +1,11 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
+using System.ComponentModel;
 using System.Linq;
 using AntennaControlUnit.Enums;
 using AntennaControlUnit.Models;
 using CommunityToolkit.Mvvm.ComponentModel;
+using CommunityToolkit.Mvvm.Input;
 
 namespace AntennaControlUnit.ViewModels.Main;
 
@@ -45,13 +47,40 @@ public partial class ElementMapPanelViewModel : ObservableObject
     /// 選んでいる素子
     /// </summary>
     [ObservableProperty]
+    [NotifyCanExecuteChangedFor(nameof(OpenRevGraphCommand))]
     public partial ElementMapItem? SelectedElement { get; set; }
 
     /// <summary>
     /// 表示するport(0=A、1=B)
     /// </summary>
     [ObservableProperty]
+    [NotifyCanExecuteChangedFor(nameof(OpenRevGraphCommand))]
     public partial int SelectedPortIndex { get; set; } = 0;
+
+    /// <summary>
+    /// REVのグラフと連動するか(REV試験のメニューのときだけ)
+    /// </summary>
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(IsRevGraphButtonVisible))]
+    public partial bool IsRevGraphVisible { get; set; } = false;
+
+    /// <summary>
+    /// 「グラフを見る」を出すか。グラフを並べているときは、選ぶだけで切り替わるので出さない
+    /// </summary>
+    public bool IsRevGraphButtonVisible =>
+        IsRevGraphVisible && _revTestPanelViewModel.CenterViewIndex == RevTestPanelViewModel.MapViewIndex;
+
+    /// <summary>
+    /// グラフに合わせて、素子の選択を変えている途中か
+    /// </summary>
+    private bool _isSyncing = false;
+
+    private readonly RevTestPanelViewModel _revTestPanelViewModel;
+
+    /// <summary>
+    /// 表示しているportの名前
+    /// </summary>
+    private string SelectedPortName => SelectedPortIndex == 0 ? "A" : "B";
 
     /// <summary>
     /// 拡大率
@@ -85,8 +114,10 @@ public partial class ElementMapPanelViewModel : ObservableObject
     /// <summary>
     /// コンストラクタ
     /// </summary>
-    public ElementMapPanelViewModel()
+    public ElementMapPanelViewModel(RevTestPanelViewModel revTestPanelViewModel)
     {
+        _revTestPanelViewModel = revTestPanelViewModel;
+        _revTestPanelViewModel.PropertyChanged += OnRevTestPropertyChanged;
         Elements = Enumerable.Range(0, Columns * RowCount)
             .Select(i => new ElementMapItem
             {
@@ -115,6 +146,103 @@ public partial class ElementMapPanelViewModel : ObservableObject
     partial void OnSelectedPortIndexChanged(int value)
     {
         LoadValues(value);
+        ShowSelectionOnRevGraph();
+    }
+
+    partial void OnSelectedElementChanged(ElementMapItem? value)
+    {
+        ShowSelectionOnRevGraph();
+    }
+
+    partial void OnIsRevGraphVisibleChanged(bool value)
+    {
+        // ほかの試験で選び直した素子を、REVに戻ったときのグラフに反映する
+        if (!_revTestPanelViewModel.IsFollowing)
+        {
+            ShowSelectionOnRevGraph();
+        }
+    }
+
+    /// <summary>
+    /// 選んでいる素子を、上下左右の隣に移す
+    /// </summary>
+    public void MoveSelection(int dx, int dy)
+    {
+        if (SelectedElement is ElementMapItem current)
+        {
+            SelectedElement = Elements.FirstOrDefault(x => x.GridX == current.GridX + dx && x.GridY == current.GridY + dy)
+                ?? current;
+        }
+    }
+
+    /// <summary>
+    /// グラフを並べて表示しているときは、選んだ素子とportをグラフに出す
+    /// </summary>
+    private void ShowSelectionOnRevGraph()
+    {
+        if (IsRevGraphVisible
+            && !_isSyncing
+            && _revTestPanelViewModel.CenterViewIndex == RevTestPanelViewModel.SplitViewIndex
+            && SelectedElement is not null)
+        {
+            _revTestPanelViewModel.SelectPort(SelectedElement.Number, SelectedPortName);
+        }
+    }
+
+    /// <summary>
+    /// グラフの「前のport」「次のport」に合わせて、素子の選択を移す
+    /// </summary>
+    private void SelectDisplayedPort()
+    {
+        if (IsRevGraphVisible
+            && !_revTestPanelViewModel.IsFollowing
+            && _revTestPanelViewModel.Measurement is RevMeasurement measurement)
+        {
+            _isSyncing = true;
+            SelectedPortIndex = measurement.PortName == "A" ? 0 : 1;
+            SelectedElement = Elements[measurement.ElementNumber - 1];
+            _isSyncing = false;
+        }
+    }
+
+    private bool CanOpenRevGraph()
+    {
+        return SelectedElement is not null
+            && _revTestPanelViewModel.FindMeasurement(SelectedElement.Number, SelectedPortName) is not null;
+    }
+
+    /// <summary>
+    /// 選んでいる素子とportのREVの結果を、グラフで開く
+    /// </summary>
+    [RelayCommand(CanExecute = nameof(CanOpenRevGraph))]
+    private void OpenRevGraph()
+    {
+        if (SelectedElement is not null)
+        {
+            _revTestPanelViewModel.OpenMeasurement(SelectedElement.Number, SelectedPortName);
+        }
+    }
+
+    private void OnRevTestPropertyChanged(object? sender, PropertyChangedEventArgs e)
+    {
+        switch (e.PropertyName)
+        {
+            case nameof(RevTestPanelViewModel.CompletedCount):
+                // 測定が進むと、開ける素子が増える
+                OpenRevGraphCommand.NotifyCanExecuteChanged();
+                break;
+            case nameof(RevTestPanelViewModel.Measurement):
+                SelectDisplayedPort();
+                break;
+            case nameof(RevTestPanelViewModel.CenterViewIndex):
+                OnPropertyChanged(nameof(IsRevGraphButtonVisible));
+                // 測定を追いかけているときは、グラフを選択で上書きしない
+                if (!_revTestPanelViewModel.IsFollowing)
+                {
+                    ShowSelectionOnRevGraph();
+                }
+                break;
+        }
     }
 
     /// <summary>

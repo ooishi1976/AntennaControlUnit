@@ -78,8 +78,8 @@
                 <TextBox Grid.Row="4" Grid.Column="1" />
 
                 <StackPanel Grid.Row="5" Grid.Column="1" Grid.ColumnSpan="2" Orientation="Horizontal">
-                    <Button Content="実行" />
-                    <Button Content="中断" />
+                    <Button Content="実行" Command="{Binding StartRevCommand}" />
+                    <Button Content="中断" Command="{Binding CancelRevCommand}" />
                 </StackPanel>
             </Grid>
         </GroupBox>

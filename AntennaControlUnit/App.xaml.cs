@@ -42,6 +42,8 @@ public partial class App : AppBase
         services.AddTransient<CorrectionTableViewPanel>();
         // 素子マップは作り直すと時間がかかるため、1つを使い回す
         services.AddSingleton<ElementMapPanel>();
+        // REVの中央は、グラフと仕切りの幅を保つため、1つを使い回す
+        services.AddSingleton<RevCenterPanel>();
 
         // VM
         services.AddSingleton<AppStatusModel>();
