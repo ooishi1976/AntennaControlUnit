@@ -166,6 +166,12 @@
                 <Setter Property="ClipContent" Value="True" />
             </Style>
         </Style.Resources>
+        <Style.Triggers>
+            <!-- 複数選択のときは、選択中の項目をもう一度押すと外せるようにする -->
+            <Trigger Property="SelectionMode" Value="Multiple">
+                <Setter Property="materialDesign:ListBoxAssist.CanUserToggleSelectedItem" Value="True" />
+            </Trigger>
+        </Style.Triggers>
     </Style>
 
     <Style x:Key="MainWindowStyle" TargetType="Window" BasedOn="{StaticResource MaterialDesignWindow}">

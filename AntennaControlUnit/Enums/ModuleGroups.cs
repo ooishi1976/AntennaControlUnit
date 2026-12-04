@@ -36,3 +36,19 @@ public enum ModuleGroups
     /// </summary>
     Group5
 }
+
+public static class ModuleGroupsExtensions
+{
+    public static string Name(this ModuleGroups kind)
+    {
+        return kind switch
+        {
+            ModuleGroups.Group1 => "系統１",
+            ModuleGroups.Group2 => "系統２",
+            ModuleGroups.Group3 => "系統３",
+            ModuleGroups.Group4 => "系統４",
+            ModuleGroups.Group5 => "系統５",
+            _ => string.Empty
+        };
+    }
+}

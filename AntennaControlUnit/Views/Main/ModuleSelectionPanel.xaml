@@ -8,7 +8,7 @@
              xmlns:models="clr-namespace:AntennaControlUnit.ViewModels.Main"
              mc:Ignorable="d" 
              d:DataContext="{d:DesignInstance models:ModuleSelectionPanelViewModel, IsDesignTimeCreatable=False}"
-             d:DesignHeight="450" d:DesignWidth="1980">
+             d:DesignHeight="50" d:DesignWidth="1980">
     <UserControl.Resources>
         <ResourceDictionary>
             <ResourceDictionary.MergedDictionaries>
@@ -16,27 +16,47 @@
             </ResourceDictionary.MergedDictionaries>
         </ResourceDictionary>
     </UserControl.Resources>
-    <Grid TextElement.FontSize="{StaticResource BodyFontSize}">
+    <Grid TextElement.FontSize="{StaticResource BodyFontSize}" VerticalAlignment="Bottom">
         <Grid.Resources>
             <Style TargetType="TextBlock" BasedOn="{StaticResource CaptionTextBlock}"/>
         </Grid.Resources>
         <Grid.ColumnDefinitions>
             <ColumnDefinition Width="Auto" />
             <ColumnDefinition Width="Auto" />
-            <ColumnDefinition Width="Auto" />
-            <ColumnDefinition Width="Auto" />
         </Grid.ColumnDefinitions>
-        <TextBlock  Grid.Column="0" Text="種類" Visibility="Collapsed" />
-        <ComboBox Grid.Column="1"
-                  ItemsSource="{Binding ModuleKindItems}"
-                  DisplayMemberPath="Value"
-                  SelectedValuePath="Key"
-                  SelectedValue="{Binding ModuleKind}"/>
-        <TextBlock Grid.Column="2" Text="系統" Visibility="Collapsed"  />
-        <ComboBox Grid.Column="3" 
-                  ItemsSource="{Binding ModuleGroupItems}" 
-                  DisplayMemberPath="Value"
-                  SelectedValuePath="Key"
-                  SelectedValue="{Binding ModuleGroups}" />
+        <Grid.RowDefinitions>
+            <RowDefinition Height="auto" />
+            <RowDefinition Height="auto" />
+        </Grid.RowDefinitions>
+        <TextBlock Grid.Row="0" Grid.Column="0" Text="種類" />
+        <TextBlock Grid.Row="1" Grid.Column="0" Text="系統" />
+        <ListBox Grid.Row="0" Grid.Column="1" Style="{StaticResource CommonSegmentedListBox}"
+                 ItemsSource="{Binding ModuleKindViewSource.View}"
+                 SelectionMode="Multiple">
+            <ListBox.ItemTemplate>
+                <DataTemplate DataType="models:ModuleKindViewModel">
+                    <TextBlock Text="{Binding Name}" />
+                </DataTemplate>
+            </ListBox.ItemTemplate>
+            <ListBox.ItemContainerStyle>
+                <Style TargetType="ListBoxItem" BasedOn="{StaticResource CommonSegmentedListBoxItem}">
+                    <Setter Property="IsSelected" Value="{Binding IsSelected, Mode=TwoWay}" />
+                </Style>
+            </ListBox.ItemContainerStyle>
+        </ListBox>
+        <ListBox Grid.Row="1" Grid.Column="1" Style="{StaticResource CommonSegmentedListBox}"
+                 ItemsSource="{Binding ModuleGroupViewSource.View}"
+                 SelectionMode="Multiple">
+            <ListBox.ItemTemplate>
+                <DataTemplate DataType="models:ModuleGroupViewModel">
+                    <TextBlock Text="{Binding Name}" />
+                </DataTemplate>
+            </ListBox.ItemTemplate>
+            <ListBox.ItemContainerStyle>
+                <Style TargetType="ListBoxItem" BasedOn="{StaticResource CommonSegmentedListBoxItem}">
+                    <Setter Property="IsSelected" Value="{Binding IsSelected, Mode=TwoWay}" />
+                </Style>
+            </ListBox.ItemContainerStyle>
+        </ListBox>
     </Grid>
 </UserControl>
