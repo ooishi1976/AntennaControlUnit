@@ -1,18 +1,18 @@
 ﻿<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
                     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
                     xmlns:system="clr-namespace:System;assembly=System.Runtime">
-    <FontFamily x:Key="DefaultFontFamily">Meiryo</FontFamily>
-    <system:Double x:Key="DefaultFontSize">12</system:Double>
+    <FontFamily x:Key="DefaultFontFamily">Yu Gothic UI</FontFamily>
+    <system:Double x:Key="DefaultFontSize">14</system:Double>
 
-    <FontFamily x:Key="MessageDialogFontFamily">Meiryo</FontFamily>
-    <system:Double x:Key="MessageDialogFontSize">12</system:Double>
+    <FontFamily x:Key="MessageDialogFontFamily">Yu Gothic UI</FontFamily>
+    <system:Double x:Key="MessageDialogFontSize">14</system:Double>
 
-    <system:Double x:Key="GroupHeaderFontSize">14</system:Double>
-    <system:Double x:Key="CaptionFontSize">12</system:Double>
-    <system:Double x:Key="NoticeFontSize">12</system:Double>
-    <system:Double x:Key="BodyFontSize">12</system:Double>
-    <system:Double x:Key="OptionMenuFontSize">18</system:Double>
-    <system:Double x:Key="TestMenuFontSize">14</system:Double>
+    <system:Double x:Key="GroupHeaderFontSize">16</system:Double>
+    <system:Double x:Key="CaptionFontSize">14</system:Double>
+    <system:Double x:Key="NoticeFontSize">14</system:Double>
+    <system:Double x:Key="BodyFontSize">14</system:Double>
+    <system:Double x:Key="OptionMenuFontSize">20</system:Double>
+    <system:Double x:Key="TestMenuFontSize">16</system:Double>
 
-    <system:Double x:Key="CommonButtonFontSize">12</system:Double>
+    <system:Double x:Key="CommonButtonFontSize">14</system:Double>
 </ResourceDictionary>

@@ -3,6 +3,7 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:materialDesign="http://materialdesigninxaml.net/winfx/xaml/themes"
              xmlns:converters="clr-namespace:AntennaControlUnit.Converters"
              xmlns:models="clr-namespace:AntennaControlUnit.ViewModels.Main"
              mc:Ignorable="d"
@@ -31,17 +32,34 @@
     </UserControl.Resources>
     <DockPanel>
         <!-- 表示の操作 -->
-        <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" Margin="3">
-            <TextBlock Text="port" />
-            <ListBox Style="{StaticResource CommonSegmentedListBox}" SelectedIndex="{Binding SelectedPortIndex}">
-                <ListBoxItem Content="A" />
-                <ListBoxItem Content="B" />
+        <Grid DockPanel.Dock="Top" Margin="3">
+            <Grid.Resources>
+                <Style TargetType="materialDesign:PackIcon" BasedOn="{StaticResource MiddleIcon}" />
+            </Grid.Resources>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition />
+                <ColumnDefinition Width="auto" />
+                <ColumnDefinition Width="auto" />
+            </Grid.ColumnDefinitions>
+            <ListBox Grid.Column="0" Style="{StaticResource CommonSegmentedListBox}"
+                     ItemsSource="{Binding ElementPortTypeItems}"
+                     SelectedValue="{Binding DisplayPortType}"
+                     SelectedValuePath="Key"
+                     DisplayMemberPath="Value"
+                     d:ItemsSource="{d:SampleData ItemCount=2}">
             </ListBox>
-            <Button Content="全体表示" Click="OnFitClick" />
-            <TextBlock Text="拡大" />
-            <Slider Width="220" Minimum="0.2" Maximum="3" Value="{Binding Zoom}" VerticalAlignment="Center" />
-            <TextBlock Text="{Binding Zoom, StringFormat={}{0:P0}}" />
-        </StackPanel>
+            <StackPanel Grid.Column="1" Orientation="Horizontal">
+                <materialDesign:PackIcon Kind="MagnifyMinusOutline" />
+                <Slider Width="220" Minimum="0.2" Maximum="3" Value="{Binding Zoom}" VerticalAlignment="Center" />
+                <!-- TextBlock Text="{Binding Zoom, StringFormat={}{0:P0}}" /-->
+                <materialDesign:PackIcon Kind="MagnifyPlusOutline"/>
+            </StackPanel>
+            <Button Grid.Column="2" Click="OnFitClick" Style="{StaticResource ImageButton}" ToolTip="全体表示">
+                <Button.Content>
+                    <materialDesign:PackIcon Kind="FitToScreenOutline" />
+                </Button.Content>
+            </Button>
+        </Grid>
 
         <!-- 選んだ素子の内容。REV試験で素子マップだけを出しているときは、測定済みの素子をグラフで開ける(ダブルクリックでも開く) -->
         <StackPanel DockPanel.Dock="Bottom" Orientation="Horizontal" MinHeight="38">

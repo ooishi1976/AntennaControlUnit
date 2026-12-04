@@ -4,6 +4,7 @@ using System.ComponentModel;
 using System.Linq;
 using AntennaControlUnit.Enums;
 using AntennaControlUnit.Models;
+using AntennaControlUnit.ViewModels.Main.Rev;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 
@@ -15,7 +16,14 @@ namespace AntennaControlUnit.ViewModels.Main;
 public partial class ElementMapPanelViewModel : ObservableObject
 {
     // モック用の並び。本実装では .ini の素子座標から作る
+    /// <summary>
+    /// 列要素数
+    /// </summary>
     private const int Columns = 28;
+
+    /// <summary>
+    /// 行要素数
+    /// </summary>
     private const int RowCount = 26;
 
     /// <summary>
@@ -50,12 +58,34 @@ public partial class ElementMapPanelViewModel : ObservableObject
     [NotifyCanExecuteChangedFor(nameof(OpenRevGraphCommand))]
     public partial ElementMapItem? SelectedElement { get; set; }
 
+    ///// <summary>
+    ///// 表示するport(0=A、1=B)
+    ///// </summary>
+    //[ObservableProperty]
+    //[NotifyCanExecuteChangedFor(nameof(OpenRevGraphCommand))]
+    //public partial int SelectedPortIndex { get; set; } = 0;
+
+    /// <summary>
+    /// 素子のポートタイプリスト
+    /// </summary>
+    public Dictionary<ElementPortTypes, string> ElementPortTypeItems { get; set; } = new ()
+    {
+        { ElementPortTypes.PortA, ElementPortTypes.PortA.Name() },
+        { ElementPortTypes.PortB, ElementPortTypes.PortB.Name() },
+    };
+
     /// <summary>
     /// 表示するport(0=A、1=B)
     /// </summary>
     [ObservableProperty]
     [NotifyCanExecuteChangedFor(nameof(OpenRevGraphCommand))]
-    public partial int SelectedPortIndex { get; set; } = 0;
+    public partial ElementPortTypes DisplayPortType { get; set; } = ElementPortTypes.PortA;
+
+    partial void OnDisplayPortTypeChanged(ElementPortTypes value)
+    {
+        LoadValues(value == ElementPortTypes.PortA ? 0 : 1);
+        ShowSelectionOnRevGraph();
+    }
 
     /// <summary>
     /// REVのグラフと連動するか(REV試験のメニューのときだけ)
@@ -68,19 +98,20 @@ public partial class ElementMapPanelViewModel : ObservableObject
     /// 「グラフを見る」を出すか。グラフを並べているときは、選ぶだけで切り替わるので出さない
     /// </summary>
     public bool IsRevGraphButtonVisible =>
-        IsRevGraphVisible && _revTestPanelViewModel.CenterViewIndex == RevTestPanelViewModel.MapViewIndex;
+        IsRevGraphVisible && 
+        revTestPanelViewModel.RevTestViewType == RevTestViewTypes.Map;
 
     /// <summary>
     /// グラフに合わせて、素子の選択を変えている途中か
     /// </summary>
-    private bool _isSyncing = false;
+    private bool isSyncing = false;
 
-    private readonly RevTestPanelViewModel _revTestPanelViewModel;
+    private readonly RevTestPanelViewModel revTestPanelViewModel;
 
     /// <summary>
     /// 表示しているportの名前
     /// </summary>
-    private string SelectedPortName => SelectedPortIndex == 0 ? "A" : "B";
+    private string SelectedPortName => DisplayPortType == ElementPortTypes.PortA ? "A" : "B";
 
     /// <summary>
     /// 拡大率
@@ -116,8 +147,8 @@ public partial class ElementMapPanelViewModel : ObservableObject
     /// </summary>
     public ElementMapPanelViewModel(RevTestPanelViewModel revTestPanelViewModel)
     {
-        _revTestPanelViewModel = revTestPanelViewModel;
-        _revTestPanelViewModel.PropertyChanged += OnRevTestPropertyChanged;
+        this.revTestPanelViewModel = revTestPanelViewModel;
+        revTestPanelViewModel.PropertyChanged += OnRevTestPropertyChanged;
         Elements = Enumerable.Range(0, Columns * RowCount)
             .Select(i => new ElementMapItem
             {
@@ -130,7 +161,7 @@ public partial class ElementMapPanelViewModel : ObservableObject
                 Height = TileHeight,
             })
             .ToList();
-        LoadValues(SelectedPortIndex);
+        LoadValues(DisplayPortType == ElementPortTypes.PortA ? 0 : 1);
     }
 
     partial void OnZoomChanged(double value)
@@ -143,12 +174,6 @@ public partial class ElementMapPanelViewModel : ObservableObject
         }
     }
 
-    partial void OnSelectedPortIndexChanged(int value)
-    {
-        LoadValues(value);
-        ShowSelectionOnRevGraph();
-    }
-
     partial void OnSelectedElementChanged(ElementMapItem? value)
     {
         ShowSelectionOnRevGraph();
@@ -157,7 +182,7 @@ public partial class ElementMapPanelViewModel : ObservableObject
     partial void OnIsRevGraphVisibleChanged(bool value)
     {
         // ほかの試験で選び直した素子を、REVに戻ったときのグラフに反映する
-        if (!_revTestPanelViewModel.IsFollowing)
+        if (!revTestPanelViewModel.IsFollowing)
         {
             ShowSelectionOnRevGraph();
         }
@@ -181,11 +206,11 @@ public partial class ElementMapPanelViewModel : ObservableObject
     private void ShowSelectionOnRevGraph()
     {
         if (IsRevGraphVisible
-            && !_isSyncing
-            && _revTestPanelViewModel.CenterViewIndex == RevTestPanelViewModel.SplitViewIndex
+            && !isSyncing
+            && revTestPanelViewModel.RevTestViewType == RevTestViewTypes.MapAndGraph
             && SelectedElement is not null)
         {
-            _revTestPanelViewModel.SelectPort(SelectedElement.Number, SelectedPortName);
+            revTestPanelViewModel.SelectPort(SelectedElement.Number, SelectedPortName);
         }
     }
 
@@ -195,20 +220,21 @@ public partial class ElementMapPanelViewModel : ObservableObject
     private void SelectDisplayedPort()
     {
         if (IsRevGraphVisible
-            && !_revTestPanelViewModel.IsFollowing
-            && _revTestPanelViewModel.Measurement is RevMeasurement measurement)
+            && !revTestPanelViewModel.IsFollowing
+            && revTestPanelViewModel.Measurement is RevMeasurement measurement)
         {
-            _isSyncing = true;
-            SelectedPortIndex = measurement.PortName == "A" ? 0 : 1;
+            isSyncing = true;
+            //SelectedPortIndex = measurement.PortName == "A" ? 0 : 1;
+            DisplayPortType = measurement.PortName == "A" ? ElementPortTypes.PortA : ElementPortTypes.PortB;
             SelectedElement = Elements[measurement.ElementNumber - 1];
-            _isSyncing = false;
+            isSyncing = false;
         }
     }
 
     private bool CanOpenRevGraph()
     {
         return SelectedElement is not null
-            && _revTestPanelViewModel.FindMeasurement(SelectedElement.Number, SelectedPortName) is not null;
+            && revTestPanelViewModel.FindMeasurement(SelectedElement.Number, SelectedPortName) is not null;
     }
 
     /// <summary>
@@ -219,7 +245,7 @@ public partial class ElementMapPanelViewModel : ObservableObject
     {
         if (SelectedElement is not null)
         {
-            _revTestPanelViewModel.OpenMeasurement(SelectedElement.Number, SelectedPortName);
+            revTestPanelViewModel.OpenMeasurement(SelectedElement.Number, SelectedPortName);
         }
     }
 
@@ -234,10 +260,10 @@ public partial class ElementMapPanelViewModel : ObservableObject
             case nameof(RevTestPanelViewModel.Measurement):
                 SelectDisplayedPort();
                 break;
-            case nameof(RevTestPanelViewModel.CenterViewIndex):
+            case nameof(RevTestPanelViewModel.RevTestViewType):
                 OnPropertyChanged(nameof(IsRevGraphButtonVisible));
                 // 測定を追いかけているときは、グラフを選択で上書きしない
-                if (!_revTestPanelViewModel.IsFollowing)
+                if (!revTestPanelViewModel.IsFollowing)
                 {
                     ShowSelectionOnRevGraph();
                 }

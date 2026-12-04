@@ -1,15 +1,18 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Collections.ObjectModel;
 using System.Linq;
 using System.Text;
 using System.Threading;
 using System.Threading.Tasks;
 using System.Windows.Controls;
+using AntennaControlUnit.Enums;
 using AntennaControlUnit.Models;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
+using MaterialDesignThemes.Wpf;
 
-namespace AntennaControlUnit.ViewModels.Main;
+namespace AntennaControlUnit.ViewModels.Main.Rev;
 
 /// <summary>
 /// REV試験のViewModel。右の操作パネルと、中央のグラフの両方で同じインスタンスを使う。
@@ -47,8 +50,8 @@ public partial class RevTestPanelViewModel : ObservableObject
     /// <summary>
     /// 中央の表示
     /// </summary>
-    [ObservableProperty]
-    public partial int CenterViewIndex { get; set; } = SplitViewIndex;
+    //[ObservableProperty]
+    //public partial int CenterViewIndex { get; set; } = SplitViewIndex;
 
     /// <summary>
     /// 中央のパネルに入れる素子マップ。ほかの試験のメニューを開くときは外す
@@ -96,6 +99,7 @@ public partial class RevTestPanelViewModel : ObservableObject
     [ObservableProperty]
     public partial string DisplayPortText { get; private set; } = NoPortText;
 
+
     private const string NoPortText = "素子 ─";
 
     partial void OnMeasurementChanged(RevMeasurement? value)
@@ -115,9 +119,64 @@ public partial class RevTestPanelViewModel : ObservableObject
     /// <summary>
     /// 測り終えた結果(測定した順)。本実装では測定データの読込でも入れる
     /// </summary>
-    private readonly List<RevMeasurement> _results = [];
+    private readonly List<RevMeasurement> results = [];
 
-    private CancellationTokenSource? _cancellation;
+    /// <summary>
+    /// REV試験タイプリスト
+    /// </summary>
+    public Dictionary<RevTestTypes, string> RevTestTypeItems { get; private set; } = new ()
+    {
+        { RevTestTypes.All, RevTestTypes.All.Name() },
+        { RevTestTypes.Part, RevTestTypes.Part.Name() },
+        { RevTestTypes.Check, RevTestTypes.Check.Name() },
+    };
+
+    /// <summary>
+    /// REV試験タイプ
+    /// </summary>
+    [ObservableProperty]
+    public partial RevTestTypes RevTestType { get; set; } = RevTestTypes.All;
+
+    /// <summary>
+    /// REV法リスト
+    /// </summary>
+    public Dictionary<RevMethodTypes, string> RevMethodTypeItems { get; private set; } = new ()
+    {
+        { RevMethodTypes.TraditionalRev, RevMethodTypes.TraditionalRev.Name() },
+        { RevMethodTypes.Development, RevMethodTypes.Development.Name() },
+    };
+
+    /// <summary>
+    /// REV法選択
+    /// </summary>
+    [ObservableProperty]
+    public partial RevMethodTypes RevMethodType { get; set; } = RevMethodTypes.TraditionalRev;
+
+    /// <summary>
+    /// REV表示タイプリスト
+    /// </summary>
+    public Dictionary<RevTestViewTypes, string> RevTestViewTypeItems { get; private set; } = new ()
+    {
+        { RevTestViewTypes.Map, RevTestViewTypes.Map.Name() },
+        { RevTestViewTypes.Graph, RevTestViewTypes.Graph.Name() },
+        { RevTestViewTypes.MapAndGraph, RevTestViewTypes.MapAndGraph.Name() },
+    };
+
+    /// <summary>
+    /// REV表示タイプ
+    /// </summary>
+    [ObservableProperty]
+    public partial RevTestViewTypes RevTestViewType { get; set; } = RevTestViewTypes.Map;
+
+    /// <summary>
+    /// コンストラクタ
+    /// </summary>
+    public RevTestPanelViewModel()
+    {
+    }
+
+
+    private CancellationTokenSource? cancellation;
 
     private bool CanStartRev() => !IsRunning;
 
@@ -133,16 +192,16 @@ public partial class RevTestPanelViewModel : ObservableObject
         var token = tokenSource.Token;
         try
         {
-            _cancellation = tokenSource;
+            cancellation = tokenSource;
             IsRunning = true;
-            _results.Clear();
+            results.Clear();
             IsFollowing = true;
             Measurement = null;
             CompletedCount = 0;
-            if (CenterViewIndex == MapViewIndex)
+            if (RevTestViewType == RevTestViewTypes.Map)
             {
                 // グラフが見える表示にする
-                CenterViewIndex = SplitViewIndex;
+                RevTestViewType = RevTestViewTypes.MapAndGraph;
             }
 
             // 図10.2のとおり、port Aを全素子分まわしてから、port Bをまわす
@@ -172,7 +231,7 @@ public partial class RevTestPanelViewModel : ObservableObject
         finally
         {
             tokenSource.Dispose();
-            _cancellation = null;
+            cancellation = null;
             IsRunning = false;
         }
     }
@@ -183,7 +242,7 @@ public partial class RevTestPanelViewModel : ObservableObject
     [RelayCommand(CanExecute = nameof(CanCancelRev))]
     private void CancelRev()
     {
-        _cancellation?.Cancel();
+        cancellation?.Cancel();
     }
 
     /// <summary>
@@ -191,7 +250,7 @@ public partial class RevTestPanelViewModel : ObservableObject
     /// </summary>
     public RevMeasurement? FindMeasurement(int elementNumber, string portName)
     {
-        return _results.FirstOrDefault(x => x.ElementNumber == elementNumber && x.PortName == portName);
+        return results.FirstOrDefault(x => x.ElementNumber == elementNumber && x.PortName == portName);
     }
 
     /// <summary>
@@ -213,15 +272,15 @@ public partial class RevTestPanelViewModel : ObservableObject
     public void OpenMeasurement(int elementNumber, string portName)
     {
         SelectPort(elementNumber, portName);
-        if (CenterViewIndex == MapViewIndex)
+        if (RevTestViewType == RevTestViewTypes.Map)
         {
-            CenterViewIndex = SplitViewIndex;
+            RevTestViewType = RevTestViewTypes.MapAndGraph;
         }
     }
 
     private bool CanShowPrevious() => 0 < GetDisplayIndex();
 
-    private bool CanShowNext() => 0 <= GetDisplayIndex() && GetDisplayIndex() < _results.Count - 1;
+    private bool CanShowNext() => 0 <= GetDisplayIndex() && GetDisplayIndex() < results.Count - 1;
 
     private bool CanFollowLatest() => !IsFollowing;
 
@@ -232,7 +291,7 @@ public partial class RevTestPanelViewModel : ObservableObject
     private void ShowPrevious()
     {
         IsFollowing = false;
-        Measurement = _results[GetDisplayIndex() - 1];
+        Measurement = results[GetDisplayIndex() - 1];
     }
 
     /// <summary>
@@ -242,7 +301,7 @@ public partial class RevTestPanelViewModel : ObservableObject
     private void ShowNext()
     {
         IsFollowing = false;
-        Measurement = _results[GetDisplayIndex() + 1];
+        Measurement = results[GetDisplayIndex() + 1];
     }
 
     /// <summary>
@@ -252,17 +311,17 @@ public partial class RevTestPanelViewModel : ObservableObject
     private void FollowLatest()
     {
         IsFollowing = true;
-        Measurement = _results.LastOrDefault();
+        Measurement = results.LastOrDefault();
     }
 
     private int GetDisplayIndex()
     {
-        return Measurement is null ? -1 : _results.IndexOf(Measurement);
+        return Measurement is null ? -1 : results.IndexOf(Measurement);
     }
 
     private void AddResult(RevMeasurement measurement)
     {
-        _results.Add(measurement);
+        results.Add(measurement);
         if (IsFollowing)
         {
             Measurement = measurement;

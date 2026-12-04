@@ -3,6 +3,7 @@
                     xmlns:materialDesign="http://materialdesigninxaml.net/winfx/xaml/themes">
     <ResourceDictionary.MergedDictionaries>
         <ResourceDictionary Source="pack://application:,,,/AntennaControlUnit;component/Styles/SettingsPanelResources.xaml" />
+        <ResourceDictionary Source="pack://application:,,,/AntennaControlUnit;component/Styles/ButtonResources.xaml" />
     </ResourceDictionary.MergedDictionaries>
     <Style x:Key="TestMenuIconStyle" TargetType="materialDesign:PackIcon">
         <Setter Property="Height" Value="48" />

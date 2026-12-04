@@ -31,22 +31,22 @@ public class RevMeasurement
     /// <summary>
     /// 近似曲線の平均値
     /// </summary>
-    private readonly double _mean;
+    private readonly double mean;
 
     /// <summary>
     /// 近似曲線のcosの係数
     /// </summary>
-    private readonly double _cos;
+    private readonly double cosFactor;
 
     /// <summary>
     /// 近似曲線のsinの係数
     /// </summary>
-    private readonly double _sin;
+    private readonly double sinFactor;
 
     /// <summary>
     /// 近似曲線の山から谷までの大きさ
     /// </summary>
-    public double PeakToPeak => 2.0 * Math.Sqrt(_cos * _cos + _sin * _sin);
+    public double PeakToPeak => 2.0 * Math.Sqrt(cosFactor * cosFactor + sinFactor * sinFactor);
 
     /// <summary>
     /// コンストラクタ
@@ -60,9 +60,9 @@ public class RevMeasurement
         PortName = portName;
         Levels = levels;
         Angles = Enumerable.Range(0, levels.Length).Select(i => i * 360.0 / levels.Length).ToArray();
-        _mean = levels.Average();
-        _cos = 2.0 * levels.Zip(Angles, (level, angle) => level * Math.Cos(ToRadian(angle))).Average();
-        _sin = 2.0 * levels.Zip(Angles, (level, angle) => level * Math.Sin(ToRadian(angle))).Average();
+        mean = levels.Average();
+        cosFactor = 2.0 * levels.Zip(Angles, (level, angle) => level * Math.Cos(ToRadian(angle))).Average();
+        sinFactor = 2.0 * levels.Zip(Angles, (level, angle) => level * Math.Sin(ToRadian(angle))).Average();
     }
 
     /// <summary>
@@ -70,7 +70,7 @@ public class RevMeasurement
     /// </summary>
     public double GetFitLevel(double angle)
     {
-        return _mean + _cos * Math.Cos(ToRadian(angle)) + _sin * Math.Sin(ToRadian(angle));
+        return mean + cosFactor * Math.Cos(ToRadian(angle)) + sinFactor * Math.Sin(ToRadian(angle));
     }
 
     private static double ToRadian(double angle) => angle * Math.PI / 180.0;

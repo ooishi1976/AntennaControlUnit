@@ -9,7 +9,9 @@ using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Data;
 using AntennaControlUnit.Models;
+using AntennaControlUnit.ViewModels.Main.Rev;
 using AntennaControlUnit.Views.Main;
+using AntennaControlUnit.Views.Main.Rev;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using Microsoft.Extensions.Logging;
@@ -98,17 +100,17 @@ public partial class MainPanelViewModel : AbstractMainPanelViewModel
     /// <summary>
     /// 補正値書込の操作パネルモデル
     /// </summary>
-    private readonly WriteCorrectionValuesPanelViewModel _writeCorrectionValuesPanelViewModel;
+    private readonly WriteCorrectionValuesPanelViewModel writeCorrectionValuesPanelViewModel;
 
     /// <summary>
     /// REV試験の操作パネルモデル
     /// </summary>
-    private readonly RevTestPanelViewModel _revTestPanelViewModel;
+    private readonly RevTestPanelViewModel revTestPanelViewModel;
 
     /// <summary>
     /// 素子マップのモデル
     /// </summary>
-    private readonly ElementMapPanelViewModel _elementMapPanelViewModel;
+    private readonly ElementMapPanelViewModel elementMapPanelViewModel;
 
     /// <summary>
     /// テストメニュー
@@ -129,9 +131,9 @@ public partial class MainPanelViewModel : AbstractMainPanelViewModel
         ElementMapPanelViewModel elementMapPanelViewModel)
     {
         ContentService = contentService;
-        _elementMapPanelViewModel = elementMapPanelViewModel;
-        _writeCorrectionValuesPanelViewModel = writeCorrectionValuesPanelViewModel;
-        _revTestPanelViewModel = revTestPanelViewModel;
+        this.elementMapPanelViewModel = elementMapPanelViewModel;
+        this.writeCorrectionValuesPanelViewModel = writeCorrectionValuesPanelViewModel;
+        this.revTestPanelViewModel = revTestPanelViewModel;
         ModuleSelectionPanelViewModel = moduleSelectionPanelViewModel;
         RfIcStatusPanelViewModel = rfIcStatusPanelViewModel;
 
@@ -185,7 +187,7 @@ public partial class MainPanelViewModel : AbstractMainPanelViewModel
         ContentService.RegisterRegion(nameof(RfIcPanel), this);
         ContentService.RegisterRegion(nameof(TestPanel), this);
         ContentService.RegisterRegion(nameof(CenterPanel), this);
-        ContentService.RegisterRegion(nameof(RevTestPanelViewModel.RevMapPanel), _revTestPanelViewModel);
+        ContentService.RegisterRegion(nameof(RevTestPanelViewModel.RevMapPanel), revTestPanelViewModel);
     }
 
     private ObservableCollection<OptionMenuItem> CreateTestMenuItems()
@@ -245,7 +247,7 @@ public partial class MainPanelViewModel : AbstractMainPanelViewModel
     private void ShowRevTest()
     {
         ShowDevicePanels(showVna: true);
-        _elementMapPanelViewModel.IsRevGraphVisible = true;
+        elementMapPanelViewModel.IsRevGraphVisible = true;
         ContentService.Navigate<RevTestPanel, RevTestPanelViewModel>(nameof(TestPanel));
         // 素子マップは1つを使い回すため、中央から外れてから、REVの中央パネルの中に入れる
         ContentService.Navigate<RevCenterPanel, RevTestPanelViewModel>(nameof(CenterPanel));
@@ -257,8 +259,8 @@ public partial class MainPanelViewModel : AbstractMainPanelViewModel
     /// </summary>
     private void ReleaseRevMapPanel()
     {
-        _elementMapPanelViewModel.IsRevGraphVisible = false;
-        _revTestPanelViewModel.RevMapPanel = null;
+        elementMapPanelViewModel.IsRevGraphVisible = false;
+        revTestPanelViewModel.RevMapPanel = null;
     }
 
     [RelayCommand]
@@ -285,7 +287,7 @@ public partial class MainPanelViewModel : AbstractMainPanelViewModel
         // 補正値の書込みにVNAは使わないため、隠す
         ShowDevicePanels(showVna: false);
         // 開いたときは選択を解除して、中央の表を空にする
-        _writeCorrectionValuesPanelViewModel.SelectedRow = null;
+        writeCorrectionValuesPanelViewModel.SelectedRow = null;
         ContentService.Navigate<WriteCorrectionValuesPanel, WriteCorrectionValuesPanelViewModel>(nameof(TestPanel));
         ContentService.Navigate<CorrectionTableViewPanel, WriteCorrectionValuesPanelViewModel>(nameof(CenterPanel));
     }

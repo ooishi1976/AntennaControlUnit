@@ -6,7 +6,7 @@
              xmlns:materialDesign="http://materialdesigninxaml.net/winfx/xaml/themes"
              xmlns:dataModels="clr-namespace:AntennaControlUnit.Models"
              xmlns:views="clr-namespace:AntennaControlUnit.Views.Main"
-             xmlns:models="clr-namespace:AntennaControlUnit.ViewModels.Main"
+             xmlns:models="clr-namespace:AntennaControlUnit.ViewModels.Main.Rev"
              mc:Ignorable="d" 
              d:DataContext="{d:DesignInstance models:RevTestPanelViewModel, IsDesignTimeCreatable=False}"
              d:DesignHeight="1020" d:DesignWidth="800">
@@ -37,7 +37,13 @@
                 <TextBlock Grid.Row="0" Grid.Column="0" Text="周波数" />
                 <TextBox Grid.Row="0" Grid.Column="1" />
                 <TextBlock Grid.Row="0" Grid.Column="2" Text="MHz" />
-                <materialDesign:PackIcon Grid.Row="0" Grid.Column="3" Kind="CheckCircleOutline" />
+                <materialDesign:PackIcon Grid.Row="0" Grid.Column="3" Kind="CheckCircleOutline">
+                    <materialDesign:PackIcon.Style>
+                        <Style TargetType="materialDesign:PackIcon" BasedOn="{StaticResource SmallIcon}">
+                            <Setter Property="Foreground" Value="{StaticResource NormalBgColor}" />
+                        </Style>
+                    </materialDesign:PackIcon.Style>
+                </materialDesign:PackIcon>
 
                 <StackPanel Grid.Row="1" Grid.Column="1" Orientation="Horizontal">
                     <TextBlock Text="現在値:" />
@@ -48,7 +54,13 @@
                 <TextBlock Grid.Row="2" Grid.Column="0" Text="出力電力" />
                 <TextBox Grid.Row="2" Grid.Column="1" />
                 <TextBlock Grid.Row="2" Grid.Column="2" Text="dBm" />
-                <materialDesign:PackIcon Grid.Row="2" Grid.Column="3" Kind="CheckCircleOutline" />
+                <materialDesign:PackIcon Grid.Row="2" Grid.Column="3" Kind="CheckCircleOutline">
+                    <materialDesign:PackIcon.Style>
+                        <Style TargetType="materialDesign:PackIcon" BasedOn="{StaticResource SmallIcon}">
+                            <Setter Property="Foreground" Value="{StaticResource NormalBgColor}" />
+                        </Style>
+                    </materialDesign:PackIcon.Style>
+                </materialDesign:PackIcon>
 
                 <StackPanel Grid.Row="3" Grid.Column="1" Orientation="Horizontal">
                     <TextBlock Text="現在値:" />
@@ -66,12 +78,11 @@
                     <ColumnDefinition Width="auto" SharedSizeGroup="CommandButton" />
                 </Grid.ColumnDefinitions>
                 <Grid.RowDefinitions>
-                    <RowDefinition />
-                    <RowDefinition />
+                    <RowDefinition Height="auto" />
                 </Grid.RowDefinitions>
                 
                 <TextBlock Grid.Row="0" Grid.Column="0" Text="設定送信" />
-                <Button Grid.Row="0" Grid.Column="1" HorizontalAlignment="Left" Content="設定" />
+                <Button Grid.Row="0" Grid.Column="1" Content="設定" />
 
                 <TextBlock Grid.Row="0" Grid.Column="2" Text="RF出力" />
                 <ToggleButton Grid.Row="0" Grid.Column="3" />

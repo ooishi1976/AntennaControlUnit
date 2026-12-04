@@ -46,33 +46,4 @@
         <Setter Property="Margin" Value="4, -3, 0, 3" />
         <Setter Property="Foreground" Value="{StaticResource NoteFgColor}" />
     </Style>
-
-    <!-- NumericUpDown風定義 (S)-->
-    <Style TargetType="TextBox" BasedOn="{StaticResource NormalTextBox}">
-        <Setter Property="Padding" Value="0, 4, 20, 4" />
-        <Style.Triggers>
-            <Trigger Property="Validation.HasError" Value="True">
-                <Setter Property="Background" Value="{StaticResource ErrorBgColor}" />
-                <Setter Property="Foreground" Value="{StaticResource ErrorFgColor}" />
-            </Trigger>
-        </Style.Triggers>
-    </Style>
-    <Style TargetType="RepeatButton">
-        <Setter Property="Margin" Value="0, 0"/>
-        <Setter Property="Padding" Value="0"/>
-        <!-- Setter Property="Background" Value="Transparent" /-->
-        <Setter Property="BorderThickness" Value="0" />
-    </Style>
-    <Style TargetType="materialDesign:PackIcon">
-        <Setter Property="Margin" Value="0"/>
-        <Setter Property="Padding" Value="0"/>
-    </Style>
-    <Style x:Key="SpinnerGrid" TargetType="Grid">
-        <!-- Setter Property="Margin" Value="5, 12, 3, 13" /-->
-        <Setter Property="Margin" Value="5, 3, 3.5, 5" />
-        <Setter Property="HorizontalAlignment" Value="Right" />
-        <Setter Property="VerticalAlignment" Value="Stretch" />
-    </Style>
-    <!-- NumericUpDown風定義 (E)-->
-
 </ResourceDictionary>

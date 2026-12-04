@@ -39,14 +39,9 @@
                                 <Border Background="{TemplateBinding Background}" CornerRadius="3" />
                                 <Border BorderBrush="{TemplateBinding BorderBrush}"
                                         BorderThickness="2" CornerRadius="3" />
-                                <!-- Meiryoは文字が上に寄って見えるので、1下げる -->
                                 <TextBlock Text="{TemplateBinding Content}"
                                            Foreground="{TemplateBinding Foreground}"
-                                           HorizontalAlignment="Center" VerticalAlignment="Center">
-                                    <TextBlock.RenderTransform>
-                                        <TranslateTransform Y="1" />
-                                    </TextBlock.RenderTransform>
-                                </TextBlock>
+                                           HorizontalAlignment="Center" VerticalAlignment="Center" />
                             </Grid>
                         </ControlTemplate>
                     </Setter.Value>
@@ -64,88 +59,91 @@
             </Style>
         </ResourceDictionary>
     </UserControl.Resources>
-    <!-- 高さは種類4行の格子に合わせ、選び直しても下の素子マップが動かないようにする -->
-    <StackPanel Orientation="Horizontal" MinHeight="90">
+    <!-- 左に格子、右にセンサ。センサの列は残りの幅にして、収まらないときに折り返せるようにする。
+         高さは種類4行の格子に合わせ、選び直しても下の素子マップが動かないようにする -->
+    <Grid MinHeight="90">
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="Auto" />
+            <ColumnDefinition />
+        </Grid.ColumnDefinitions>
 
-        <!-- Label Style="{StaticResource CaptionLabel}" VerticalAlignment="Center">
-            <Label.Content>
-                <TextBlock Text="温度" />
-            </Label.Content>
-        </Label-->
+        <StackPanel Grid.Column="0" Orientation="Horizontal">
 
-        <!-- 何も選んでいないとき -->
-        <TextBlock VerticalAlignment="Center" Margin="6" Text="種類と系統を選んでください">
-            <TextBlock.Style>
-                <Style TargetType="TextBlock">
-                    <Setter Property="Visibility" Value="Collapsed" />
-                    <Style.Triggers>
-                        <DataTrigger Binding="{Binding HasModules}" Value="False">
-                            <Setter Property="Visibility" Value="Visible" />
-                        </DataTrigger>
-                    </Style.Triggers>
-                </Style>
-            </TextBlock.Style>
-        </TextBlock>
+            <!-- 何も選んでいないとき -->
+            <TextBlock VerticalAlignment="Center" Margin="6" Text="種類と系統を選んでください">
+                <TextBlock.Style>
+                    <Style TargetType="TextBlock">
+                        <Setter Property="Visibility" Value="Collapsed" />
+                        <Style.Triggers>
+                            <DataTrigger Binding="{Binding HasModules}" Value="False">
+                                <Setter Property="Visibility" Value="Visible" />
+                            </DataTrigger>
+                        </Style.Triggers>
+                    </Style>
+                </TextBlock.Style>
+            </TextBlock>
 
-        <!-- 選んだ種類(行)×系統(列)の格子。升の数字はそのモジュールの一番高い温度 -->
-        <StackPanel VerticalAlignment="Bottom"
-                    Margin="3, 0"
-                    Visibility="{Binding HasModules, Converter={StaticResource BooleanToVisibilityConverter}}">
-            <StackPanel Orientation="Horizontal">
-                <Border Width="68" />
-                <ItemsControl ItemsSource="{Binding GroupNames}">
-                    <ItemsControl.ItemsPanel>
-                        <ItemsPanelTemplate>
-                            <StackPanel Orientation="Horizontal" />
-                        </ItemsPanelTemplate>
-                    </ItemsControl.ItemsPanel>
+            <!-- 選んだ種類(行)×系統(列)の格子。升の数字はそのモジュールの一番高い温度 -->
+            <StackPanel VerticalAlignment="Bottom"
+                        Margin="3, 0"
+                        Visibility="{Binding HasModules, Converter={StaticResource BooleanToVisibilityConverter}}">
+                <StackPanel Orientation="Horizontal">
+                    <Border Width="68" />
+                    <ItemsControl ItemsSource="{Binding GroupNames}">
+                        <ItemsControl.ItemsPanel>
+                            <ItemsPanelTemplate>
+                                <StackPanel Orientation="Horizontal" />
+                            </ItemsPanelTemplate>
+                        </ItemsControl.ItemsPanel>
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate>
+                                <!-- 文字の大きさで行が高くならないように、高さは升の行に揃える -->
+                                <TextBlock Width="54" Height="18" TextAlignment="Center" Text="{Binding}" />
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </StackPanel>
+                <ItemsControl ItemsSource="{Binding Rows}">
                     <ItemsControl.ItemTemplate>
                         <DataTemplate>
-                            <TextBlock Width="54" TextAlignment="Center" Text="{Binding}" />
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock Width="68" Height="18" VerticalAlignment="Center" Text="{Binding KindName}" />
+                                <ItemsControl ItemsSource="{Binding Cells}">
+                                    <ItemsControl.ItemsPanel>
+                                        <ItemsPanelTemplate>
+                                            <StackPanel Orientation="Horizontal" />
+                                        </ItemsPanelTemplate>
+                                    </ItemsControl.ItemsPanel>
+                                    <ItemsControl.ItemTemplate>
+                                        <DataTemplate>
+                                            <Button Style="{StaticResource ModuleCellButton}"
+                                                    Content="{Binding MaxText}"
+                                                    ToolTip="{Binding Title}"
+                                                    Command="{Binding DataContext.SelectModuleCommand, RelativeSource={RelativeSource AncestorType=UserControl}}"
+                                                    CommandParameter="{Binding}" />
+                                        </DataTemplate>
+                                    </ItemsControl.ItemTemplate>
+                                </ItemsControl>
+                            </StackPanel>
                         </DataTemplate>
                     </ItemsControl.ItemTemplate>
                 </ItemsControl>
             </StackPanel>
-            <ItemsControl ItemsSource="{Binding Rows}">
-                <ItemsControl.ItemTemplate>
-                    <DataTemplate>
-                        <StackPanel Orientation="Horizontal">
-                            <TextBlock Width="68" VerticalAlignment="Center" Text="{Binding KindName}" />
-                            <ItemsControl ItemsSource="{Binding Cells}">
-                                <ItemsControl.ItemsPanel>
-                                    <ItemsPanelTemplate>
-                                        <StackPanel Orientation="Horizontal" />
-                                    </ItemsPanelTemplate>
-                                </ItemsControl.ItemsPanel>
-                                <ItemsControl.ItemTemplate>
-                                    <DataTemplate>
-                                        <Button Style="{StaticResource ModuleCellButton}"
-                                                Content="{Binding MaxText}"
-                                                ToolTip="{Binding Title}"
-                                                Command="{Binding DataContext.SelectModuleCommand, RelativeSource={RelativeSource AncestorType=UserControl}}"
-                                                CommandParameter="{Binding}" />
-                                    </DataTemplate>
-                                </ItemsControl.ItemTemplate>
-                            </ItemsControl>
-                        </StackPanel>
-                    </DataTemplate>
-                </ItemsControl.ItemTemplate>
-            </ItemsControl>
         </StackPanel>
 
-        <!-- 格子で押したモジュールのセンサ -->
-        <StackPanel Margin="10,0,0,0" VerticalAlignment="Bottom"
-                    Visibility="{Binding HasModules, Converter={StaticResource BooleanToVisibilityConverter}}">
-            <TextBlock Margin="3,0" Text="{Binding CurrentModule.Title}" />
+        <!-- 格子で押したモジュールのセンサ。格子と同じ下揃えにし、画面の幅が足りないときは次の段に折り返す。
+             3段以上になるときは、上段を高くせずにスクロールする。横スクロールを禁止すると折り返す -->
+        <ScrollViewer Grid.Column="1" Margin="10,0,0,0" MaxHeight="90" VerticalAlignment="Bottom" Focusable="False"
+                      VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
             <ItemsControl ItemsSource="{Binding RfIcStatusItems}">
                 <ItemsControl.ItemContainerStyle>
                     <Style TargetType="ContentPresenter">
-                        <Setter Property="Margin" Value="2" />
+                        <Setter Property="Margin" Value="1" />
                     </Style>
                 </ItemsControl.ItemContainerStyle>
                 <ItemsControl.ItemsPanel>
                     <ItemsPanelTemplate>
-                        <StackPanel Orientation="Horizontal" />
+                        <WrapPanel />
                     </ItemsPanelTemplate>
                 </ItemsControl.ItemsPanel>
                 <ItemsControl.ItemTemplate>
@@ -180,6 +178,6 @@
                     </DataTemplate>
                 </ItemsControl.ItemTemplate>
             </ItemsControl>
-        </StackPanel>
-    </StackPanel>
+        </ScrollViewer>
+    </Grid>
 </UserControl>

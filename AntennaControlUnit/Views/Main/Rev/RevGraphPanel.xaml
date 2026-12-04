@@ -1,10 +1,11 @@
-﻿<UserControl x:Class="AntennaControlUnit.Views.Main.RevGraphPanel"
+﻿<UserControl x:Class="AntennaControlUnit.Views.Main.Rev.RevGraphPanel"
              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:materialDesign="http://materialdesigninxaml.net/winfx/xaml/themes"
              xmlns:scottPlot="clr-namespace:ScottPlot.WPF;assembly=ScottPlot.WPF"
-             xmlns:models="clr-namespace:AntennaControlUnit.ViewModels.Main"
+             xmlns:models="clr-namespace:AntennaControlUnit.ViewModels.Main.Rev"
              mc:Ignorable="d"
              d:DataContext="{d:DesignInstance models:RevTestPanelViewModel, IsDesignTimeCreatable=False}"
              d:DesignHeight="900" d:DesignWidth="690">
@@ -30,9 +31,23 @@
 
         <!-- 表示する結果の切り替え。過去の結果を開いている間は、測定が進んでもグラフを切り替えない -->
         <WrapPanel DockPanel.Dock="Top" Margin="3,0">
-            <Button Content="◀ 前のport" Command="{Binding ShowPreviousCommand}" />
-            <Button Content="次のport ▶" Command="{Binding ShowNextCommand}" />
-            <Button Content="最新の結果に戻る" Command="{Binding FollowLatestCommand}" />
+            <Button Command="{Binding ShowPreviousCommand}" Style="{StaticResource ImageButton}">
+                <Button.Content>
+                    <StackPanel Orientation="Horizontal">
+                        <materialDesign:PackIcon Kind="ArrowLeftBold" Margin="0, 0, 3, 0" />
+                        <TextBlock Text="前のPort" VerticalAlignment="Center" />
+                    </StackPanel>
+                </Button.Content>
+            </Button>
+            <Button Command="{Binding ShowNextCommand}" Style="{StaticResource ImageButton}">
+                <Button.Content>
+                    <StackPanel Orientation="Horizontal">
+                        <TextBlock Text="次のPort" VerticalAlignment="Center" Margin="0, 0, 3, 0" />
+                        <materialDesign:PackIcon Kind="ArrowRightBold" />
+                    </StackPanel>
+                </Button.Content>
+            </Button>
+            <Button Content="最新の結果" Command="{Binding FollowLatestCommand}" />
         </WrapPanel>
 
         <!-- 透過係数レベルとCos近似曲線。32点を測り終えたportから描く -->

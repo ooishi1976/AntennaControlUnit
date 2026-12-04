@@ -15,12 +15,12 @@ public partial class ElementMapPanel : UserControl
     /// <summary>
     /// 最初の表示で全体表示にしたか
     /// </summary>
-    private bool _isFitted = false;
+    private bool isFitted = false;
 
     /// <summary>
     /// 全体表示にしたときの拡大率。この拡大率のままなら、表示の大きさが変わったら全体表示にし直す
     /// </summary>
-    private double _fitZoom = double.NaN;
+    private double fitZoom = double.NaN;
 
     public ElementMapPanel()
     {
@@ -30,11 +30,11 @@ public partial class ElementMapPanel : UserControl
 
     private void OnLoaded(object sender, RoutedEventArgs e)
     {
-        if (!_isFitted)
+        if (!isFitted)
         {
             // 大きさが決まってから全体表示にする
             Dispatcher.BeginInvoke(FitToView, DispatcherPriority.Loaded);
-            _isFitted = true;
+            isFitted = true;
         }
     }
 
@@ -53,7 +53,7 @@ public partial class ElementMapPanel : UserControl
 
     private void OnMapSizeChanged(object sender, SizeChangedEventArgs e)
     {
-        if (DataContext is ElementMapPanelViewModel viewModel && viewModel.Zoom == _fitZoom)
+        if (DataContext is ElementMapPanelViewModel viewModel && viewModel.Zoom == fitZoom)
         {
             // レイアウトの途中で拡大率を変えないよう、後で行う
             Dispatcher.BeginInvoke(FitToView, DispatcherPriority.Loaded);
@@ -102,7 +102,7 @@ public partial class ElementMapPanel : UserControl
         {
             var zoom = Math.Min(MapScroll.ActualWidth / viewModel.MapWidth, MapScroll.ActualHeight / viewModel.MapHeight);
             viewModel.Zoom = Math.Clamp(zoom, 0.2, 3.0);
-            _fitZoom = viewModel.Zoom;
+            fitZoom = viewModel.Zoom;
         }
     }
 }

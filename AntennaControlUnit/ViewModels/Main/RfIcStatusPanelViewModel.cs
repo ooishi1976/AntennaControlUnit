@@ -22,12 +22,12 @@ public partial class RfIcStatusPanelViewModel : ObservableObject
     /// </summary>
     private const decimal Threshold = 30M;
 
-    private readonly ModuleSelectionPanelViewModel _selection;
+    private readonly ModuleSelectionPanelViewModel selection;
 
     /// <summary>
     /// モジュールごとの温度。選択を変えても値を保つ
     /// </summary>
-    private readonly Dictionary<(ModuleKinds, ModuleGroups), ModuleTemperatureViewModel> _modules = new();
+    private readonly Dictionary<(ModuleKinds, ModuleGroups), ModuleTemperatureViewModel> modules = new();
 
     /// <summary>
     /// 格子の列見出し(選んでいる系統)
@@ -64,12 +64,12 @@ public partial class RfIcStatusPanelViewModel : ObservableObject
     /// </summary>
     public RfIcStatusPanelViewModel(ModuleSelectionPanelViewModel selection)
     {
-        _selection = selection;
-        foreach (var kind in _selection.Kinds)
+        this.selection = selection;
+        foreach (var kind in selection.Kinds)
         {
             kind.PropertyChanged += OnSelectionChanged;
         }
-        foreach (var group in _selection.Groups)
+        foreach (var group in selection.Groups)
         {
             group.PropertyChanged += OnSelectionChanged;
         }
@@ -110,8 +110,8 @@ public partial class RfIcStatusPanelViewModel : ObservableObject
     /// </summary>
     private void Rebuild()
     {
-        var groups = _selection.Groups.Where(x => x.IsSelected).Select(x => x.Group).ToList();
-        var kinds = _selection.Kinds.Where(x => x.IsSelected).Select(x => x.Kind).ToList();
+        var groups = selection.Groups.Where(x => x.IsSelected).Select(x => x.Group).ToList();
+        var kinds = selection.Kinds.Where(x => x.IsSelected).Select(x => x.Kind).ToList();
 
         GroupNames = groups.Select(x => x.Name()).ToList();
         Rows = groups.Count == 0
@@ -129,10 +129,10 @@ public partial class RfIcStatusPanelViewModel : ObservableObject
 
     private ModuleTemperatureViewModel GetModule(ModuleKinds kind, ModuleGroups group)
     {
-        if (!_modules.TryGetValue((kind, group), out var module))
+        if (!modules.TryGetValue((kind, group), out var module))
         {
             module = new ModuleTemperatureViewModel(kind, group, CreateSampleSensors(kind, group));
-            _modules.Add((kind, group), module);
+            modules.Add((kind, group), module);
         }
         return module;
     }

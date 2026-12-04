@@ -11,7 +11,6 @@
          -->
     </ResourceDictionary.MergedDictionaries>
 
-
     <SolidColorBrush x:Key="SectionBgColor" Color="{StaticResource Primary300}"/>
     <SolidColorBrush x:Key="SectionColor" Color="{StaticResource Primary500Foreground}"/>
     <SolidColorBrush x:Key="GroupBgColor" Color="{StaticResource Secondary200}"/>
@@ -177,18 +176,12 @@
     <Style x:Key="MainWindowStyle" TargetType="Window" BasedOn="{StaticResource MaterialDesignWindow}">
         <Setter Property="FontFamily" Value="{DynamicResource DefaultFontFamily}" />
         <Setter Property="FontSize" Value="{DynamicResource DefaultFontSize}" />
+        <!-- 部品が端数の位置に置かれると、文字が1画素ずれて見えるため、位置を画素に揃える -->
+        <Setter Property="UseLayoutRounding" Value="True" />
     </Style>
 
     <Style x:Key="DialogWindowStyle" TargetType="Window" BasedOn="{StaticResource MainWindowStyle}">
         <Setter Property="ShowInTaskbar" Value="False"/>
         <Setter Property="SizeToContent" Value="WidthAndHeight"/>
-        <!-- Setter Property="Background" Value="{DynamicResource MaterialDesignPaper}" /-->
-        <!-- Setter Property="FontFamily" Value="Meiryo" /-->
-        <!-- Setter Property="WindowStyle" Value="ToolWindow" /-->
     </Style>
-
-    <!-- Style x:Key="MessageDialogStyle" TargetType="UserControl">
-        <Setter Property="MinHeight" Value="200" />
-        <Setter Property="MinWidth" Value="525" />
-    </Style-->
 </ResourceDictionary>

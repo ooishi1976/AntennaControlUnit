@@ -11,7 +11,7 @@ using System.Windows.Media.Imaging;
 using System.Windows.Navigation;
 using System.Windows.Shapes;
 
-namespace AntennaControlUnit.Views.Main;
+namespace AntennaControlUnit.Views.Main.Rev;
 /// <summary>
 /// RevTestPanel.xaml の相互作用ロジック
 /// </summary>

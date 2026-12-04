@@ -4,9 +4,9 @@ using System.Linq;
 using System.Windows;
 using System.Windows.Controls;
 using AntennaControlUnit.Models;
-using AntennaControlUnit.ViewModels.Main;
+using AntennaControlUnit.ViewModels.Main.Rev;
 
-namespace AntennaControlUnit.Views.Main;
+namespace AntennaControlUnit.Views.Main.Rev;
 
 /// <summary>
 /// RevGraphPanel.xaml の相互作用ロジック

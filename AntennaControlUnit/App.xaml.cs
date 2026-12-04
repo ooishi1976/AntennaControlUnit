@@ -5,8 +5,10 @@ using AntennaControlUnit.Services;
 using AntennaControlUnit.Shared;
 using AntennaControlUnit.ViewModels;
 using AntennaControlUnit.ViewModels.Main;
+using AntennaControlUnit.ViewModels.Main.Rev;
 using AntennaControlUnit.Views;
 using AntennaControlUnit.Views.Main;
+using AntennaControlUnit.Views.Main.Rev;
 using Microsoft.Extensions.DependencyInjection;
 
 namespace AntennaControlUnit;
