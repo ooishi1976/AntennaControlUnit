@@ -5,135 +5,36 @@
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
              xmlns:enums="clr-namespace:AntennaControlUnit.Enums"
              xmlns:controls="clr-namespace:AntennaControlUnit.Controls"
-             xmlns:views="clr-namespace:AntennaControlUnit.Views.Main"
              xmlns:models="clr-namespace:AntennaControlUnit.ViewModels.Main"
              xmlns:converter="clr-namespace:AntennaControlUnit.Converters"
              mc:Ignorable="d"
              d:DataContext="{d:DesignInstance models:RfIcStatusPanelViewModel, IsDesignTimeCreatable=False}"
-             d:DesignHeight="140" d:DesignWidth="1200">
+             d:DesignHeight="90" d:DesignWidth="700">
     <UserControl.Resources>
         <ResourceDictionary>
             <ResourceDictionary.MergedDictionaries>
                 <ResourceDictionary Source="/AntennaControlUnit;component/Styles/Main/RfIcStatusPanelResources.xaml" />
             </ResourceDictionary.MergedDictionaries>
             <converter:EnabledValueConverter x:Key="EnabledValueConverter" />
-            <BooleanToVisibilityConverter x:Key="BooleanToVisibilityConverter" />
-
-            <!-- 格子の升。押すと右にそのモジュールのセンサを出す。超過は赤、表示中は枠を付ける -->
-            <Style x:Key="ModuleCellButton" TargetType="Button">
-                <Setter Property="Width" Value="52" />
-                <!-- 種類4行でも上段の高さが増えないように、升は低くする -->
-                <Setter Property="Height" Value="17" />
-                <Setter Property="Margin" Value="1,1,1,0" />
-                <Setter Property="FontSize" Value="11" />
-                <Setter Property="Background" Value="LightGray" />
-                <Setter Property="Foreground" Value="Black" />
-                <Setter Property="BorderBrush" Value="Transparent" />
-                <Setter Property="FocusVisualStyle" Value="{x:Null}" />
-                <Setter Property="Template">
-                    <Setter.Value>
-                        <ControlTemplate TargetType="Button">
-                            <!-- 低い升で文字が欠けないように、枠は文字の外側に置かず重ねる -->
-                            <Grid>
-                                <!-- 色は升いっぱいに塗り、表示中の枠はその上に重ねる -->
-                                <Border Background="{TemplateBinding Background}" CornerRadius="3" />
-                                <Border BorderBrush="{TemplateBinding BorderBrush}"
-                                        BorderThickness="2" CornerRadius="3" />
-                                <TextBlock Text="{TemplateBinding Content}"
-                                           Foreground="{TemplateBinding Foreground}"
-                                           HorizontalAlignment="Center" VerticalAlignment="Center" />
-                            </Grid>
-                        </ControlTemplate>
-                    </Setter.Value>
-                </Setter>
-                <Style.Triggers>
-                    <DataTrigger Binding="{Binding IsOver}" Value="True">
-                        <Setter Property="Background" Value="{StaticResource ErrorBgColor}" />
-                        <Setter Property="Foreground" Value="{StaticResource ErrorFgColor}" />
-                    </DataTrigger>
-                    <DataTrigger Binding="{Binding IsCurrent}" Value="True">
-                        <Setter Property="BorderBrush" Value="Black" />
-                        <Setter Property="FontWeight" Value="Bold" />
-                    </DataTrigger>
-                </Style.Triggers>
-            </Style>
         </ResourceDictionary>
     </UserControl.Resources>
-    <!-- 左に格子、右にセンサ。センサの列は残りの幅にして、収まらないときに折り返せるようにする。
-         高さは種類4行の格子に合わせ、選び直しても下の素子マップが動かないようにする -->
-    <Grid MinHeight="90">
-        <Grid.ColumnDefinitions>
-            <ColumnDefinition Width="Auto" />
-            <ColumnDefinition />
-        </Grid.ColumnDefinitions>
+    <Grid>
+        <TextBlock VerticalAlignment="Center" Margin="6" Text="このモジュールに温度センサはありません">
+            <TextBlock.Style>
+                <Style TargetType="TextBlock">
+                    <Setter Property="Visibility" Value="Collapsed" />
+                    <Style.Triggers>
+                        <DataTrigger Binding="{Binding HasNoSensor}" Value="True">
+                            <Setter Property="Visibility" Value="Visible" />
+                        </DataTrigger>
+                    </Style.Triggers>
+                </Style>
+            </TextBlock.Style>
+        </TextBlock>
 
-        <StackPanel Grid.Column="0" Orientation="Horizontal">
-
-            <!-- 何も選んでいないとき -->
-            <TextBlock VerticalAlignment="Center" Margin="6" Text="種類と系統を選んでください">
-                <TextBlock.Style>
-                    <Style TargetType="TextBlock">
-                        <Setter Property="Visibility" Value="Collapsed" />
-                        <Style.Triggers>
-                            <DataTrigger Binding="{Binding HasModules}" Value="False">
-                                <Setter Property="Visibility" Value="Visible" />
-                            </DataTrigger>
-                        </Style.Triggers>
-                    </Style>
-                </TextBlock.Style>
-            </TextBlock>
-
-            <!-- 選んだ種類(行)×系統(列)の格子。升の数字はそのモジュールの一番高い温度 -->
-            <StackPanel VerticalAlignment="Bottom"
-                        Margin="3, 0"
-                        Visibility="{Binding HasModules, Converter={StaticResource BooleanToVisibilityConverter}}">
-                <StackPanel Orientation="Horizontal">
-                    <Border Width="68" />
-                    <ItemsControl ItemsSource="{Binding GroupNames}">
-                        <ItemsControl.ItemsPanel>
-                            <ItemsPanelTemplate>
-                                <StackPanel Orientation="Horizontal" />
-                            </ItemsPanelTemplate>
-                        </ItemsControl.ItemsPanel>
-                        <ItemsControl.ItemTemplate>
-                            <DataTemplate>
-                                <!-- 文字の大きさで行が高くならないように、高さは升の行に揃える -->
-                                <TextBlock Width="54" Height="18" TextAlignment="Center" Text="{Binding}" />
-                            </DataTemplate>
-                        </ItemsControl.ItemTemplate>
-                    </ItemsControl>
-                </StackPanel>
-                <ItemsControl ItemsSource="{Binding Rows}">
-                    <ItemsControl.ItemTemplate>
-                        <DataTemplate>
-                            <StackPanel Orientation="Horizontal">
-                                <TextBlock Width="68" Height="18" VerticalAlignment="Center" Text="{Binding KindName}" />
-                                <ItemsControl ItemsSource="{Binding Cells}">
-                                    <ItemsControl.ItemsPanel>
-                                        <ItemsPanelTemplate>
-                                            <StackPanel Orientation="Horizontal" />
-                                        </ItemsPanelTemplate>
-                                    </ItemsControl.ItemsPanel>
-                                    <ItemsControl.ItemTemplate>
-                                        <DataTemplate>
-                                            <Button Style="{StaticResource ModuleCellButton}"
-                                                    Content="{Binding MaxText}"
-                                                    ToolTip="{Binding Title}"
-                                                    Command="{Binding DataContext.SelectModuleCommand, RelativeSource={RelativeSource AncestorType=UserControl}}"
-                                                    CommandParameter="{Binding}" />
-                                        </DataTemplate>
-                                    </ItemsControl.ItemTemplate>
-                                </ItemsControl>
-                            </StackPanel>
-                        </DataTemplate>
-                    </ItemsControl.ItemTemplate>
-                </ItemsControl>
-            </StackPanel>
-        </StackPanel>
-
-        <!-- 格子で押したモジュールのセンサ。格子と同じ下揃えにし、画面の幅が足りないときは次の段に折り返す。
+        <!-- 選んでいるモジュールのセンサ。画面の幅が足りないときは次の段に折り返す。
              3段以上になるときは、上段を高くせずにスクロールする。横スクロールを禁止すると折り返す -->
-        <ScrollViewer Grid.Column="1" Margin="10,0,0,0" MaxHeight="90" VerticalAlignment="Bottom" Focusable="False"
+        <ScrollViewer MaxHeight="90" VerticalAlignment="Bottom" Focusable="False"
                       VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
             <ItemsControl ItemsSource="{Binding RfIcStatusItems}">
                 <ItemsControl.ItemContainerStyle>

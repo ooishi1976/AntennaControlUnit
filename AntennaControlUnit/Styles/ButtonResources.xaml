@@ -16,16 +16,20 @@
         </Style.Resources>
         <Setter Property="FontSize" Value="{DynamicResource CommonButtonFontSize}" />
         <Setter Property="materialDesign:ElevationAssist.Elevation" Value="Dp1" />
-        <Setter Property="Height" Value="Auto" />
+        <Setter Property="Height" Value="{StaticResource ControlHeight}" />
+        <Setter Property="Padding" Value="16, 0" />
         <Setter Property="VerticalAlignment" Value="Center" />
         <Setter Property="VerticalContentAlignment" Value="Center" />
     </Style>
-    
+
     <Style x:Key="ImageButton" TargetType="Button" BasedOn="{StaticResource CommonButton}">
-        <Setter Property="Margin" Value="3" />
-        <Setter Property="Padding" Value="10, 2, 10, 2" />
+        <Setter Property="Margin" Value="3, 2" />
+        <Setter Property="Padding" Value="10, 0" />
         <Style.Resources>
+            <!-- ボタンの高さに収まる大きさにする -->
             <Style TargetType="materialDesign:PackIcon" BasedOn="{StaticResource MiddleIcon}">
+                <Setter Property="Width" Value="20" />
+                <Setter Property="Height" Value="20" />
                 <Setter Property="Margin" Value="0" />
             </Style>
         </Style.Resources>

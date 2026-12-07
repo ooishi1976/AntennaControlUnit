@@ -36,7 +36,6 @@ public partial class App : AppBase
         services.AddTransient<MainWindow>();
         services.AddTransient<MainPanel>();
         services.AddTransient<VnaControlPanel>();
-        services.AddTransient<RfIcControlPanel>();
         services.AddTransient<RevTestPanel>();
         services.AddTransient<AxialRatioCorrectionTestPanel>();
         services.AddTransient<RadiationPatternTestPanel>();
@@ -53,7 +52,6 @@ public partial class App : AppBase
         services.AddSingleton<MainPanelViewModel>();
         services.AddSingleton<ModuleSelectionPanelViewModel>();
         services.AddSingleton<VnaControlPanelViewModel>();
-        services.AddSingleton<RfIcControlPanelViewModel>();
         services.AddSingleton<RfIcStatusPanelViewModel>();
         services.AddSingleton<RevTestPanelViewModel>();
         services.AddSingleton<AxialRatioCorrectionTestPanelViewModel>();

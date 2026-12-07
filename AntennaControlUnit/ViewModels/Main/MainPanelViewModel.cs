@@ -54,12 +54,6 @@ public partial class MainPanelViewModel : AbstractMainPanelViewModel
     public partial UserControl? VnaPanel { get; set; }
 
     /// <summary>
-    /// RF-ICパネル
-    /// </summary>
-    [ObservableProperty]
-    public partial UserControl? RfIcPanel { get; set; }
-
-    /// <summary>
     /// テストパネル
     /// </summary>
     [ObservableProperty]
@@ -184,7 +178,6 @@ public partial class MainPanelViewModel : AbstractMainPanelViewModel
     private void RegisterRegion()
     {
         ContentService.RegisterRegion(nameof(VnaPanel), this);
-        ContentService.RegisterRegion(nameof(RfIcPanel), this);
         ContentService.RegisterRegion(nameof(TestPanel), this);
         ContentService.RegisterRegion(nameof(CenterPanel), this);
         ContentService.RegisterRegion(nameof(RevTestPanelViewModel.RevMapPanel), revTestPanelViewModel);
@@ -240,7 +233,6 @@ public partial class MainPanelViewModel : AbstractMainPanelViewModel
             // 本実装では、VNAのRF出力がONのまま隠れないようにする(OFFにしてから隠すなど)
             VnaPanel = null;
         }
-        ContentService.Navigate<RfIcControlPanel, RfIcControlPanelViewModel>(nameof(RfIcPanel));
     }
 
     [RelayCommand]

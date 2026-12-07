@@ -14,8 +14,15 @@
     </Style>
 
     <Style TargetType="Button" BasedOn="{StaticResource CommonButton}">
-        <Setter Property="Margin" Value="3" />
+        <Setter Property="Margin" Value="3, 2" />
         <Setter Property="MinWidth" Value="100" />
+    </Style>
+
+    <!-- 単位の行とボタンの行で、高さが変わらないようにする -->
+    <Style TargetType="TextBox" BasedOn="{StaticResource MaterialDesignTextBox}">
+        <Setter Property="Height" Value="{StaticResource ControlHeight}" />
+        <Setter Property="Margin" Value="0, 2" />
+        <Setter Property="VerticalContentAlignment" Value="Center" />
     </Style>
 
     <Style TargetType="ToggleButton" BasedOn="{StaticResource SmToggleButton}">

@@ -2,14 +2,15 @@
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Linq;
-using System.Text;
 using AntennaControlUnit.Enums;
 using AntennaControlUnit.Models;
 using CommunityToolkit.Mvvm.ComponentModel;
-using CommunityToolkit.Mvvm.Input;
 
 namespace AntennaControlUnit.ViewModels.Main;
 
+/// <summary>
+/// 選んでいるモジュールの温度センサを表示するViewModel
+/// </summary>
 public partial class RfIcStatusPanelViewModel : ObservableObject
 {
     /// <summary>
@@ -25,39 +26,21 @@ public partial class RfIcStatusPanelViewModel : ObservableObject
     private readonly ModuleSelectionPanelViewModel selection;
 
     /// <summary>
-    /// モジュールごとの温度。選択を変えても値を保つ
+    /// モジュールごとの温度センサ。選択を変えても値を保つ
     /// </summary>
-    private readonly Dictionary<(ModuleKinds, ModuleGroups), ModuleTemperatureViewModel> modules = new();
+    private readonly Dictionary<(ModuleKinds, ModuleGroups), RfIcStatusViewModel[]> sensorsByModule = new();
 
     /// <summary>
-    /// 格子の列見出し(選んでいる系統)
+    /// Rf ICの状態(選んでいるモジュールのセンサ。0～9個)
     /// </summary>
     [ObservableProperty]
-    public partial IReadOnlyList<string> GroupNames { get; private set; } = [];
-
-    /// <summary>
-    /// 格子の行(選んでいる種類)
-    /// </summary>
-    [ObservableProperty]
-    public partial IReadOnlyList<ModuleTemperatureRowViewModel> Rows { get; private set; } = [];
-
-    /// <summary>
-    /// 格子に出すモジュールがあるか
-    /// </summary>
-    [ObservableProperty]
-    public partial bool HasModules { get; private set; } = false;
-
-    /// <summary>
-    /// 右にセンサを表示しているモジュール
-    /// </summary>
-    [ObservableProperty]
-    public partial ModuleTemperatureViewModel? CurrentModule { get; private set; }
-
-    /// <summary>
-    /// Rf ICの状態(右に表示しているモジュールのセンサ)
-    /// </summary>
-    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(HasNoSensor))]
     public partial RfIcStatusViewModel[] RfIcStatusItems { get; private set; } = [];
+
+    /// <summary>
+    /// 選んでいるモジュールに温度センサが無いか
+    /// </summary>
+    public bool HasNoSensor => RfIcStatusItems.Length == 0;
 
     /// <summary>
     /// コンストラクタ
@@ -65,15 +48,8 @@ public partial class RfIcStatusPanelViewModel : ObservableObject
     public RfIcStatusPanelViewModel(ModuleSelectionPanelViewModel selection)
     {
         this.selection = selection;
-        foreach (var kind in selection.Kinds)
-        {
-            kind.PropertyChanged += OnSelectionChanged;
-        }
-        foreach (var group in selection.Groups)
-        {
-            group.PropertyChanged += OnSelectionChanged;
-        }
-        Rebuild();
+        selection.PropertyChanged += OnSelectionChanged;
+        ShowSelectedModule();
     }
 
     public void Update(IReadOnlyList<RfIcStatus> statuses)
@@ -82,59 +58,26 @@ public partial class RfIcStatusPanelViewModel : ObservableObject
         {
             RfIcStatusItems[s.Index - 1].Update(s);
         }
-        CurrentModule?.Refresh();
-    }
-
-    [RelayCommand]
-    private void SelectModule(ModuleTemperatureViewModel? module)
-    {
-        if (CurrentModule is not null)
-        {
-            CurrentModule.IsCurrent = false;
-        }
-        CurrentModule = module;
-        if (module is not null)
-        {
-            module.IsCurrent = true;
-        }
-        RfIcStatusItems = module?.Sensors ?? [];
     }
 
     private void OnSelectionChanged(object? sender, PropertyChangedEventArgs e)
     {
-        Rebuild();
+        ShowSelectedModule();
     }
 
     /// <summary>
-    /// 選んでいる種類と系統から、格子を作り直す
+    /// 選んでいるモジュールの温度センサを表示する
     /// </summary>
-    private void Rebuild()
+    private void ShowSelectedModule()
     {
-        var groups = selection.Groups.Where(x => x.IsSelected).Select(x => x.Group).ToList();
-        var kinds = selection.Kinds.Where(x => x.IsSelected).Select(x => x.Kind).ToList();
-
-        GroupNames = groups.Select(x => x.Name()).ToList();
-        Rows = groups.Count == 0
-            ? []
-            : kinds.Select(kind => new ModuleTemperatureRowViewModel(
-                    kind.Name(),
-                    groups.Select(group => GetModule(kind, group)).ToList()))
-                .ToList();
-        HasModules = Rows.Count > 0;
-
-        // 表示中のモジュールが格子に残っていれば保ち、無ければ先頭にする
-        var cells = Rows.SelectMany(x => x.Cells).ToList();
-        SelectModule(CurrentModule is not null && cells.Contains(CurrentModule) ? CurrentModule : cells.FirstOrDefault());
-    }
-
-    private ModuleTemperatureViewModel GetModule(ModuleKinds kind, ModuleGroups group)
-    {
-        if (!modules.TryGetValue((kind, group), out var module))
+        var kind = selection.SelectedKind;
+        var group = selection.SelectedGroup;
+        if (!sensorsByModule.TryGetValue((kind, group), out var sensors))
         {
-            module = new ModuleTemperatureViewModel(kind, group, CreateSampleSensors(kind, group));
-            modules.Add((kind, group), module);
+            sensors = CreateSampleSensors(kind, group);
+            sensorsByModule.Add((kind, group), sensors);
         }
-        return module;
+        RfIcStatusItems = sensors;
     }
 
     /// <summary>

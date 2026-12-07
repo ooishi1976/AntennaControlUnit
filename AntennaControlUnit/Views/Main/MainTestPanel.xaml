@@ -58,7 +58,6 @@
             <ScrollViewer Grid.Column="2" VerticalScrollBarVisibility="Auto" Focusable="False">
                 <StackPanel Grid.IsSharedSizeScope="True">
                     <ContentControl Content="{Binding VnaPanel}" />
-                    <ContentControl Content="{Binding RfIcPanel}" />
                     <ContentControl Content="{Binding TestPanel}" />
                 </StackPanel>
             </ScrollViewer>

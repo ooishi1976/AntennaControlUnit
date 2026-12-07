@@ -23,9 +23,6 @@
     <Compile Update="Views\Main\BeamSteeringTestPanel.xaml.cs">
       <SubType>Code</SubType>
     </Compile>
-    <Compile Update="Views\Main\RfIcControlPanel.xaml.cs">
-      <SubType>Code</SubType>
-    </Compile>
     <Compile Update="Views\Main\VnaControlPanel.xaml.cs">
       <SubType>Code</SubType>
     </Compile>

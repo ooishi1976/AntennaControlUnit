@@ -1,14 +1,12 @@
 ﻿<UserControl x:Class="AntennaControlUnit.Views.Main.ModuleSelectionPanel"
              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
-             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
-             xmlns:materialDesign="http://materialdesigninxaml.net/winfx/xaml/themes"
-             xmlns:views="clr-namespace:AntennaControlUnit.Views.Main"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
              xmlns:models="clr-namespace:AntennaControlUnit.ViewModels.Main"
-             mc:Ignorable="d" 
+             mc:Ignorable="d"
              d:DataContext="{d:DesignInstance models:ModuleSelectionPanelViewModel, IsDesignTimeCreatable=False}"
-             d:DesignHeight="50" d:DesignWidth="1980">
+             d:DesignHeight="90" d:DesignWidth="360">
     <UserControl.Resources>
         <ResourceDictionary>
             <ResourceDictionary.MergedDictionaries>
@@ -16,47 +14,44 @@
             </ResourceDictionary.MergedDictionaries>
         </ResourceDictionary>
     </UserControl.Resources>
+    <!-- 左で対象のモジュールを選び、右でそのモジュールの電源とRFを操作する -->
     <Grid TextElement.FontSize="{StaticResource BodyFontSize}" VerticalAlignment="Bottom">
         <Grid.Resources>
             <Style TargetType="TextBlock" BasedOn="{StaticResource CaptionTextBlock}"/>
+            <Style TargetType="ToggleButton" BasedOn="{StaticResource SmToggleButton}">
+                <Setter Property="Margin" Value="3" />
+            </Style>
         </Grid.Resources>
         <Grid.ColumnDefinitions>
             <ColumnDefinition Width="Auto" />
             <ColumnDefinition Width="Auto" />
+            <ColumnDefinition Width="12" />
+            <ColumnDefinition Width="Auto" />
+            <ColumnDefinition Width="Auto" />
         </Grid.ColumnDefinitions>
         <Grid.RowDefinitions>
-            <RowDefinition Height="auto" />
-            <RowDefinition Height="auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
         </Grid.RowDefinitions>
+
         <TextBlock Grid.Row="0" Grid.Column="0" Text="種類" />
+        <ComboBox Grid.Row="0" Grid.Column="1"
+                  ItemsSource="{Binding ModuleKindItems}"
+                  SelectedValue="{Binding SelectedKind}"
+                  SelectedValuePath="Key"
+                  DisplayMemberPath="Value" />
+
         <TextBlock Grid.Row="1" Grid.Column="0" Text="系統" />
-        <ListBox Grid.Row="0" Grid.Column="1" Style="{StaticResource CommonSegmentedListBox}"
-                 ItemsSource="{Binding ModuleKindViewSource.View}"
-                 SelectionMode="Multiple">
-            <ListBox.ItemTemplate>
-                <DataTemplate DataType="models:ModuleKindViewModel">
-                    <TextBlock Text="{Binding Name}" />
-                </DataTemplate>
-            </ListBox.ItemTemplate>
-            <ListBox.ItemContainerStyle>
-                <Style TargetType="ListBoxItem" BasedOn="{StaticResource CommonSegmentedListBoxItem}">
-                    <Setter Property="IsSelected" Value="{Binding IsSelected, Mode=TwoWay}" />
-                </Style>
-            </ListBox.ItemContainerStyle>
-        </ListBox>
-        <ListBox Grid.Row="1" Grid.Column="1" Style="{StaticResource CommonSegmentedListBox}"
-                 ItemsSource="{Binding ModuleGroupViewSource.View}"
-                 SelectionMode="Multiple">
-            <ListBox.ItemTemplate>
-                <DataTemplate DataType="models:ModuleGroupViewModel">
-                    <TextBlock Text="{Binding Name}" />
-                </DataTemplate>
-            </ListBox.ItemTemplate>
-            <ListBox.ItemContainerStyle>
-                <Style TargetType="ListBoxItem" BasedOn="{StaticResource CommonSegmentedListBoxItem}">
-                    <Setter Property="IsSelected" Value="{Binding IsSelected, Mode=TwoWay}" />
-                </Style>
-            </ListBox.ItemContainerStyle>
-        </ListBox>
+        <ComboBox Grid.Row="1" Grid.Column="1"
+                  ItemsSource="{Binding ModuleGroupItems}"
+                  SelectedValue="{Binding SelectedGroup}"
+                  SelectedValuePath="Key"
+                  DisplayMemberPath="Value" />
+
+        <TextBlock Grid.Row="0" Grid.Column="3" Text="RF-IC 電源" />
+        <ToggleButton Grid.Row="0" Grid.Column="4" />
+
+        <TextBlock Grid.Row="1" Grid.Column="3" Text="RF-IC RF出力" />
+        <ToggleButton Grid.Row="1" Grid.Column="4" />
     </Grid>
 </UserControl>

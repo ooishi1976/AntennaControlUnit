@@ -1,7 +1,11 @@
 ﻿<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
                     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:system="clr-namespace:System;assembly=System.Runtime"
                     xmlns:materialDesign="http://materialdesigninxaml.net/winfx/xaml/themes">
-    
+
+    <!-- ボタンと入力欄の高さ。行の高さが部品で変わらないように揃える。文字を大きくするときは一緒に見直す -->
+    <system:Double x:Key="ControlHeight">28</system:Double>
+
     <Style x:Key="CommonTextBoxStyle" TargetType="TextBox">
         <Setter Property="Margin" Value="3" />
         <Setter Property="HorizontalContentAlignment" Value="Left" />
