@@ -11,11 +11,17 @@ namespace AntennaControlUnit.Converters;
 /// </summary>
 public class PhaseToBrushConverter : IValueConverter
 {
+    /// <summary>
+    /// 値がない素子の色
+    /// </summary>
+    private static readonly Color NoDataColor = Color.FromRgb(0xB4, 0xB2, 0xA9);
+
     public object Convert(object value, Type targetType, object parameter, CultureInfo culture)
     {
-        var phase = value is double d ? d : 0.0;
-        var hue = (phase % 360.0 + 360.0) % 360.0;
-        var brush = new SolidColorBrush(FromHsl(hue, 0.65, 0.76));
+        var color = value is double phase
+            ? FromHsl((phase % 360.0 + 360.0) % 360.0, 0.65, 0.76)
+            : NoDataColor;
+        var brush = new SolidColorBrush(color);
         brush.Freeze();
         return brush;
     }

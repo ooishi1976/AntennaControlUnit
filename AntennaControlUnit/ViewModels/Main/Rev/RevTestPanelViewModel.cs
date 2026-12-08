@@ -91,7 +91,25 @@ public partial class RevTestPanelViewModel : RevViewViewModelBase
     /// </summary>
     public RevTestPanelViewModel()
     {
+        // 素子マップは片方のportだけを出すため、portを切り替えるたびに進み具合を入れ直す
+        ElementMap.PropertyChanged += (_, e) =>
+        {
+            if (e.PropertyName == nameof(ElementMapPanelViewModel.DisplayPortType))
+            {
+                ShowProgressStates();
+            }
+        };
     }
+
+    /// <summary>
+    /// 異常とみなすPeak-to-Peak[dB]。判定の基準は仕様にないため、見た目を確かめるための仮の値
+    /// </summary>
+    private const double ErrorPeakToPeak = 1.1;
+
+    /// <summary>
+    /// 測定中のport。測定していないときはnull
+    /// </summary>
+    private RevMeasurement? measuringTarget;
 
     /// <summary>
     /// REV試験を実行できるか
@@ -122,6 +140,7 @@ public partial class RevTestPanelViewModel : RevViewViewModelBase
             IsFollowing = true;
             Measurement = null;
             CompletedCount = 0;
+            ShowProgressStates();
             if (RevTestViewType == RevTestViewTypes.Map)
             {
                 // グラフが見える表示にする
@@ -134,6 +153,13 @@ public partial class RevTestPanelViewModel : RevViewViewModelBase
 
                 var measurement = CreateSampleMeasurement(i, i);
                 CurrentPortText = ToPortText(measurement.ElementNumber, measurement.PortType);
+                measuringTarget = measurement;
+                // 測定を追いかけているときは、素子マップも測っているportにする
+                if (IsFollowing)
+                {
+                    ShowPortOnMap(measurement.PortType);
+                }
+                UpdateProgressState(measurement);
                 for (var state = 1; state <= PhaseStateCount; state++)
                 {
                     PhaseState = state;
@@ -141,7 +167,9 @@ public partial class RevTestPanelViewModel : RevViewViewModelBase
                     await Task.Delay(30, CancellationToken.None);
                 }
 
+                measuringTarget = null;
                 AddResult(measurement);
+                UpdateProgressState(measurement);
                 CompletedCount = i + 1;
             }
         }
@@ -181,5 +209,75 @@ public partial class RevTestPanelViewModel : RevViewViewModelBase
         ShowNextCommand.NotifyCanExecuteChanged();
         // 測定が進むと、素子マップから開ける素子が増える
         OpenGraphCommand.NotifyCanExecuteChanged();
+    }
+
+    /// <summary>
+    /// 素子の色と文字を、進み具合と測定結果にする。
+    /// REV補正位相は、モックではportを測り終えたところで出す
+    /// </summary>
+    /// <param name="element">素子</param>
+    /// <param name="measurement">測り終えた結果。まだのときはnull</param>
+    private void ShowProgress(ElementMapItem element, RevMeasurement? measurement)
+    {
+        var state = GetProgressState(element.Number, measurement);
+        element.MeasureState = state;
+        element.ShowRevResultText(measurement?.CorrectionPhase, measurement?.PeakToPeak, state.Name());
+    }
+
+    /// <summary>
+    /// 素子マップの全部の素子に、出しているportの進み具合を入れる
+    /// </summary>
+    private void ShowProgressStates()
+    {
+        var measurements = results
+            .Where(x => x.PortType == ElementMap.DisplayPortType)
+            .ToDictionary(x => x.ElementNumber);
+
+        foreach (var element in ElementMap.Elements)
+        {
+            ShowProgress(element, measurements.GetValueOrDefault(element.Number));
+        }
+    }
+
+    /// <summary>
+    /// 1つのportの進み具合を、素子マップに入れる。出していないportのときは何もしない
+    /// </summary>
+    /// <param name="target">進み具合が変わったport</param>
+    private void UpdateProgressState(RevMeasurement target)
+    {
+        if (target.PortType == ElementMap.DisplayPortType)
+        {
+            var element = ElementMap.Elements[target.ElementNumber - 1];
+            ShowProgress(element, FindMeasurement(element.Number, target.PortType));
+        }
+    }
+
+    /// <summary>
+    /// 出しているportの、素子の進み具合
+    /// </summary>
+    /// <param name="elementNumber">素子番号</param>
+    /// <param name="measurement">測り終えた結果。まだのときはnull</param>
+    private RevElementStates GetProgressState(int elementNumber, RevMeasurement? measurement)
+    {
+        RevElementStates state;
+        if (measuringTarget is not null
+            && measuringTarget.ElementNumber == elementNumber
+            && measuringTarget.PortType == ElementMap.DisplayPortType)
+        {
+            state = RevElementStates.Measuring;
+        }
+        else if (measurement is null)
+        {
+            state = RevElementStates.NotMeasured;
+        }
+        else if (measurement.PeakToPeak < ErrorPeakToPeak)
+        {
+            state = RevElementStates.Error;
+        }
+        else
+        {
+            state = RevElementStates.Measured;
+        }
+        return state;
     }
 }

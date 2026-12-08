@@ -53,43 +53,82 @@ public partial class ElementMapItem : ObservableObject
     /// 設定値(位相)[deg]
     /// </summary>
     [ObservableProperty]
-    [NotifyPropertyChangedFor(nameof(DetailText))]
-    [NotifyPropertyChangedFor(nameof(SummaryText))]
     public partial double SetPhase { get; set; }
 
     /// <summary>
     /// 初期値(位相)[deg]
     /// </summary>
     [ObservableProperty]
-    [NotifyPropertyChangedFor(nameof(DetailText))]
-    [NotifyPropertyChangedFor(nameof(SummaryText))]
     public partial double InitialPhase { get; set; }
 
     /// <summary>
-    /// REV値(位相)[deg]
+    /// REV補正位相[deg]
     /// </summary>
     [ObservableProperty]
-    [NotifyPropertyChangedFor(nameof(DetailText))]
-    [NotifyPropertyChangedFor(nameof(SummaryText))]
     public partial double RevPhase { get; set; }
+
+    /// <summary>
+    /// タイルの色にする位相[deg]。どの値を入れるかは、素子マップを使う画面が決める。nullは「データなし」
+    /// </summary>
+    [ObservableProperty]
+    public partial double? ColorPhase { get; set; }
+
+    /// <summary>
+    /// REV試験の進み具合。指定があるときは、位相の色の代わりに進み具合の色で塗る
+    /// </summary>
+    [ObservableProperty]
+    public partial RevElementStates? MeasureState { get; set; }
 
     /// <summary>
     /// 利得[dB]
     /// </summary>
     [ObservableProperty]
-    [NotifyPropertyChangedFor(nameof(DetailText))]
-    [NotifyPropertyChangedFor(nameof(SummaryText))]
     public partial double Gain { get; set; }
 
     /// <summary>
-    /// タイルに出す5行の文字(TextBlockを1つで済ませる)
+    /// 拡大したタイルに出す文字(複数行)。何を出すかは、素子マップを使う画面が決める
     /// </summary>
-    public string DetailText =>
-        $"設定値:{SetPhase:000.000}\n初期値:{InitialPhase:000.000}\nREV値:{RevPhase:000.000}\n利得:{Gain:0.0}dB\nNo.{Number:000}";
+    [ObservableProperty]
+    public partial string DetailText { get; private set; } = string.Empty;
 
     /// <summary>
     /// 選んだ素子の内容を1行にまとめた文字
     /// </summary>
-    public string SummaryText =>
-        $"素子 {Number:000}  (X={GridX}, Y={GridY})   設定値 {SetPhase:000.000}°   初期値 {InitialPhase:000.000}°   REV値 {RevPhase:000.000}°   利得 {Gain:0.0} dB";
+    [ObservableProperty]
+    public partial string SummaryText { get; private set; } = string.Empty;
+
+    /// <summary>
+    /// 素子の位置の表示
+    /// </summary>
+    private string PositionText => $"素子 {Number:000}  (X={GridX}, Y={GridY})";
+
+    /// <summary>
+    /// 文字を、素子の設定の値にする
+    /// </summary>
+    public void ShowSettingText()
+    {
+        DetailText = $"設定値:{SetPhase:000.000}°\n初期値:{InitialPhase:000.000}°\nREV補正:{RevPhase:000.000}°\n利得:{Gain:0.0}dB\nNo.{Number:000}";
+        SummaryText = $"{PositionText}   設定値 {SetPhase:000.000}°   初期値 {InitialPhase:000.000}°   REV補正位相 {RevPhase:000.000}°   利得 {Gain:0.0} dB";
+    }
+
+    /// <summary>
+    /// 文字を、REVの結果の値にする。値がないときは、値の項目を出さない
+    /// </summary>
+    /// <param name="correctionPhase">REV補正位相[deg]。結果がないときはnull</param>
+    /// <param name="peakToPeak">近似曲線の山から谷までの大きさ[dB]。結果がないときはnull</param>
+    /// <param name="stateText">下の行に足す状態。出さないときは空</param>
+    public void ShowRevResultText(double? correctionPhase, double? peakToPeak, string stateText = "")
+    {
+        var heading = stateText.Length == 0 ? PositionText : $"{PositionText}   {stateText}";
+        if (correctionPhase is null)
+        {
+            DetailText = $"No.{Number:000}";
+            SummaryText = heading;
+        }
+        else
+        {
+            DetailText = $"REV補正:{correctionPhase:000.000}°\nP-P:{peakToPeak:0.00}dB\nNo.{Number:000}";
+            SummaryText = $"{heading}   REV補正位相 {correctionPhase:000.000}°   Peak-to-Peak {peakToPeak:0.00} dB";
+        }
+    }
 }

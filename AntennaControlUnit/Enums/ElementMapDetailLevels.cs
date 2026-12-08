@@ -11,6 +11,6 @@ public enum ElementMapDetailLevels
     /// <summary>素子番号</summary>
     Number,
 
-    /// <summary>設定値、初期値、REV値、利得、素子番号</summary>
+    /// <summary>設定値、初期値、REV補正位相、利得、素子番号</summary>
     Detail,
 }

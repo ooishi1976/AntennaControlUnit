@@ -40,6 +40,15 @@ public partial class RevResultPanelViewModel : RevViewViewModelBase
         // 保存した結果は増えないため、追いかけない。開いたときからグラフを並べる
         IsFollowing = false;
         RevTestViewType = RevTestViewTypes.MapAndGraph;
+
+        // portを切り替えると素子マップの値が読み直されるため、そのたびにREV補正位相を入れ直す
+        ElementMap.PropertyChanged += (_, e) =>
+        {
+            if (e.PropertyName == nameof(ElementMapPanelViewModel.DisplayPortType))
+            {
+                ShowCorrectionPhase();
+            }
+        };
     }
 
     partial void OnSelectedFileChanged(RevResultFile? value)
@@ -58,7 +67,26 @@ public partial class RevResultPanelViewModel : RevViewViewModelBase
 
         results.Clear();
         results.AddRange(Enumerable.Range(0, count).Select(i => CreateSampleMeasurement(i, day * 10000 + i)));
+        ShowCorrectionPhase();
         Measurement = results.FirstOrDefault();
+    }
+
+    /// <summary>
+    /// 素子マップの色と文字を、読み込んだ結果にする。結果がない素子は「データなし」にする
+    /// </summary>
+    private void ShowCorrectionPhase()
+    {
+        var measurements = results
+            .Where(x => x.PortType == ElementMap.DisplayPortType)
+            .ToDictionary(x => x.ElementNumber);
+
+        foreach (var element in ElementMap.Elements)
+        {
+            var measurement = measurements.GetValueOrDefault(element.Number);
+            element.ColorPhase = measurement?.CorrectionPhase;
+            var stateText = measurement is null ? "データなし" : string.Empty;
+            element.ShowRevResultText(measurement?.CorrectionPhase, measurement?.PeakToPeak, stateText);
+        }
     }
 
     /// <summary>

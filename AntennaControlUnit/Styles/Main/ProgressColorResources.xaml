@@ -1,0 +1,8 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <!-- REV試験の進み具合の色。素子マップのタイルと凡例の両方で使う。上に黒い文字を重ねるので、明るい色にする -->
+    <SolidColorBrush x:Key="NotMeasuredBrush" Color="#B4B2A9" />
+    <SolidColorBrush x:Key="MeasuringBrush" Color="#FAC775" />
+    <SolidColorBrush x:Key="MeasuredBrush" Color="#97C459" />
+    <SolidColorBrush x:Key="MeasureErrorBrush" Color="#F09595" />
+</ResourceDictionary>

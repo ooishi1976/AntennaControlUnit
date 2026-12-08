@@ -13,6 +13,7 @@
         <ResourceDictionary>
             <ResourceDictionary.MergedDictionaries>
                 <ResourceDictionary Source="/AntennaControlUnit;component/Styles/Main/TestPanelCommonResources.xaml" />
+                <ResourceDictionary Source="/AntennaControlUnit;component/Styles/Main/ProgressColorResources.xaml" />
             </ResourceDictionary.MergedDictionaries>
             <converters:PhaseToBrushConverter x:Key="PhaseToBrushConverter" />
 
@@ -122,7 +123,7 @@
                             <Setter.Value>
                                 <ControlTemplate TargetType="ListBoxItem">
                                     <!-- 色だけの段階では隙間を付けない。縮小すると隙間が一部の行にだけ出て、縞に見えるため -->
-                                    <Border x:Name="TileFrame" Background="{Binding SetPhase, Converter={StaticResource PhaseToBrushConverter}}">
+                                    <Border x:Name="TileFrame" Background="{Binding ColorPhase, Converter={StaticResource PhaseToBrushConverter}}">
                                         <Grid>
                                             <!-- 拡大率の段階で中身を差し替え、小さいときは文字の部品を作らない -->
                                             <ContentPresenter x:Name="Tile" Content="{Binding}"
@@ -131,6 +132,19 @@
                                         </Grid>
                                     </Border>
                                     <ControlTemplate.Triggers>
+                                        <!-- 進み具合の指定がある素子は、進み具合の色で塗る -->
+                                        <DataTrigger Binding="{Binding MeasureState}" Value="NotMeasured">
+                                            <Setter TargetName="TileFrame" Property="Background" Value="{StaticResource NotMeasuredBrush}" />
+                                        </DataTrigger>
+                                        <DataTrigger Binding="{Binding MeasureState}" Value="Measuring">
+                                            <Setter TargetName="TileFrame" Property="Background" Value="{StaticResource MeasuringBrush}" />
+                                        </DataTrigger>
+                                        <DataTrigger Binding="{Binding MeasureState}" Value="Measured">
+                                            <Setter TargetName="TileFrame" Property="Background" Value="{StaticResource MeasuredBrush}" />
+                                        </DataTrigger>
+                                        <DataTrigger Binding="{Binding MeasureState}" Value="Error">
+                                            <Setter TargetName="TileFrame" Property="Background" Value="{StaticResource MeasureErrorBrush}" />
+                                        </DataTrigger>
                                         <DataTrigger Binding="{Binding DetailLevel}" Value="Number">
                                             <Setter TargetName="Tile" Property="ContentTemplate" Value="{StaticResource NumberTileTemplate}" />
                                             <Setter TargetName="TileFrame" Property="Margin" Value="1" />

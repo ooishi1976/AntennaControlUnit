@@ -50,6 +50,20 @@ public class RevMeasurement
     public double PeakToPeak => 2.0 * Math.Sqrt(cosFactor * cosFactor + sinFactor * sinFactor);
 
     /// <summary>
+    /// REV補正位相[deg]。モックの仮の値で、近似曲線の山を打ち消す位相を11.25°刻みにしたもの。
+    /// 本実装ではREV法の演算結果(保存したファイルの値)を使う
+    /// </summary>
+    public double CorrectionPhase
+    {
+        get
+        {
+            var peakAngle = Math.Atan2(sinFactor, cosFactor) * 180.0 / Math.PI;
+            var step = (int)Math.Round((360.0 - peakAngle) / 11.25);
+            return step % 32 * 11.25;
+        }
+    }
+
+    /// <summary>
     /// コンストラクタ
     /// </summary>
     /// <param name="elementNumber">素子番号</param>

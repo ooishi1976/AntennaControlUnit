@@ -192,6 +192,9 @@ public partial class ElementMapPanelViewModel : ObservableObject
             element.InitialPhase = random.Next(0, 32) * 11.25;
             element.RevPhase = random.Next(0, 32) * 11.25;
             element.Gain = random.Next(-6, 1) * 0.5;
+            // タイルの色は、指定がなければ設定値の位相
+            element.ColorPhase = element.SetPhase;
+            element.ShowSettingText();
         }
     }
 }

@@ -4,6 +4,7 @@
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
              xmlns:views="clr-namespace:AntennaControlUnit.Views.Main.Rev"
+             xmlns:controls="clr-namespace:AntennaControlUnit.Controls"
              xmlns:models="clr-namespace:AntennaControlUnit.ViewModels.Main.Rev"
              mc:Ignorable="d"
              d:DataContext="{d:DesignInstance models:RevResultPanelViewModel, IsDesignTimeCreatable=False}"
@@ -29,6 +30,10 @@
             </WrapPanel>
         </Grid>
 
-        <views:RevMapGraphPanel />
+        <views:RevMapGraphPanel>
+            <views:RevMapGraphPanel.MapLegend>
+                <controls:PhaseLegend />
+            </views:RevMapGraphPanel.MapLegend>
+        </views:RevMapGraphPanel>
     </DockPanel>
 </UserControl>

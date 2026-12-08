@@ -243,9 +243,20 @@ public abstract partial class RevViewViewModelBase : ObservableObject
     }
 
     /// <summary>
+    /// 素子マップに出すportを切り替える。選んでいる素子のグラフは開かない
+    /// </summary>
+    /// <param name="portType">出すport</param>
+    protected void ShowPortOnMap(ElementPortTypes portType)
+    {
+        isSyncing = true;
+        ElementMap.DisplayPortType = portType;
+        isSyncing = false;
+    }
+
+    /// <summary>
     /// 指定したportの測定結果。測っていないときはnull
     /// </summary>
-    private RevMeasurement? FindMeasurement(int elementNumber, ElementPortTypes portType)
+    protected RevMeasurement? FindMeasurement(int elementNumber, ElementPortTypes portType)
     {
         return results.FirstOrDefault(x => x.ElementNumber == elementNumber && x.PortType == portType);
     }
@@ -361,7 +372,10 @@ public abstract partial class RevViewViewModelBase : ObservableObject
         var random = new Random(seed);
         var mean = -30.0 + random.NextDouble() * 4.0;
         var amplitude = 0.5 + random.NextDouble() * 1.5;
-        var peak = random.NextDouble() * 2.0 * Math.PI;
+        // 山の位置は、素子の並び(28列)に沿ってなだらかに変え、少しばらつかせる。色の傾向が見えるようにするため
+        var column = (elementNumber - 1) % 28;
+        var row = (elementNumber - 1) / 28;
+        var peak = (column + row) * 0.12 + random.NextDouble() * 0.6;
         var levels = Enumerable.Range(0, PhaseStateCount)
             .Select(i => mean
                 + amplitude * Math.Cos(i * 2.0 * Math.PI / PhaseStateCount - peak)
