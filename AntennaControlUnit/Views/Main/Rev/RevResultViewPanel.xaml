@@ -1,0 +1,34 @@
+<UserControl x:Class="AntennaControlUnit.Views.Main.Rev.RevResultViewPanel"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:views="clr-namespace:AntennaControlUnit.Views.Main.Rev"
+             xmlns:models="clr-namespace:AntennaControlUnit.ViewModels.Main.Rev"
+             mc:Ignorable="d"
+             d:DataContext="{d:DesignInstance models:RevResultPanelViewModel, IsDesignTimeCreatable=False}"
+             d:DesignHeight="900" d:DesignWidth="1380">
+    <UserControl.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="/AntennaControlUnit;component/Styles/Main/TestPanelCommonResources.xaml" />
+            </ResourceDictionary.MergedDictionaries>
+            <BooleanToVisibilityConverter x:Key="BooleanToVisibilityConverter" />
+        </ResourceDictionary>
+    </UserControl.Resources>
+    <!-- ファイルを選ぶまでは、何も出さない -->
+    <DockPanel Visibility="{Binding IsContentVisible, Converter={StaticResource BooleanToVisibilityConverter}}">
+        <!-- 読み込んだファイルの測定条件。狭いときは折り返す -->
+        <Grid DockPanel.Dock="Top" MinHeight="40" Margin="6">
+            <WrapPanel VerticalAlignment="Center">
+                <TextBlock Margin="0,0,24,0" Text="{Binding SelectedFile.TargetText, StringFormat={}対象: {0}}" />
+                <TextBlock Margin="0,0,24,0" Text="{Binding SelectedFile.Frequency, StringFormat={}周波数: {0} MHz}" />
+                <TextBlock Margin="0,0,24,0" Text="{Binding SelectedFile.OutputPower, StringFormat={}出力電力: {0} dBm}" />
+                <TextBlock Margin="0,0,24,0" Text="{Binding SelectedFile.MethodText, StringFormat={}演算方式: {0}}" />
+                <TextBlock Text="{Binding SelectedFile.PortCountText, StringFormat={}port数: {0}}" />
+            </WrapPanel>
+        </Grid>
+
+        <views:RevMapGraphPanel />
+    </DockPanel>
+</UserControl>

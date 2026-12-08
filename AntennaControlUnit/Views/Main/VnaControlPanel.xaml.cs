@@ -13,7 +13,7 @@ using System.Windows.Shapes;
 
 namespace AntennaControlUnit.Views.Main;
 /// <summary>
-/// RevTestPanel.xaml の相互作用ロジック
+/// VnaControlPanel.xaml の相互作用ロジック
 /// </summary>
 public partial class VnaControlPanel : UserControl
 {

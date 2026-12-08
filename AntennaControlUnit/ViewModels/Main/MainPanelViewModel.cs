@@ -32,9 +32,9 @@ public partial class MainPanelViewModel : AbstractMainPanelViewModel
     private const string TestMenuGroupTest = "Test";
 
     /// <summary>
-    /// テストメニューのグループ名: 書込み
+    /// テストメニューのグループ名: 読み書き
     /// </summary>
-    private const string TestMenuGroupWrite = "Write";
+    private const string TestMenuGroupWrite = "ReadWrite";
 
     /// <summary>
     /// Windowクラス
@@ -97,14 +97,14 @@ public partial class MainPanelViewModel : AbstractMainPanelViewModel
     private readonly WriteCorrectionValuesPanelViewModel writeCorrectionValuesPanelViewModel;
 
     /// <summary>
-    /// REV試験の操作パネルモデル
+    /// 軸比補正のモデル
     /// </summary>
-    private readonly RevTestPanelViewModel revTestPanelViewModel;
+    private readonly AxialRatioCorrectionTestPanelViewModel axialRatioCorrectionTestPanelViewModel;
 
     /// <summary>
-    /// 素子マップのモデル
+    /// 放射パターンのモデル
     /// </summary>
-    private readonly ElementMapPanelViewModel elementMapPanelViewModel;
+    private readonly RadiationPatternTestPanelViewModel radiationPatternTestPanelViewModel;
 
     /// <summary>
     /// テストメニュー
@@ -121,13 +121,13 @@ public partial class MainPanelViewModel : AbstractMainPanelViewModel
         ModuleSelectionPanelViewModel moduleSelectionPanelViewModel,
         RfIcStatusPanelViewModel rfIcStatusPanelViewModel,
         WriteCorrectionValuesPanelViewModel writeCorrectionValuesPanelViewModel,
-        RevTestPanelViewModel revTestPanelViewModel,
-        ElementMapPanelViewModel elementMapPanelViewModel)
+        AxialRatioCorrectionTestPanelViewModel axialRatioCorrectionTestPanelViewModel,
+        RadiationPatternTestPanelViewModel radiationPatternTestPanelViewModel)
     {
         ContentService = contentService;
-        this.elementMapPanelViewModel = elementMapPanelViewModel;
         this.writeCorrectionValuesPanelViewModel = writeCorrectionValuesPanelViewModel;
-        this.revTestPanelViewModel = revTestPanelViewModel;
+        this.axialRatioCorrectionTestPanelViewModel = axialRatioCorrectionTestPanelViewModel;
+        this.radiationPatternTestPanelViewModel = radiationPatternTestPanelViewModel;
         ModuleSelectionPanelViewModel = moduleSelectionPanelViewModel;
         RfIcStatusPanelViewModel = rfIcStatusPanelViewModel;
 
@@ -180,7 +180,6 @@ public partial class MainPanelViewModel : AbstractMainPanelViewModel
         ContentService.RegisterRegion(nameof(VnaPanel), this);
         ContentService.RegisterRegion(nameof(TestPanel), this);
         ContentService.RegisterRegion(nameof(CenterPanel), this);
-        ContentService.RegisterRegion(nameof(RevTestPanelViewModel.RevMapPanel), revTestPanelViewModel);
     }
 
     private ObservableCollection<OptionMenuItem> CreateTestMenuItems()
@@ -207,6 +206,13 @@ public partial class MainPanelViewModel : AbstractMainPanelViewModel
                 IconKind = MaterialDesignThemes.Wpf.PackIconKind.Radar,
                 Command = ShowRadiationPatternTestCommand,
                 Group = TestMenuGroupTest
+            },
+            new OptionMenuItem()
+            {
+                Name = "REV結果読込",
+                IconKind = MaterialDesignThemes.Wpf.PackIconKind.BookOpenPageVariantOutline,
+                Command = ShowRevResultCommand,
+                Group = TestMenuGroupWrite
             },
             new OptionMenuItem()
             {
@@ -239,38 +245,35 @@ public partial class MainPanelViewModel : AbstractMainPanelViewModel
     private void ShowRevTest()
     {
         ShowDevicePanels(showVna: true);
-        elementMapPanelViewModel.IsRevGraphVisible = true;
-        ContentService.Navigate<RevTestPanel, RevTestPanelViewModel>(nameof(TestPanel));
-        // 素子マップは1つを使い回すため、中央から外れてから、REVの中央パネルの中に入れる
-        ContentService.Navigate<RevCenterPanel, RevTestPanelViewModel>(nameof(CenterPanel));
-        ContentService.Navigate<ElementMapPanel, ElementMapPanelViewModel>(nameof(RevTestPanelViewModel.RevMapPanel));
-    }
-
-    /// <summary>
-    /// 素子マップを、REVの中央パネルから外す。ほかの試験の中央に出す前に呼ぶ
-    /// </summary>
-    private void ReleaseRevMapPanel()
-    {
-        elementMapPanelViewModel.IsRevGraphVisible = false;
-        revTestPanelViewModel.RevMapPanel = null;
+        ContentService.Navigate<RevTestControlPanel, RevTestPanelViewModel>(nameof(TestPanel));
+        ContentService.Navigate<RevTestViewPanel, RevTestPanelViewModel>(nameof(CenterPanel));
     }
 
     [RelayCommand]
     private void ShowAxialRatioCorrectionTest()
     {
         ShowDevicePanels(showVna: true);
-        ReleaseRevMapPanel();
         ContentService.Navigate<AxialRatioCorrectionTestPanel, AxialRatioCorrectionTestPanelViewModel>(nameof(TestPanel));
-        ContentService.Navigate<ElementMapPanel, ElementMapPanelViewModel>(nameof(CenterPanel));
+        ContentService.Navigate<ElementMapPanel, ElementMapPanelViewModel>(
+            nameof(CenterPanel), axialRatioCorrectionTestPanelViewModel.ElementMap);
     }
 
     [RelayCommand]
     private void ShowRadiationPatternTest()
     {
         ShowDevicePanels(showVna: true);
-        ReleaseRevMapPanel();
         ContentService.Navigate<RadiationPatternTestPanel, RadiationPatternTestPanelViewModel>(nameof(TestPanel));
-        ContentService.Navigate<ElementMapPanel, ElementMapPanelViewModel>(nameof(CenterPanel));
+        ContentService.Navigate<ElementMapPanel, ElementMapPanelViewModel>(
+            nameof(CenterPanel), radiationPatternTestPanelViewModel.ElementMap);
+    }
+
+    [RelayCommand]
+    private void ShowRevResult()
+    {
+        // 保存したデータを見る画面で、VNAは使わないため、隠す
+        ShowDevicePanels(showVna: false);
+        ContentService.Navigate<RevResultControlPanel, RevResultPanelViewModel>(nameof(TestPanel));
+        ContentService.Navigate<RevResultViewPanel, RevResultPanelViewModel>(nameof(CenterPanel));
     }
 
     [RelayCommand]

@@ -12,16 +12,6 @@ namespace AntennaControlUnit.Views.Main;
 /// </summary>
 public partial class ElementMapPanel : UserControl
 {
-    /// <summary>
-    /// 最初の表示で全体表示にしたか
-    /// </summary>
-    private bool isFitted = false;
-
-    /// <summary>
-    /// 全体表示にしたときの拡大率。この拡大率のままなら、表示の大きさが変わったら全体表示にし直す
-    /// </summary>
-    private double fitZoom = double.NaN;
-
     public ElementMapPanel()
     {
         InitializeComponent();
@@ -30,12 +20,7 @@ public partial class ElementMapPanel : UserControl
 
     private void OnLoaded(object sender, RoutedEventArgs e)
     {
-        if (!isFitted)
-        {
-            // 大きさが決まってから全体表示にする
-            Dispatcher.BeginInvoke(FitToView, DispatcherPriority.Loaded);
-            isFitted = true;
-        }
+        FitIfFitMode();
     }
 
     private void OnFitClick(object sender, RoutedEventArgs e)
@@ -45,17 +30,25 @@ public partial class ElementMapPanel : UserControl
 
     private void OnMapDoubleClick(object sender, MouseButtonEventArgs e)
     {
-        if (DataContext is ElementMapPanelViewModel viewModel && viewModel.OpenRevGraphCommand.CanExecute(null))
+        if (DataContext is ElementMapPanelViewModel { OpenCommand: { } command } && command.CanExecute(null))
         {
-            viewModel.OpenRevGraphCommand.Execute(null);
+            command.Execute(null);
         }
     }
 
     private void OnMapSizeChanged(object sender, SizeChangedEventArgs e)
     {
-        if (DataContext is ElementMapPanelViewModel viewModel && viewModel.Zoom == fitZoom)
+        FitIfFitMode();
+    }
+
+    /// <summary>
+    /// 全体表示にしているときは、いまの大きさに合わせ直す
+    /// </summary>
+    private void FitIfFitMode()
+    {
+        if (DataContext is ElementMapPanelViewModel viewModel && viewModel.IsFitMode)
         {
-            // レイアウトの途中で拡大率を変えないよう、後で行う
+            // 大きさが決まってから行う。レイアウトの途中で拡大率を変えないためでもある
             Dispatcher.BeginInvoke(FitToView, DispatcherPriority.Loaded);
         }
     }
@@ -101,8 +94,7 @@ public partial class ElementMapPanel : UserControl
         if (DataContext is ElementMapPanelViewModel viewModel && 0 < MapScroll.ActualWidth && 0 < MapScroll.ActualHeight)
         {
             var zoom = Math.Min(MapScroll.ActualWidth / viewModel.MapWidth, MapScroll.ActualHeight / viewModel.MapHeight);
-            viewModel.Zoom = Math.Clamp(zoom, 0.2, 3.0);
-            fitZoom = viewModel.Zoom;
+            viewModel.FitZoom(Math.Clamp(zoom, 0.2, 3.0));
         }
     }
 }

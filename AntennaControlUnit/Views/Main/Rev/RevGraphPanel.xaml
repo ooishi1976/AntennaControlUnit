@@ -4,7 +4,6 @@
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
              xmlns:materialDesign="http://materialdesigninxaml.net/winfx/xaml/themes"
-             xmlns:scottPlot="clr-namespace:ScottPlot.WPF;assembly=ScottPlot.WPF"
              xmlns:models="clr-namespace:AntennaControlUnit.ViewModels.Main.Rev"
              mc:Ignorable="d"
              d:DataContext="{d:DesignInstance models:RevTestPanelViewModel, IsDesignTimeCreatable=False}"
@@ -14,6 +13,7 @@
             <ResourceDictionary.MergedDictionaries>
                 <ResourceDictionary Source="/AntennaControlUnit;component/Styles/Main/TestPanelCommonResources.xaml" />
             </ResourceDictionary.MergedDictionaries>
+            <BooleanToVisibilityConverter x:Key="BooleanToVisibilityConverter" />
         </ResourceDictionary>
     </UserControl.Resources>
     <DockPanel>
@@ -47,10 +47,11 @@
                     </StackPanel>
                 </Button.Content>
             </Button>
-            <Button Content="最新の結果" Command="{Binding FollowLatestCommand}" />
+            <Button Content="最新の結果" Command="{Binding FollowLatestCommand}"
+                    Visibility="{Binding IsFollowLatestVisible, Converter={StaticResource BooleanToVisibilityConverter}}" />
         </WrapPanel>
 
         <!-- 透過係数レベルとCos近似曲線。32点を測り終えたportから描く -->
-        <scottPlot:WpfPlot x:Name="RevPlot" />
+        <ContentControl Focusable="False" Content="{Binding PlotModel.Control}" />
     </DockPanel>
 </UserControl>

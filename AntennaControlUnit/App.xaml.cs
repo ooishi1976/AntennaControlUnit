@@ -36,15 +36,15 @@ public partial class App : AppBase
         services.AddTransient<MainWindow>();
         services.AddTransient<MainPanel>();
         services.AddTransient<VnaControlPanel>();
-        services.AddTransient<RevTestPanel>();
+        services.AddTransient<RevTestControlPanel>();
+        services.AddTransient<RevResultControlPanel>();
         services.AddTransient<AxialRatioCorrectionTestPanel>();
         services.AddTransient<RadiationPatternTestPanel>();
         services.AddTransient<WriteCorrectionValuesPanel>();
         services.AddTransient<CorrectionTableViewPanel>();
-        // 素子マップは作り直すと時間がかかるため、1つを使い回す
-        services.AddSingleton<ElementMapPanel>();
-        // REVの中央は、グラフと仕切りの幅を保つため、1つを使い回す
-        services.AddSingleton<RevCenterPanel>();
+        services.AddTransient<ElementMapPanel>();
+        services.AddTransient<RevTestViewPanel>();
+        services.AddTransient<RevResultViewPanel>();
 
         // VM
         services.AddSingleton<AppStatusModel>();
@@ -54,6 +54,7 @@ public partial class App : AppBase
         services.AddSingleton<VnaControlPanelViewModel>();
         services.AddSingleton<RfIcStatusPanelViewModel>();
         services.AddSingleton<RevTestPanelViewModel>();
+        services.AddSingleton<RevResultPanelViewModel>();
         services.AddSingleton<AxialRatioCorrectionTestPanelViewModel>();
         services.AddSingleton<RadiationPatternTestPanelViewModel>();
         // ビーム走査の部品は、使う試験パネルごとに別のインスタンスにする
@@ -61,7 +62,6 @@ public partial class App : AppBase
         // Middle ICの指定値は、軸比補正と放射パターンで共通
         services.AddSingleton<MiddleIcPanelViewModel>();
         services.AddSingleton<WriteCorrectionValuesPanelViewModel>();
-        services.AddSingleton<ElementMapPanelViewModel>();
 
         // サービス
         services.AddSingleton<TestResultFileStore>();

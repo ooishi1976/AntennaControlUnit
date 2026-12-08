@@ -1,10 +1,8 @@
 ﻿using System;
 using System.Collections.Generic;
-using System.ComponentModel;
 using System.Linq;
 using AntennaControlUnit.Enums;
 using AntennaControlUnit.Models;
-using AntennaControlUnit.ViewModels.Main.Rev;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 
@@ -55,7 +53,6 @@ public partial class ElementMapPanelViewModel : ObservableObject
     /// 選んでいる素子
     /// </summary>
     [ObservableProperty]
-    [NotifyCanExecuteChangedFor(nameof(OpenRevGraphCommand))]
     public partial ElementMapItem? SelectedElement { get; set; }
 
     /// <summary>
@@ -71,35 +68,24 @@ public partial class ElementMapPanelViewModel : ObservableObject
     /// 表示するport
     /// </summary>
     [ObservableProperty]
-    [NotifyCanExecuteChangedFor(nameof(OpenRevGraphCommand))]
     public partial ElementPortTypes DisplayPortType { get; set; } = ElementPortTypes.PortA;
 
     partial void OnDisplayPortTypeChanged(ElementPortTypes value)
     {
         LoadValues(value);
-        ShowSelectionOnRevGraph();
     }
 
     /// <summary>
-    /// REVのグラフと連動するか(REV試験のメニューのときだけ)
+    /// 「グラフを見る」ボタンと、ダブルクリックの動作。素子マップを使う画面が入れる
     /// </summary>
     [ObservableProperty]
-    [NotifyPropertyChangedFor(nameof(IsRevGraphButtonVisible))]
-    public partial bool IsRevGraphVisible { get; set; } = false;
+    public partial IRelayCommand? OpenCommand { get; set; }
 
     /// <summary>
-    /// 「グラフを見る」を出すか。グラフを並べているときは、選ぶだけで切り替わるので出さない
+    /// 「グラフを見る」ボタンを出すか。素子マップを使う画面が決める
     /// </summary>
-    public bool IsRevGraphButtonVisible =>
-        IsRevGraphVisible && 
-        revTestPanelViewModel.RevTestViewType == RevTestViewTypes.Map;
-
-    /// <summary>
-    /// グラフに合わせて、素子の選択を変えている途中か
-    /// </summary>
-    private bool isSyncing = false;
-
-    private readonly RevTestPanelViewModel revTestPanelViewModel;
+    [ObservableProperty]
+    public partial bool IsOpenButtonVisible { get; set; } = false;
 
     /// <summary>
     /// 拡大率
@@ -133,10 +119,8 @@ public partial class ElementMapPanelViewModel : ObservableObject
     /// <summary>
     /// コンストラクタ
     /// </summary>
-    public ElementMapPanelViewModel(RevTestPanelViewModel revTestPanelViewModel)
+    public ElementMapPanelViewModel()
     {
-        this.revTestPanelViewModel = revTestPanelViewModel;
-        revTestPanelViewModel.PropertyChanged += OnRevTestPropertyChanged;
         Elements = Enumerable.Range(0, Columns * RowCount)
             .Select(i => new ElementMapItem
             {
@@ -152,27 +136,31 @@ public partial class ElementMapPanelViewModel : ObservableObject
         LoadValues(DisplayPortType);
     }
 
+    /// <summary>
+    /// 全体表示にしているか。全体表示の間は、表示の大きさが変わるたびに合わせ直す
+    /// </summary>
+    public bool IsFitMode { get; private set; } = true;
+
+    /// <summary>
+    /// 全体表示の拡大率にする
+    /// </summary>
+    /// <param name="zoom">マップ全体が収まる拡大率</param>
+    public void FitZoom(double zoom)
+    {
+        Zoom = zoom;
+        IsFitMode = true;
+    }
+
     partial void OnZoomChanged(double value)
     {
+        // スライダーなどで変えたら、全体表示をやめる
+        IsFitMode = false;
+
         // 段階が変わった素子だけ、表示の中身が作り直される(同じ値の設定は通知されない)
         var level = DetailLevel;
         foreach (var element in Elements)
         {
             element.DetailLevel = level;
-        }
-    }
-
-    partial void OnSelectedElementChanged(ElementMapItem? value)
-    {
-        ShowSelectionOnRevGraph();
-    }
-
-    partial void OnIsRevGraphVisibleChanged(bool value)
-    {
-        // ほかの試験で選び直した素子を、REVに戻ったときのグラフに反映する
-        if (!revTestPanelViewModel.IsFollowing)
-        {
-            ShowSelectionOnRevGraph();
         }
     }
 
@@ -185,76 +173,6 @@ public partial class ElementMapPanelViewModel : ObservableObject
         {
             SelectedElement = Elements.FirstOrDefault(x => x.GridX == current.GridX + dx && x.GridY == current.GridY + dy)
                 ?? current;
-        }
-    }
-
-    /// <summary>
-    /// グラフを並べて表示しているときは、選んだ素子とportをグラフに出す
-    /// </summary>
-    private void ShowSelectionOnRevGraph()
-    {
-        if (IsRevGraphVisible
-            && !isSyncing
-            && revTestPanelViewModel.RevTestViewType == RevTestViewTypes.MapAndGraph
-            && SelectedElement is not null)
-        {
-            revTestPanelViewModel.SelectPort(SelectedElement.Number, DisplayPortType);
-        }
-    }
-
-    /// <summary>
-    /// グラフの「前のport」「次のport」に合わせて、素子の選択を移す
-    /// </summary>
-    private void SelectDisplayedPort()
-    {
-        if (IsRevGraphVisible
-            && !revTestPanelViewModel.IsFollowing
-            && revTestPanelViewModel.Measurement is RevMeasurement measurement)
-        {
-            isSyncing = true;
-            DisplayPortType = measurement.PortType;
-            SelectedElement = Elements[measurement.ElementNumber - 1];
-            isSyncing = false;
-        }
-    }
-
-    private bool CanOpenRevGraph()
-    {
-        return SelectedElement is not null
-            && revTestPanelViewModel.FindMeasurement(SelectedElement.Number, DisplayPortType) is not null;
-    }
-
-    /// <summary>
-    /// 選んでいる素子とportのREVの結果を、グラフで開く
-    /// </summary>
-    [RelayCommand(CanExecute = nameof(CanOpenRevGraph))]
-    private void OpenRevGraph()
-    {
-        if (SelectedElement is not null)
-        {
-            revTestPanelViewModel.OpenMeasurement(SelectedElement.Number, DisplayPortType);
-        }
-    }
-
-    private void OnRevTestPropertyChanged(object? sender, PropertyChangedEventArgs e)
-    {
-        switch (e.PropertyName)
-        {
-            case nameof(RevTestPanelViewModel.CompletedCount):
-                // 測定が進むと、開ける素子が増える
-                OpenRevGraphCommand.NotifyCanExecuteChanged();
-                break;
-            case nameof(RevTestPanelViewModel.Measurement):
-                SelectDisplayedPort();
-                break;
-            case nameof(RevTestPanelViewModel.RevTestViewType):
-                OnPropertyChanged(nameof(IsRevGraphButtonVisible));
-                // 測定を追いかけているときは、グラフを選択で上書きしない
-                if (!revTestPanelViewModel.IsFollowing)
-                {
-                    ShowSelectionOnRevGraph();
-                }
-                break;
         }
     }
 

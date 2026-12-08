@@ -63,11 +63,11 @@
             </Button>
         </Grid>
 
-        <!-- 選んだ素子の内容。REV試験で素子マップだけを出しているときは、測定済みの素子をグラフで開ける(ダブルクリックでも開く) -->
+        <!-- 選んだ素子の内容。REVの画面で素子マップだけを出しているときは、結果のある素子をグラフで開ける(ダブルクリックでも開く) -->
         <StackPanel DockPanel.Dock="Bottom" Orientation="Horizontal" MinHeight="38">
-            <Button Content="グラフを見る" Command="{Binding OpenRevGraphCommand}">
+            <Button Content="グラフを見る" Command="{Binding OpenCommand}">
                 <Button.Visibility>
-                    <Binding Path="IsRevGraphButtonVisible">
+                    <Binding Path="IsOpenButtonVisible">
                         <Binding.Converter>
                             <BooleanToVisibilityConverter />
                         </Binding.Converter>

@@ -1,4 +1,4 @@
-﻿<UserControl x:Class="AntennaControlUnit.Views.Main.Rev.RevCenterPanel"
+<UserControl x:Class="AntennaControlUnit.Views.Main.Rev.RevTestViewPanel"
              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
@@ -16,17 +16,18 @@
             <BooleanToVisibilityConverter x:Key="BooleanToVisibilityConverter" />
         </ResourceDictionary>
     </UserControl.Resources>
-    <DockPanel>
-        <!-- 表示の切り替えと、実行中の進捗バー。同じ行に置き、進捗が出入りしても下の表示は動かさない -->
-        <Grid DockPanel.Dock="Top" Grid.Column="0" MinHeight="40" Margin="6">
+    <!-- 一度も実行していないうちは、何も出さない -->
+    <DockPanel Visibility="{Binding IsContentVisible, Converter={StaticResource BooleanToVisibilityConverter}}">
+        <!-- 進捗。実行中だけ出す -->
+        <Grid DockPanel.Dock="Top" MinHeight="40" Margin="6">
             <Grid.Style>
                 <Style TargetType="Grid">
+                    <Setter Property="Visibility" Value="Collapsed" />
                     <Style.Triggers>
                         <DataTrigger Binding="{Binding IsRunning}" Value="True">
                             <Setter Property="Visibility" Value="Visible" />
                         </DataTrigger>
                     </Style.Triggers>
-                    <Setter Property="Visibility" Value="Collapsed" />
                 </Style>
             </Grid.Style>
             <Grid.ColumnDefinitions>
@@ -40,13 +41,10 @@
                 <RowDefinition />
                 <RowDefinition Height="auto" />
             </Grid.RowDefinitions>
-            <TextBlock Grid.Row="0" Grid.Column="0" 
-                       VerticalAlignment="Center"
+            <TextBlock Grid.Row="0" Grid.Column="0" VerticalAlignment="Center"
                        Text="{Binding CurrentPortText, StringFormat={}測定中: {0}}" />
             <TextBlock Grid.Row="0" Grid.Column="1" VerticalAlignment="Center" Text="位相" />
-            <TextBlock Grid.Row="0" Grid.Column="2" MinWidth="50"
-                       TextAlignment="Right"
-                       VerticalAlignment="Center">
+            <TextBlock Grid.Row="0" Grid.Column="2" MinWidth="50" TextAlignment="Right" VerticalAlignment="Center">
                 <Run Text="{Binding PhaseState, Mode=OneWay}" />
                 <Run Text="/" />
                 <Run Text="{Binding PhaseStateCount, Mode=OneWay}" />
@@ -58,31 +56,7 @@
                          Value="{Binding CompletedCount, Mode=OneWay}" />
             <Separator Grid.Row="2" Grid.Column="0" Grid.ColumnSpan="4" Height="5" />
         </Grid>
-        <Grid DockPanel.Dock="Top">
-            <Grid.ColumnDefinitions>
-                <ColumnDefinition />
-                <ColumnDefinition />
-            </Grid.ColumnDefinitions>
-            <ListBox Grid.Column="0"
-                     Style="{StaticResource CommonSegmentedListBox}"
-                     ItemsSource="{Binding RevTestViewTypeItems}"
-                     SelectedValue="{Binding RevTestViewType}"
-                     SelectedValuePath="Key"
-                     DisplayMemberPath="Value"
-                     d:ItemsSource="{d:SampleData ItemCount=3}"/>
-        </Grid>
 
-        <!-- 左に素子マップ、右にグラフ。仕切りで幅を変えられる。列の幅は表示の切り替えに合わせてコードで決める -->
-        <Grid>
-            <Grid.ColumnDefinitions>
-                <ColumnDefinition x:Name="MapColumn" Width="*" />
-                <ColumnDefinition x:Name="SplitterColumn" Width="5" />
-                <ColumnDefinition x:Name="GraphColumn" Width="*" />
-            </Grid.ColumnDefinitions>
-            <ContentControl x:Name="MapHost" Grid.Column="0" Focusable="False" Content="{Binding RevMapPanel}" />
-            <GridSplitter x:Name="Splitter" Grid.Column="1" HorizontalAlignment="Stretch"
-                          Style="{StaticResource HoverSplitterStyle}" />
-            <views:RevGraphPanel x:Name="Graph" Grid.Column="2" />
-        </Grid>
+        <views:RevMapGraphPanel />
     </DockPanel>
 </UserControl>

@@ -26,13 +26,9 @@
     <Compile Update="Views\Main\VnaControlPanel.xaml.cs">
       <SubType>Code</SubType>
     </Compile>
-    <Compile Update="Views\Main\WriteCorrectionValuesPanel.xaml.cs">
+    <Compile Update="Views\Main\Correction\WriteCorrectionValuesPanel.xaml.cs">
       <SubType>Code</SubType>
     </Compile>
-  </ItemGroup>
-
-  <ItemGroup>
-    <Folder Include="Views\Main\Correction\" />
   </ItemGroup>
 
 </Project>

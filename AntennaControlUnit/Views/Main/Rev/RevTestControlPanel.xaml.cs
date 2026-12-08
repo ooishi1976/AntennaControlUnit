@@ -13,11 +13,11 @@ using System.Windows.Shapes;
 
 namespace AntennaControlUnit.Views.Main.Rev;
 /// <summary>
-/// RevTestPanel.xaml の相互作用ロジック
+/// RevTestControlPanel.xaml の相互作用ロジック
 /// </summary>
-public partial class RevTestPanel : UserControl
+public partial class RevTestControlPanel : UserControl
 {
-    public RevTestPanel()
+    public RevTestControlPanel()
     {
         InitializeComponent();
     }
