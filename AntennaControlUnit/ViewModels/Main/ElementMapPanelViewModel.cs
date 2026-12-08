@@ -58,13 +58,6 @@ public partial class ElementMapPanelViewModel : ObservableObject
     [NotifyCanExecuteChangedFor(nameof(OpenRevGraphCommand))]
     public partial ElementMapItem? SelectedElement { get; set; }
 
-    ///// <summary>
-    ///// 表示するport(0=A、1=B)
-    ///// </summary>
-    //[ObservableProperty]
-    //[NotifyCanExecuteChangedFor(nameof(OpenRevGraphCommand))]
-    //public partial int SelectedPortIndex { get; set; } = 0;
-
     /// <summary>
     /// 素子のポートタイプリスト
     /// </summary>
@@ -75,7 +68,7 @@ public partial class ElementMapPanelViewModel : ObservableObject
     };
 
     /// <summary>
-    /// 表示するport(0=A、1=B)
+    /// 表示するport
     /// </summary>
     [ObservableProperty]
     [NotifyCanExecuteChangedFor(nameof(OpenRevGraphCommand))]
@@ -83,7 +76,7 @@ public partial class ElementMapPanelViewModel : ObservableObject
 
     partial void OnDisplayPortTypeChanged(ElementPortTypes value)
     {
-        LoadValues(value == ElementPortTypes.PortA ? 0 : 1);
+        LoadValues(value);
         ShowSelectionOnRevGraph();
     }
 
@@ -107,11 +100,6 @@ public partial class ElementMapPanelViewModel : ObservableObject
     private bool isSyncing = false;
 
     private readonly RevTestPanelViewModel revTestPanelViewModel;
-
-    /// <summary>
-    /// 表示しているportの名前
-    /// </summary>
-    private string SelectedPortName => DisplayPortType == ElementPortTypes.PortA ? "A" : "B";
 
     /// <summary>
     /// 拡大率
@@ -161,7 +149,7 @@ public partial class ElementMapPanelViewModel : ObservableObject
                 Height = TileHeight,
             })
             .ToList();
-        LoadValues(DisplayPortType == ElementPortTypes.PortA ? 0 : 1);
+        LoadValues(DisplayPortType);
     }
 
     partial void OnZoomChanged(double value)
@@ -210,7 +198,7 @@ public partial class ElementMapPanelViewModel : ObservableObject
             && revTestPanelViewModel.RevTestViewType == RevTestViewTypes.MapAndGraph
             && SelectedElement is not null)
         {
-            revTestPanelViewModel.SelectPort(SelectedElement.Number, SelectedPortName);
+            revTestPanelViewModel.SelectPort(SelectedElement.Number, DisplayPortType);
         }
     }
 
@@ -224,8 +212,7 @@ public partial class ElementMapPanelViewModel : ObservableObject
             && revTestPanelViewModel.Measurement is RevMeasurement measurement)
         {
             isSyncing = true;
-            //SelectedPortIndex = measurement.PortName == "A" ? 0 : 1;
-            DisplayPortType = measurement.PortName == "A" ? ElementPortTypes.PortA : ElementPortTypes.PortB;
+            DisplayPortType = measurement.PortType;
             SelectedElement = Elements[measurement.ElementNumber - 1];
             isSyncing = false;
         }
@@ -234,7 +221,7 @@ public partial class ElementMapPanelViewModel : ObservableObject
     private bool CanOpenRevGraph()
     {
         return SelectedElement is not null
-            && revTestPanelViewModel.FindMeasurement(SelectedElement.Number, SelectedPortName) is not null;
+            && revTestPanelViewModel.FindMeasurement(SelectedElement.Number, DisplayPortType) is not null;
     }
 
     /// <summary>
@@ -245,7 +232,7 @@ public partial class ElementMapPanelViewModel : ObservableObject
     {
         if (SelectedElement is not null)
         {
-            revTestPanelViewModel.OpenMeasurement(SelectedElement.Number, SelectedPortName);
+            revTestPanelViewModel.OpenMeasurement(SelectedElement.Number, DisplayPortType);
         }
     }
 
@@ -274,8 +261,10 @@ public partial class ElementMapPanelViewModel : ObservableObject
     /// <summary>
     /// 素子の値を読み込む。モックのため仮の値を作る。
     /// </summary>
-    private void LoadValues(int portIndex)
+    private void LoadValues(ElementPortTypes portType)
     {
+        // 仮の値は、port Aとport Bで違う並びにする
+        var portIndex = portType == ElementPortTypes.PortA ? 0 : 1;
         var random = new Random(portIndex + 1);
         foreach (var element in Elements)
         {

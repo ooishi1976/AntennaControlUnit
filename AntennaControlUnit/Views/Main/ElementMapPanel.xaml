@@ -36,8 +36,12 @@
             <Grid.Resources>
                 <Style TargetType="materialDesign:PackIcon" BasedOn="{StaticResource MiddleIcon}" />
             </Grid.Resources>
+            <!-- 狭いときはスライダーが縮む。広いときはスライダーを220で止め、余りは左の空きに回す -->
             <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="auto" />
                 <ColumnDefinition />
+                <ColumnDefinition Width="auto" />
+                <ColumnDefinition Width="1000*" MinWidth="60" MaxWidth="220" />
                 <ColumnDefinition Width="auto" />
                 <ColumnDefinition Width="auto" />
             </Grid.ColumnDefinitions>
@@ -48,13 +52,11 @@
                      DisplayMemberPath="Value"
                      d:ItemsSource="{d:SampleData ItemCount=2}">
             </ListBox>
-            <StackPanel Grid.Column="1" Orientation="Horizontal">
-                <materialDesign:PackIcon Kind="MagnifyMinusOutline" />
-                <Slider Width="220" Minimum="0.2" Maximum="3" Value="{Binding Zoom}" VerticalAlignment="Center" />
-                <!-- TextBlock Text="{Binding Zoom, StringFormat={}{0:P0}}" /-->
-                <materialDesign:PackIcon Kind="MagnifyPlusOutline"/>
-            </StackPanel>
-            <Button Grid.Column="2" Click="OnFitClick" Style="{StaticResource ImageButton}" ToolTip="全体表示">
+            <materialDesign:PackIcon Grid.Column="2" Kind="MagnifyMinusOutline" />
+            <Slider Grid.Column="3" Minimum="0.2" Maximum="3" Value="{Binding Zoom}" VerticalAlignment="Center" />
+            <!-- TextBlock Text="{Binding Zoom, StringFormat={}{0:P0}}" /-->
+            <materialDesign:PackIcon Grid.Column="4" Kind="MagnifyPlusOutline" />
+            <Button Grid.Column="5" Click="OnFitClick" Style="{StaticResource ImageButton}" ToolTip="全体表示">
                 <Button.Content>
                     <materialDesign:PackIcon Kind="FitToScreenOutline" />
                 </Button.Content>

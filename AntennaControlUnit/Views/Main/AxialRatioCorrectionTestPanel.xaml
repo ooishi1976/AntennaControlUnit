@@ -19,6 +19,7 @@
     </UserControl.Resources>
     <StackPanel>
         <!-- 1. 補正なしでビーム走査 → 外部システムで測定 → 2. 軸比補正演算 → 3. 補正ありでビーム走査 -->
+        <views:MiddleIcPanel DataContext="{Binding MiddleIc}" />
         <views:BeamSteeringControl />
         <GroupBox Header="軸比補正演算">
             <Grid>

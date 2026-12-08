@@ -15,14 +15,52 @@
             </ResourceDictionary.MergedDictionaries>
         </ResourceDictionary>
     </UserControl.Resources>
-    <Grid Margin="3 ">
+    <DockPanel Margin="3 ">
+        <!-- 書込みの進捗。書込み中だけ出し、出入りしても下の表が動かないように高さを取っておく -->
+        <Grid DockPanel.Dock="Top" MinHeight="40">
+            <Grid.Style>
+                <Style TargetType="Grid">
+                    <Setter Property="Visibility" Value="Collapsed" />
+                    <Style.Triggers>
+                        <DataTrigger Binding="{Binding IsWritingCorretcionValue}" Value="True">
+                            <Setter Property="Visibility" Value="Visible" />
+                        </DataTrigger>
+                    </Style.Triggers>
+                </Style>
+            </Grid.Style>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition />
+            </Grid.ColumnDefinitions>
+            <Grid.RowDefinitions>
+                <RowDefinition />
+                <RowDefinition />
+                <RowDefinition Height="auto" />
+            </Grid.RowDefinitions>
+            <TextBlock Grid.Row="0" MinWidth="320" VerticalAlignment="Center"
+                        Text="{Binding WriteTargetFileName, StringFormat={}書込み中: {0}}" />
+            <ProgressBar Grid.Row="1"
+                         Style="{StaticResource CounterProgressBar}"
+                         Maximum="{Binding WriteTargetCount, Mode=OneWay}"
+                         Value="{Binding WriteCompleteCount, Mode=OneWay}" />
+            <Separator Grid.Row="2" Grid.Column="0" Height="5" />
+        </Grid>
+
         <!-- 選んだテーブルの中身を読み取り専用で表示する(編集は入れない)。枠はMainTestPanel側のCardを使う -->
-        <DataGrid ItemsSource="{Binding Rows}"
-              Style="{StaticResource DataViewDataGrid}">
+        <DataGrid ItemsSource="{Binding Rows}">
+            <DataGrid.Style>
+                <Style TargetType="DataGrid" BasedOn="{StaticResource DataViewDataGrid}">
+                    <Style.Triggers>
+                        <DataTrigger Binding="{Binding IsWritingCorretcionValue}" Value="True">
+                            <Setter Property="Visibility" Value="Collapsed" />
+                        </DataTrigger>
+                    </Style.Triggers>
+                    <Setter Property="Visibility" Value="Visible" />
+                </Style>
+            </DataGrid.Style>
             <DataGrid.Columns>
                 <DataGridTextColumn Header="port" Width="100" Binding="{Binding X}" />
                 <DataGridTextColumn Header="値" Width="*" Binding="{Binding Y}" />
             </DataGrid.Columns>
         </DataGrid>
-    </Grid>
+    </DockPanel>
 </UserControl>

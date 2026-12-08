@@ -58,6 +58,8 @@ public partial class App : AppBase
         services.AddSingleton<RadiationPatternTestPanelViewModel>();
         // ビーム走査の部品は、使う試験パネルごとに別のインスタンスにする
         services.AddTransient<BeamSteeringControlViewModel>();
+        // Middle ICの指定値は、軸比補正と放射パターンで共通
+        services.AddSingleton<MiddleIcPanelViewModel>();
         services.AddSingleton<WriteCorrectionValuesPanelViewModel>();
         services.AddSingleton<ElementMapPanelViewModel>();
 

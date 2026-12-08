@@ -19,6 +19,7 @@
     </UserControl.Resources>
     <StackPanel>
         <!-- 放射パターン試験は、ビーム走査(条件を切り替えて実行)のあと、外部システムで測定する -->
+        <views:MiddleIcPanel DataContext="{Binding MiddleIc}" />
         <views:BeamSteeringControl />
     </StackPanel>
 </UserControl>

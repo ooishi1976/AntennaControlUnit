@@ -1,0 +1,128 @@
+﻿<UserControl x:Class="AntennaControlUnit.Views.Main.MiddleIcPanel"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:materialDesign="http://materialdesigninxaml.net/winfx/xaml/themes"
+             xmlns:enums="clr-namespace:AntennaControlUnit.Enums"
+             xmlns:models="clr-namespace:AntennaControlUnit.ViewModels.Main"
+             mc:Ignorable="d"
+             d:DataContext="{d:DesignInstance models:MiddleIcPanelViewModel, IsDesignTimeCreatable=True}"
+             d:DesignHeight="450" d:DesignWidth="420">
+    <UserControl.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="/AntennaControlUnit;component/Styles/Main/TestPanelCommonResources.xaml" />
+            </ResourceDictionary.MergedDictionaries>
+
+            <!-- 数値は右に寄せる -->
+            <Style x:Key="NumberCellText" TargetType="TextBlock">
+                <Setter Property="TextAlignment" Value="Right" />
+            </Style>
+            <!-- 表の中の入力欄は、行の高さに収める(パネルの入力欄の高さと余白は使わない) -->
+            <Style x:Key="NumberCellEditor" TargetType="TextBox">
+                <Setter Property="TextAlignment" Value="Right" />
+                <Setter Property="VerticalContentAlignment" Value="Center" />
+                <Setter Property="Margin" Value="0" />
+                <Setter Property="Padding" Value="0" />
+            </Style>
+        </ResourceDictionary>
+    </UserControl.Resources>
+    <!-- 指定する場所は仕様に無いため、顧客に確認するための仮の画面 -->
+    <GroupBox Header="Middle IC設定">
+        <StackPanel>
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="auto" SharedSizeGroup="Caption1" />
+                    <ColumnDefinition />
+                </Grid.ColumnDefinitions>
+                <TextBlock Grid.Column="0" Text="指定方法" />
+                <ListBox Grid.Column="1" HorizontalAlignment="Left"
+                         Style="{StaticResource CommonSegmentedListBox}"
+                         ItemsSource="{Binding SettingTypeItems}"
+                         SelectedValue="{Binding SettingType}"
+                         SelectedValuePath="Key"
+                         DisplayMemberPath="Value" />
+            </Grid>
+
+            <!-- すべてのportに同じ値 -->
+            <Grid>
+                <Grid.Style>
+                    <Style TargetType="Grid">
+                        <Setter Property="Visibility" Value="Collapsed" />
+                        <Style.Triggers>
+                            <DataTrigger Binding="{Binding SettingType}" Value="{x:Static enums:MiddleIcSettingTypes.Common}">
+                                <Setter Property="Visibility" Value="Visible" />
+                            </DataTrigger>
+                        </Style.Triggers>
+                    </Style>
+                </Grid.Style>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="auto" SharedSizeGroup="Caption1" />
+                    <ColumnDefinition />
+                    <ColumnDefinition Width="auto" SharedSizeGroup="Unit" />
+                </Grid.ColumnDefinitions>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                </Grid.RowDefinitions>
+
+                <TextBlock Grid.Row="0" Grid.Column="0" Text="利得" />
+                <TextBox Grid.Row="0" Grid.Column="1" Text="{Binding CommonGain}" />
+                <TextBlock Grid.Row="0" Grid.Column="2" Text="dB" />
+
+                <TextBlock Grid.Row="1" Grid.Column="0" Text="位相" />
+                <TextBox Grid.Row="1" Grid.Column="1" Text="{Binding CommonPhase}" />
+                <TextBlock Grid.Row="1" Grid.Column="2" Text="deg" />
+            </Grid>
+
+            <!-- portごとの値 -->
+            <StackPanel>
+                <StackPanel.Style>
+                    <Style TargetType="StackPanel">
+                        <Setter Property="Visibility" Value="Collapsed" />
+                        <Style.Triggers>
+                            <DataTrigger Binding="{Binding SettingType}" Value="{x:Static enums:MiddleIcSettingTypes.EachPort}">
+                                <Setter Property="Visibility" Value="Visible" />
+                            </DataTrigger>
+                        </Style.Triggers>
+                    </Style>
+                </StackPanel.Style>
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="auto" SharedSizeGroup="Caption1" />
+                        <ColumnDefinition />
+                        <ColumnDefinition Width="auto" SharedSizeGroup="Unit" />
+                    </Grid.ColumnDefinitions>
+                    <TextBlock Grid.Column="0" Text="ファイル" />
+                    <TextBox Grid.Column="1" />
+                    <Button Grid.Column="2" Style="{StaticResource ImageButton}">
+                        <materialDesign:PackIcon Kind="DotsHorizontal" />
+                    </Button>
+                </Grid>
+                <!-- 高さは10行ぶんに固定し、超えた分は表の中でスクロールする -->
+                <DataGrid Height="308" Margin="0,3,0,0" IsReadOnly="False"
+                          Style="{StaticResource CommonDataGrid}"
+                          ItemsSource="{Binding PortValues}">
+                    <DataGrid.Columns>
+                        <DataGridTextColumn Header="port" Width="60" IsReadOnly="True"
+                                            Binding="{Binding Port}"
+                                            ElementStyle="{StaticResource NumberCellText}" />
+                        <DataGridTextColumn Header="利得[dB]" Width="*"
+                                            Binding="{Binding Gain}"
+                                            ElementStyle="{StaticResource NumberCellText}"
+                                            EditingElementStyle="{StaticResource NumberCellEditor}" />
+                        <DataGridTextColumn Header="位相[deg]" Width="*"
+                                            Binding="{Binding Phase}"
+                                            ElementStyle="{StaticResource NumberCellText}"
+                                            EditingElementStyle="{StaticResource NumberCellEditor}" />
+                    </DataGrid.Columns>
+                </DataGrid>
+            </StackPanel>
+
+            <!-- RF-ICの諸元(表10.4)。Middle ICにも当てはまるかは未確認 -->
+            <!-- TextBlock Margin="4,3" Opacity="0.7" TextWrapping="Wrap"
+                       Text="目安: 利得は最大利得から0～25.4 dB(0.4 dB刻み)、位相は11.25°刻み" /-->
+        </StackPanel>
+    </GroupBox>
+</UserControl>

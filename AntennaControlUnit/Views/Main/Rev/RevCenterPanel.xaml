@@ -17,21 +17,8 @@
         </ResourceDictionary>
     </UserControl.Resources>
     <DockPanel>
-        <Grid DockPanel.Dock="Top">
-            <Grid.ColumnDefinitions>
-                <ColumnDefinition />
-                <ColumnDefinition />
-            </Grid.ColumnDefinitions>
-            <ListBox Grid.Column="0"
-                     Style="{StaticResource CommonSegmentedListBox}"
-                     ItemsSource="{Binding RevTestViewTypeItems}"
-                     SelectedValue="{Binding RevTestViewType}"
-                     SelectedValuePath="Key"
-                     DisplayMemberPath="Value"
-                     d:ItemsSource="{d:SampleData ItemCount=3}"/>
-        </Grid>
         <!-- 表示の切り替えと、実行中の進捗バー。同じ行に置き、進捗が出入りしても下の表示は動かさない -->
-        <Grid DockPanel.Dock="Top" Grid.Column="0" MinHeight="40">
+        <Grid DockPanel.Dock="Top" Grid.Column="0" MinHeight="40" Margin="6">
             <Grid.Style>
                 <Style TargetType="Grid">
                     <Style.Triggers>
@@ -45,25 +32,44 @@
             <Grid.ColumnDefinitions>
                 <ColumnDefinition Width="Auto" />
                 <ColumnDefinition Width="Auto" />
-                <ColumnDefinition />
                 <ColumnDefinition Width="Auto" />
+                <ColumnDefinition />
             </Grid.ColumnDefinitions>
-            <TextBlock Grid.Column="0" MinWidth="230" VerticalAlignment="Center"
-                        Text="{Binding CurrentPortText, StringFormat={}測定中: {0}}" />
-            <TextBlock Grid.Column="1" MinWidth="90" VerticalAlignment="Center">
-                <Run Text="位相" />
+            <Grid.RowDefinitions>
+                <RowDefinition />
+                <RowDefinition />
+                <RowDefinition Height="auto" />
+            </Grid.RowDefinitions>
+            <TextBlock Grid.Row="0" Grid.Column="0" 
+                       VerticalAlignment="Center"
+                       Text="{Binding CurrentPortText, StringFormat={}測定中: {0}}" />
+            <TextBlock Grid.Row="0" Grid.Column="1" VerticalAlignment="Center" Text="位相" />
+            <TextBlock Grid.Row="0" Grid.Column="2" MinWidth="50"
+                       TextAlignment="Right"
+                       VerticalAlignment="Center">
                 <Run Text="{Binding PhaseState, Mode=OneWay}" />
                 <Run Text="/" />
                 <Run Text="{Binding PhaseStateCount, Mode=OneWay}" />
             </TextBlock>
-            <ProgressBar Grid.Column="2" Height="12" VerticalAlignment="Center"
-                            Maximum="{Binding PortCount, Mode=OneWay}"
-                            Value="{Binding CompletedCount, Mode=OneWay}" />
-            <TextBlock Grid.Column="3" MinWidth="90" TextAlignment="Right" VerticalAlignment="Center">
-                <Run Text="{Binding CompletedCount, Mode=OneWay}" />
-                <Run Text="/" />
-                <Run Text="{Binding PortCount, Mode=OneWay}" />
-            </TextBlock>
+
+            <ProgressBar Grid.Row="1" Grid.Column="0" Grid.ColumnSpan="4"
+                         Style="{StaticResource CounterProgressBar}"
+                         Maximum="{Binding PortCount, Mode=OneWay}"
+                         Value="{Binding CompletedCount, Mode=OneWay}" />
+            <Separator Grid.Row="2" Grid.Column="0" Grid.ColumnSpan="3" Height="5" />
+        </Grid>
+        <Grid DockPanel.Dock="Top">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition />
+                <ColumnDefinition />
+            </Grid.ColumnDefinitions>
+            <ListBox Grid.Column="0"
+                     Style="{StaticResource CommonSegmentedListBox}"
+                     ItemsSource="{Binding RevTestViewTypeItems}"
+                     SelectedValue="{Binding RevTestViewType}"
+                     SelectedValuePath="Key"
+                     DisplayMemberPath="Value"
+                     d:ItemsSource="{d:SampleData ItemCount=3}"/>
         </Grid>
 
         <!-- 左に素子マップ、右にグラフ。仕切りで幅を変えられる。列の幅は表示の切り替えに合わせてコードで決める -->

@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Linq;
+using AntennaControlUnit.Enums;
 
 namespace AntennaControlUnit.Models;
 
@@ -14,9 +15,9 @@ public class RevMeasurement
     public int ElementNumber { get; }
 
     /// <summary>
-    /// port名(A、B)
+    /// port(A、B)
     /// </summary>
-    public string PortName { get; }
+    public ElementPortTypes PortType { get; }
 
     /// <summary>
     /// 位相状態ごとの角度[°]
@@ -52,12 +53,12 @@ public class RevMeasurement
     /// コンストラクタ
     /// </summary>
     /// <param name="elementNumber">素子番号</param>
-    /// <param name="portName">port名</param>
+    /// <param name="portType">port</param>
     /// <param name="levels">位相状態の順に並んだ透過係数レベル。位相状態は1周を等分する</param>
-    public RevMeasurement(int elementNumber, string portName, double[] levels)
+    public RevMeasurement(int elementNumber, ElementPortTypes portType, double[] levels)
     {
         ElementNumber = elementNumber;
-        PortName = portName;
+        PortType = portType;
         Levels = levels;
         Angles = Enumerable.Range(0, levels.Length).Select(i => i * 360.0 / levels.Length).ToArray();
         mean = levels.Average();

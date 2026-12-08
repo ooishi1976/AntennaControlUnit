@@ -1,16 +1,8 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Collections.ObjectModel;
-using System.Linq;
-using System.Text;
-using System.Threading;
-using System.Threading.Tasks;
-using System.Windows.Controls;
+﻿using System.Windows.Controls;
 using AntennaControlUnit.Enums;
 using AntennaControlUnit.Models;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
-using MaterialDesignThemes.Wpf;
 
 namespace AntennaControlUnit.ViewModels.Main.Rev;
 
@@ -19,23 +11,10 @@ namespace AntennaControlUnit.ViewModels.Main.Rev;
 /// </summary>
 public partial class RevTestPanelViewModel : ObservableObject
 {
-    /// <summary>
-    /// 中央の表示: 素子マップ
-    /// </summary>
-    public const int MapViewIndex = 0;
-
-    /// <summary>
-    /// 中央の表示: 素子マップとグラフを左右に並べる
-    /// </summary>
-    public const int SplitViewIndex = 1;
-
-    /// <summary>
-    /// 中央の表示: グラフ
-    /// </summary>
-    public const int GraphViewIndex = 2;
-
     // モック用の数。本実装では .ini などから読む
     private const int ElementCount = 728;
+
+    private const string NoPortText = "素子 ─";
 
     /// <summary>
     /// 測定するportの数(素子ごとにport AとB)
@@ -46,12 +25,6 @@ public partial class RevTestPanelViewModel : ObservableObject
     /// 位相状態の数(5bitの移相器)
     /// </summary>
     public int PhaseStateCount => 32;
-
-    /// <summary>
-    /// 中央の表示
-    /// </summary>
-    //[ObservableProperty]
-    //public partial int CenterViewIndex { get; set; } = SplitViewIndex;
 
     /// <summary>
     /// 中央のパネルに入れる素子マップ。ほかの試験のメニューを開くときは外す
@@ -99,15 +72,12 @@ public partial class RevTestPanelViewModel : ObservableObject
     [ObservableProperty]
     public partial string DisplayPortText { get; private set; } = NoPortText;
 
-
-    private const string NoPortText = "素子 ─";
-
     partial void OnMeasurementChanged(RevMeasurement? value)
     {
-        DisplayPortText = value is null ? NoPortText : ToPortText(value.ElementNumber, value.PortName);
+        DisplayPortText = value is null ? NoPortText : ToPortText(value.ElementNumber, value.PortType);
     }
 
-    private static string ToPortText(int elementNumber, string portName) => $"素子 #{elementNumber:000}  port {portName}";
+    private static string ToPortText(int elementNumber, ElementPortTypes portType) => $"素子 #{elementNumber:000}  {portType.Name()}";
 
     /// <summary>
     /// 測り終えたportに合わせて、グラフを切り替えていくか。過去の結果を開いている間はfalse
@@ -169,17 +139,28 @@ public partial class RevTestPanelViewModel : ObservableObject
     public partial RevTestViewTypes RevTestViewType { get; set; } = RevTestViewTypes.Map;
 
     /// <summary>
+    /// 実行処理用のCTS
+    /// </summary>
+    private CancellationTokenSource? cancellation;
+
+
+    /// <summary>
     /// コンストラクタ
     /// </summary>
     public RevTestPanelViewModel()
     {
     }
 
-
-    private CancellationTokenSource? cancellation;
-
+    /// <summary>
+    /// REV試験を実行できるか
+    /// </summary>
+    /// <returns></returns>
     private bool CanStartRev() => !IsRunning;
 
+    /// <summary>
+    /// REV試験を中断できるか
+    /// </summary>
+    /// <returns></returns>
     private bool CanCancelRev() => IsRunning;
 
     /// <summary>
@@ -210,8 +191,8 @@ public partial class RevTestPanelViewModel : ObservableObject
                 token.ThrowIfCancellationRequested();
 
                 var elementNumber = i % ElementCount + 1;
-                var portName = i < ElementCount ? "A" : "B";
-                CurrentPortText = ToPortText(elementNumber, portName);
+                var portType = i < ElementCount ? ElementPortTypes.PortA : ElementPortTypes.PortB;
+                CurrentPortText = ToPortText(elementNumber, portType);
                 var levels = CreateSampleLevels(i);
                 for (var state = 1; state <= PhaseStateCount; state++)
                 {
@@ -220,7 +201,7 @@ public partial class RevTestPanelViewModel : ObservableObject
                     await Task.Delay(30, CancellationToken.None);
                 }
 
-                AddResult(new RevMeasurement(elementNumber, portName, levels));
+                AddResult(new RevMeasurement(elementNumber, portType, levels));
                 CompletedCount = i + 1;
             }
         }
@@ -248,40 +229,54 @@ public partial class RevTestPanelViewModel : ObservableObject
     /// <summary>
     /// 指定したportの測定結果。測っていないときはnull
     /// </summary>
-    public RevMeasurement? FindMeasurement(int elementNumber, string portName)
+    public RevMeasurement? FindMeasurement(int elementNumber, ElementPortTypes portType)
     {
-        return results.FirstOrDefault(x => x.ElementNumber == elementNumber && x.PortName == portName);
+        return results.FirstOrDefault(x => x.ElementNumber == elementNumber && x.PortType == portType);
     }
 
     /// <summary>
     /// グラフに出すportを選ぶ。測っていないportは、グラフを空にする
     /// </summary>
-    public void SelectPort(int elementNumber, string portName)
+    public void SelectPort(int elementNumber, ElementPortTypes portType)
     {
         IsFollowing = false;
-        Measurement = FindMeasurement(elementNumber, portName);
+        Measurement = FindMeasurement(elementNumber, portType);
         if (Measurement is null)
         {
-            DisplayPortText = ToPortText(elementNumber, portName) + "(未測定)";
+            DisplayPortText = ToPortText(elementNumber, portType) + "(未測定)";
         }
     }
 
     /// <summary>
     /// 指定したportの測定結果を、グラフが見える表示で開く
     /// </summary>
-    public void OpenMeasurement(int elementNumber, string portName)
+    public void OpenMeasurement(int elementNumber, ElementPortTypes portType)
     {
-        SelectPort(elementNumber, portName);
+        SelectPort(elementNumber, portType);
         if (RevTestViewType == RevTestViewTypes.Map)
         {
             RevTestViewType = RevTestViewTypes.MapAndGraph;
         }
     }
 
+    /// <summary>
+    /// 「前のport」を押せるか。グラフに出している結果より前に、測った結果があるときに押せる。
+    /// 何も出していないとき(位置が-1)や、先頭を出しているときは押せない
+    /// </summary>
+    /// <returns></returns>
     private bool CanShowPrevious() => 0 < GetDisplayIndex();
 
+    /// <summary>
+    /// 「次のport」を押せるか。グラフに結果を出していて、その後に測った結果があるときに押せる。
+    /// 何も出していないとき(位置が-1)や、最新の結果を出しているときは押せない
+    /// </summary>
+    /// <returns></returns>
     private bool CanShowNext() => 0 <= GetDisplayIndex() && GetDisplayIndex() < results.Count - 1;
 
+    /// <summary>
+    /// 「最新の結果」を押せるか。過去の結果を開いていて、測定に合わせた表示を止めているときに押せる
+    /// </summary>
+    /// <returns></returns>
     private bool CanFollowLatest() => !IsFollowing;
 
     /// <summary>
@@ -314,11 +309,19 @@ public partial class RevTestPanelViewModel : ObservableObject
         Measurement = results.LastOrDefault();
     }
 
+    /// <summary>
+    /// グラフに出している結果が、測った順で何番目かを返す
+    /// </summary>
+    /// <returns>0から始まる位置。何も出していないときは-1</returns>
     private int GetDisplayIndex()
     {
         return Measurement is null ? -1 : results.IndexOf(Measurement);
     }
 
+    /// <summary>
+    /// 測り終えた結果を追加する。測定に合わせた表示をしているときは、グラフもその結果に切り替える
+    /// </summary>
+    /// <param name="measurement">測り終えたportの結果</param>
     private void AddResult(RevMeasurement measurement)
     {
         results.Add(measurement);

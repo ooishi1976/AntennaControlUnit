@@ -70,77 +70,12 @@
             </StackPanel>
         </GroupBox>
 
+        <!-- 進捗は中央の表の上に出す -->
         <GroupBox Header="補正値書込み">
-            <Grid>
-                <Grid.ColumnDefinitions>
-                    <ColumnDefinition Width="auto" SharedSizeGroup="Caption1" />
-                    <ColumnDefinition />
-                </Grid.ColumnDefinitions>
-                <Grid.RowDefinitions>
-                    <RowDefinition Height="Auto" />
-                    <RowDefinition Height="Auto" />
-                </Grid.RowDefinitions>
-
-                <StackPanel Grid.Row="1" Grid.Column="0" Grid.ColumnSpan="2"
-                            Orientation="Horizontal">
-                    <Button HorizontalAlignment="Left"
-                            Content="書込み" 
-                            Command="{Binding WriteCorrectionValuesCommand}" />
-                    <Button HorizontalAlignment="Left"
-                            Content="中断" 
-                            Command="{Binding CancelWriteCorrectionValuesCommand}"/>
-                </StackPanel>
-
-                <Grid Grid.Row="0" Grid.Column="0" Grid.ColumnSpan="2">
-                    <Grid.Style>
-                        <Style TargetType="Grid">
-                            <Style.Triggers>
-                                <DataTrigger Binding="{Binding IsWritingCorretcionValue}" Value="true">
-                                    <Setter Property="Visibility" Value="Visible" />
-                                </DataTrigger>
-                            </Style.Triggers>
-                            <Setter Property="Visibility" Value="Collapsed" />
-                        </Style>
-                    </Grid.Style>
-                    <Grid.Resources>
-                        <Style x:Key="CounterTextBlock" TargetType="TextBlock" BasedOn="{StaticResource BodyTextBlock}">
-                            <Setter Property="VerticalAlignment" Value="Center" />
-                            <Setter Property="HorizontalAlignment" Value="Center" />
-                            <Setter Property="Foreground" Value="White" />
-                            <Setter Property="FontWeight" Value="Bold" />
-                        </Style>
-                    </Grid.Resources>
-                    <Grid.RowDefinitions>
-                        <RowDefinition />
-                        <RowDefinition />
-                    </Grid.RowDefinitions>
-                    <ProgressBar Grid.Row="0"
-                                 Margin="3" 
-                                 MinHeight="30"
-                                 Minimum="0"
-                                 Maximum="{Binding WriteTargetCount}"
-                                 Value="{Binding WriteCompleteCount}">
-                        <!-- aeroにしたければ、これ。
-                        <ProgressBar.Resources>
-                            <ResourceDictionary Source="/PresentationFramework.Aero;component/themes/aero.normalcolor.xaml" />
-                        </ProgressBar.Resources>
-                        -->
-                    </ProgressBar>
-                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
-                        <TextBlock Grid.Row="0" Style="{StaticResource CounterTextBlock}">
-                            <TextBlock.Text>
-                                <MultiBinding StringFormat="{}{0} / {1}">
-                                    <Binding Path="WriteCompleteCount" />
-                                    <Binding Path="WriteTargetCount" />
-                                </MultiBinding>
-                            </TextBlock.Text>
-                        </TextBlock>
-                    </StackPanel>
-                    <TextBlock Grid.Row="1"
-                               HorizontalAlignment="Center"
-                               Text="{Binding WriteTargetFileName, StringFormat={}{0} を書き込み中}" />
-                </Grid>
-            </Grid>
+            <StackPanel Orientation="Horizontal">
+                <Button Content="書込み" Command="{Binding WriteCorrectionValuesCommand}" />
+                <Button Content="中断" Command="{Binding CancelWriteCorrectionValuesCommand}" />
+            </StackPanel>
         </GroupBox>
     </StackPanel>
 </UserControl>
