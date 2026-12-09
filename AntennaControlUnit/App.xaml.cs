@@ -42,7 +42,7 @@ public partial class App : AppBase
         services.AddTransient<RadiationPatternTestPanel>();
         services.AddTransient<WriteCorrectionValuesPanel>();
         services.AddTransient<CorrectionTableViewPanel>();
-        services.AddTransient<ElementMapPanel>();
+        services.AddTransient<BeamSteeringViewPanel>();
         services.AddTransient<RevTestViewPanel>();
         services.AddTransient<RevResultViewPanel>();
 

@@ -1,24 +1,29 @@
-﻿using CommunityToolkit.Mvvm.ComponentModel;
+﻿using CommunityToolkit.Mvvm.Input;
 
 namespace AntennaControlUnit.ViewModels.Main;
 
-public partial class AxialRatioCorrectionTestPanelViewModel : ObservableObject
+/// <summary>
+/// 軸比補正試験のViewModel
+/// </summary>
+public partial class AxialRatioCorrectionTestPanelViewModel : BeamSteeringTestViewModelBase
 {
-    /// <summary>
-    /// 中央に出す素子マップのモデル
-    /// </summary>
-    public ElementMapPanelViewModel ElementMap { get; } = new();
-
-    /// <summary>
-    /// Middle ICの指定値。ほかの試験パネルと同じ値を使う
-    /// </summary>
-    public MiddleIcPanelViewModel MiddleIc { get; }
-
     /// <summary>
     /// コンストラクタ
     /// </summary>
-    public AxialRatioCorrectionTestPanelViewModel(MiddleIcPanelViewModel middleIc)
+    public AxialRatioCorrectionTestPanelViewModel(MiddleIcPanelViewModel middleIc) : base(middleIc)
     {
-        MiddleIc = middleIc;
     }
+
+    /// <inheritdoc/>
+    protected override void NotifyCommandStates()
+    {
+        base.NotifyCommandStates();
+        CalculateCommand.NotifyCanExecuteChanged();
+    }
+
+    /// <summary>
+    /// 軸比補正演算を実行する
+    /// </summary>
+    [RelayCommand(CanExecute = nameof(CanStart))]
+    private Task CalculateAsync() => RunAsync("軸比補正演算");
 }

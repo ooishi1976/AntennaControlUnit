@@ -100,7 +100,7 @@
             </ListBox>
 
             <Button Grid.Row="10" Grid.Column="1" Grid.ColumnSpan="2" HorizontalAlignment="Left"
-                    Content="ビーム走査開始" />
+                    Content="ビーム走査開始" Command="{Binding StartBeamSteeringCommand}" />
         </Grid>
     </GroupBox>
 </UserControl>

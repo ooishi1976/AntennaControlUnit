@@ -1,0 +1,31 @@
+<UserControl x:Class="AntennaControlUnit.Views.Main.BeamSteeringViewPanel"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:models="clr-namespace:AntennaControlUnit.ViewModels.Main"
+             mc:Ignorable="d"
+             d:DataContext="{d:DesignInstance models:BeamSteeringTestViewModelBase, IsDesignTimeCreatable=False}"
+             d:DesignHeight="900" d:DesignWidth="1380">
+    <UserControl.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="/AntennaControlUnit;component/Styles/Main/TestPanelCommonResources.xaml" />
+            </ResourceDictionary.MergedDictionaries>
+            <BooleanToVisibilityConverter x:Key="BooleanToVisibilityConverter" />
+        </ResourceDictionary>
+    </UserControl.Resources>
+    <!-- 軸比補正と放射パターンの中央。出す内容が決まるまでは、実行中だけ表示する。
+         終わるまでの時間が分からないため、件数ではなく回り続ける円にする -->
+    <StackPanel VerticalAlignment="Center"
+                Visibility="{Binding IsRunning, Converter={StaticResource BooleanToVisibilityConverter}}">
+        <!-- 円の線の太さは固定のため、小さく作って丸ごと拡大する。中の大きさを小さくするほど線が太くなる -->
+        <Viewbox Width="200" Height="200">
+            <ProgressBar Width="40" Height="40"
+                         Style="{StaticResource MaterialDesignCircularProgressBar}"
+                         IsIndeterminate="{Binding IsRunning, Mode=OneWay}" />
+        </Viewbox>
+        <TextBlock HorizontalAlignment="Center" Margin="0,12,0,0"
+                   Style="{StaticResource GroupHeaderTextBlock}" Text="{Binding RunningText}" />
+    </StackPanel>
+</UserControl>

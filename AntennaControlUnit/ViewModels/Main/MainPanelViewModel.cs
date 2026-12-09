@@ -97,16 +97,6 @@ public partial class MainPanelViewModel : AbstractMainPanelViewModel
     private readonly WriteCorrectionValuesPanelViewModel writeCorrectionValuesPanelViewModel;
 
     /// <summary>
-    /// 軸比補正のモデル
-    /// </summary>
-    private readonly AxialRatioCorrectionTestPanelViewModel axialRatioCorrectionTestPanelViewModel;
-
-    /// <summary>
-    /// 放射パターンのモデル
-    /// </summary>
-    private readonly RadiationPatternTestPanelViewModel radiationPatternTestPanelViewModel;
-
-    /// <summary>
     /// テストメニュー
     /// </summary>
     public CollectionViewSource TestMenuSource { get; private set; } = new();
@@ -120,14 +110,10 @@ public partial class MainPanelViewModel : AbstractMainPanelViewModel
         IContentService contentService,
         ModuleSelectionPanelViewModel moduleSelectionPanelViewModel,
         RfIcStatusPanelViewModel rfIcStatusPanelViewModel,
-        WriteCorrectionValuesPanelViewModel writeCorrectionValuesPanelViewModel,
-        AxialRatioCorrectionTestPanelViewModel axialRatioCorrectionTestPanelViewModel,
-        RadiationPatternTestPanelViewModel radiationPatternTestPanelViewModel)
+        WriteCorrectionValuesPanelViewModel writeCorrectionValuesPanelViewModel)
     {
         ContentService = contentService;
         this.writeCorrectionValuesPanelViewModel = writeCorrectionValuesPanelViewModel;
-        this.axialRatioCorrectionTestPanelViewModel = axialRatioCorrectionTestPanelViewModel;
-        this.radiationPatternTestPanelViewModel = radiationPatternTestPanelViewModel;
         ModuleSelectionPanelViewModel = moduleSelectionPanelViewModel;
         RfIcStatusPanelViewModel = rfIcStatusPanelViewModel;
 
@@ -254,8 +240,7 @@ public partial class MainPanelViewModel : AbstractMainPanelViewModel
     {
         ShowDevicePanels(showVna: true);
         ContentService.Navigate<AxialRatioCorrectionTestPanel, AxialRatioCorrectionTestPanelViewModel>(nameof(TestPanel));
-        ContentService.Navigate<ElementMapPanel, ElementMapPanelViewModel>(
-            nameof(CenterPanel), axialRatioCorrectionTestPanelViewModel.ElementMap);
+        ContentService.Navigate<BeamSteeringViewPanel, AxialRatioCorrectionTestPanelViewModel>(nameof(CenterPanel));
     }
 
     [RelayCommand]
@@ -263,8 +248,7 @@ public partial class MainPanelViewModel : AbstractMainPanelViewModel
     {
         ShowDevicePanels(showVna: true);
         ContentService.Navigate<RadiationPatternTestPanel, RadiationPatternTestPanelViewModel>(nameof(TestPanel));
-        ContentService.Navigate<ElementMapPanel, ElementMapPanelViewModel>(
-            nameof(CenterPanel), radiationPatternTestPanelViewModel.ElementMap);
+        ContentService.Navigate<BeamSteeringViewPanel, RadiationPatternTestPanelViewModel>(nameof(CenterPanel));
     }
 
     [RelayCommand]

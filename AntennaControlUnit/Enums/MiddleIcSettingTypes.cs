@@ -28,7 +28,7 @@ public static class MiddleIcSettingTypesExtensions
         return type switch
         {
             MiddleIcSettingTypes.Common => "一括",
-            MiddleIcSettingTypes.EachPort => "portごと",
+            MiddleIcSettingTypes.EachPort => "Port単位",
             _ => string.Empty
         };
     }
