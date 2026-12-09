@@ -22,7 +22,9 @@
                 <ColumnDefinition Width="auto" />
                 <ColumnDefinition />
             </Grid.ColumnDefinitions>
-            <materialDesign:Card Grid.Row="0" Grid.Column="0" Style="{StaticResource GroupCardStyle}" Padding="3, 3, 10, 3">
+            <!-- 種類・系統とRF-ICの操作は、試験や書込みの実行中は押せない -->
+            <materialDesign:Card Grid.Row="0" Grid.Column="0" Style="{StaticResource GroupCardStyle}" Padding="3, 3, 10, 3"
+                                 IsEnabled="{Binding AppStatus.IsIdle}">
                 <views:ModuleSelectionPanel DataContext="{Binding ModuleSelectionPanelViewModel}" />
             </materialDesign:Card>
             <materialDesign:Card Grid.Row="0" Grid.Column="1" Style="{StaticResource GroupCardStyle}">

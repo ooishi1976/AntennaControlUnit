@@ -16,14 +16,15 @@
         </ResourceDictionary>
     </UserControl.Resources>
     <GroupBox Header="ビーム走査">
-        <Grid>
+        <StackPanel>
+        <!-- 実行中は、入力欄を押せなくする。「中断」は押せるよう、ボタンは別のGridに置く -->
+        <Grid IsEnabled="{Binding CanEditInput}">
             <Grid.ColumnDefinitions>
                 <ColumnDefinition Width="auto" SharedSizeGroup="Caption1" />
                 <ColumnDefinition />
                 <ColumnDefinition Width="auto" SharedSizeGroup="Unit" />
             </Grid.ColumnDefinitions>
             <Grid.RowDefinitions>
-                <RowDefinition Height="Auto" />
                 <RowDefinition Height="Auto" />
                 <RowDefinition Height="Auto" />
                 <RowDefinition Height="Auto" />
@@ -93,8 +94,18 @@
                 <ListBoxItem Content="あり" />
             </ListBox>
 
-            <Button Grid.Row="9" Grid.Column="1" Grid.ColumnSpan="2" HorizontalAlignment="Left"
-                    Content="ビーム走査開始" Command="{Binding StartBeamSteeringCommand}" />
         </Grid>
+        <Grid>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="auto" SharedSizeGroup="Caption1" />
+                <ColumnDefinition />
+                <ColumnDefinition Width="auto" SharedSizeGroup="Unit" />
+            </Grid.ColumnDefinitions>
+            <StackPanel Grid.Column="1" Grid.ColumnSpan="2" Orientation="Horizontal">
+                <Button Content="実行" Command="{Binding StartBeamSteeringCommand}" />
+                <Button Content="中断" Command="{Binding CancelBeamSteeringCommand}" />
+            </StackPanel>
+        </Grid>
+        </StackPanel>
     </GroupBox>
 </UserControl>

@@ -25,7 +25,7 @@
         <!-- テーブルの数と名前は、8種の内訳が決まるまで仮。種類ごとに数が変わる(2/8/16)ため、
              実装では設定から読む -->
         <GroupBox Header="データファイル選択">
-            <StackPanel>
+            <StackPanel IsEnabled="{Binding CanEditInput}">
                 <Grid>
                     <Grid.ColumnDefinitions>
                         <ColumnDefinition Width="auto" SharedSizeGroup="Caption1" />

@@ -20,6 +20,7 @@
     <DockPanel LastChildFill="True">
         <materialDesign:Card DockPanel.Dock="Left" Style="{StaticResource GroupCardStyle}">
             <ListBox ItemsSource="{Binding TestMenuSource.View}"
+                     IsEnabled="{Binding AppStatus.IsIdle}"
                      SelectedItem="{Binding SelectedMenu}"
                      HorizontalContentAlignment="Stretch">
                 <ListBox.GroupStyle>
@@ -57,7 +58,7 @@
                           Style="{StaticResource HoverSplitterStyle}" />
             <ScrollViewer Grid.Column="2" VerticalScrollBarVisibility="Auto" Focusable="False">
                 <StackPanel Grid.IsSharedSizeScope="True">
-                    <ContentControl Content="{Binding VnaPanel}" />
+                    <ContentControl Content="{Binding VnaPanel}" IsEnabled="{Binding AppStatus.IsIdle}" />
                     <ContentControl Content="{Binding TestPanel}" />
                 </StackPanel>
             </ScrollViewer>

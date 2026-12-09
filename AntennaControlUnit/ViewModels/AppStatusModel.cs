@@ -25,6 +25,20 @@ public partial class AppStatusModel : ObservableObject
     public partial Window? MainWindow { get; set; } = null;
 
     /// <summary>
+    /// 試験や書込みを実行中か。<br />
+    /// 実行中は、実行中の処理を止めてからでないと、画面や機器の操作を変えられない。
+    /// 実行する側が立てて、終わったら下ろす。
+    /// </summary>
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(IsIdle))]
+    public partial bool IsBusy { get; set; } = false;
+
+    /// <summary>
+    /// 実行中ではないか。画面の部品を、実行中は押せなくするときに結ぶ
+    /// </summary>
+    public bool IsIdle => !IsBusy;
+
+    /// <summary>
     /// エラー有無。<br />
     /// いずれかのエラーがある場合にTrue.
     /// </summary>

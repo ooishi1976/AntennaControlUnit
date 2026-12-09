@@ -16,7 +16,13 @@ public partial class RevTestPanelViewModel : RevViewViewModelBase
     [ObservableProperty]
     [NotifyCanExecuteChangedFor(nameof(StartRevCommand))]
     [NotifyCanExecuteChangedFor(nameof(CancelRevCommand))]
+    [NotifyPropertyChangedFor(nameof(CanEditInput))]
     public partial bool IsRunning { get; private set; } = false;
+
+    /// <summary>
+    /// 入力欄を変えられるか。実行中は、中断だけ押せる
+    /// </summary>
+    public bool CanEditInput => !IsRunning;
 
     /// <summary>
     /// 測定中のport
@@ -87,10 +93,22 @@ public partial class RevTestPanelViewModel : RevViewViewModelBase
 
 
     /// <summary>
+    /// アプリ全体の状態。実行中を知らせる
+    /// </summary>
+    private readonly AppStatusModel appStatus;
+
+    partial void OnIsRunningChanged(bool value)
+    {
+        appStatus.IsBusy = value;
+    }
+
+    /// <summary>
     /// コンストラクタ
     /// </summary>
-    public RevTestPanelViewModel()
+    public RevTestPanelViewModel(AppStatusModel appStatus)
     {
+        this.appStatus = appStatus;
+
         // 素子マップは片方のportだけを出すため、portを切り替えるたびに進み具合を入れ直す
         ElementMap.PropertyChanged += (_, e) =>
         {

@@ -19,7 +19,8 @@
     </UserControl.Resources>
     <StackPanel>
         <!-- 1. 補正なしでビーム走査 → 外部システムで測定 → 2. 軸比補正演算 → 3. 補正ありでビーム走査 -->
-        <views:MiddleIcPanel DataContext="{Binding MiddleIc}" />
+        <views:MiddleIcPanel DataContext="{Binding MiddleIc}"
+                             IsEnabled="{Binding DataContext.CanEditInput, RelativeSource={RelativeSource AncestorType=UserControl}}" />
         <views:BeamSteeringControl />
         <GroupBox Header="軸比補正演算">
             <Grid>
@@ -38,8 +39,8 @@
                     <TextBlock Text="放射パターン" />
                     <TextBlock Text="測定データ" />
                 </StackPanel>
-                <TextBox Style="{StaticResource SpacedTextBox}" Grid.Row="0" Grid.Column="1" />
-                <Button Grid.Row="0" Grid.Column="2" Style="{StaticResource ImageButton}">
+                <TextBox Style="{StaticResource SpacedTextBox}" Grid.Row="0" Grid.Column="1" IsEnabled="{Binding CanEditInput}" />
+                <Button Grid.Row="0" Grid.Column="2" Style="{StaticResource ImageButton}" IsEnabled="{Binding CanEditInput}">
                     <materialDesign:PackIcon Kind="DotsHorizontal" />
                 </Button>
                 <Button Grid.Row="1" Grid.Column="1" Grid.ColumnSpan="2" HorizontalAlignment="Left"

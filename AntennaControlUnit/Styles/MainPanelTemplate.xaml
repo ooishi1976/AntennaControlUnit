@@ -67,6 +67,7 @@
                                     </Label.Content>
                                 </Label>
                                 <materialDesign:PopupBox Grid.Column="1"
+                                                         IsEnabled="{Binding AppStatus.IsIdle}"
                                                          Foreground="{DynamicResource SectionColor}"
                                                          PopupVerticalOffset="2"
                                                          PlacementMode="BottomAndAlignRightEdges">

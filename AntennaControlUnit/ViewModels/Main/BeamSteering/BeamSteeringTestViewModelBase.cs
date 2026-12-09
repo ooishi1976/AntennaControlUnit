@@ -18,7 +18,13 @@ public abstract partial class BeamSteeringTestViewModelBase : ObservableObject
     /// 処理を実行中か
     /// </summary>
     [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(CanEditInput))]
     public partial bool IsRunning { get; private set; } = false;
+
+    /// <summary>
+    /// 入力欄を変えられるか。実行中は、変えられない
+    /// </summary>
+    public bool CanEditInput => !IsRunning;
 
     /// <summary>
     /// 実行中の処理の表示
@@ -27,15 +33,22 @@ public abstract partial class BeamSteeringTestViewModelBase : ObservableObject
     public partial string RunningText { get; private set; } = string.Empty;
 
     /// <summary>
+    /// アプリ全体の状態。実行中を知らせる
+    /// </summary>
+    private readonly AppStatusModel appStatus;
+
+    /// <summary>
     /// コンストラクタ
     /// </summary>
-    protected BeamSteeringTestViewModelBase(MiddleIcPanelViewModel middleIc)
+    protected BeamSteeringTestViewModelBase(MiddleIcPanelViewModel middleIc, AppStatusModel appStatus)
     {
         MiddleIc = middleIc;
+        this.appStatus = appStatus;
     }
 
     partial void OnIsRunningChanged(bool value)
     {
+        appStatus.IsBusy = value;
         NotifyCommandStates();
     }
 
@@ -45,7 +58,13 @@ public abstract partial class BeamSteeringTestViewModelBase : ObservableObject
     protected virtual void NotifyCommandStates()
     {
         StartBeamSteeringCommand.NotifyCanExecuteChanged();
+        CancelBeamSteeringCommand.NotifyCanExecuteChanged();
     }
+
+    /// <summary>
+    /// 実行中の処理を止める合図
+    /// </summary>
+    private CancellationTokenSource? cancellation;
 
     /// <summary>
     /// 処理を始められるか
@@ -54,19 +73,32 @@ public abstract partial class BeamSteeringTestViewModelBase : ObservableObject
     protected bool CanStart() => !IsRunning;
 
     /// <summary>
-    /// 処理を実行する。モックのため、実行中の表示を一定の時間だけ出す
+    /// 処理を中断できるか
+    /// </summary>
+    private bool CanCancel() => IsRunning;
+
+    /// <summary>
+    /// 処理を実行する。モックのため、実行中の表示を一定の時間だけ出す。中断すると、そこで終わる
     /// </summary>
     /// <param name="name">処理の名前</param>
     protected async Task RunAsync(string name)
     {
+        var tokenSource = new CancellationTokenSource();
         try
         {
+            cancellation = tokenSource;
             RunningText = $"{name} 実行中";
             IsRunning = true;
-            await Task.Delay(5000);
+            await Task.Delay(5000, tokenSource.Token);
+        }
+        catch (OperationCanceledException)
+        {
+            // 中断した。処理なし
         }
         finally
         {
+            tokenSource.Dispose();
+            cancellation = null;
             IsRunning = false;
         }
     }
@@ -76,4 +108,13 @@ public abstract partial class BeamSteeringTestViewModelBase : ObservableObject
     /// </summary>
     [RelayCommand(CanExecute = nameof(CanStart))]
     private Task StartBeamSteeringAsync() => RunAsync("ビーム走査");
+
+    /// <summary>
+    /// 実行中の処理を中断する
+    /// </summary>
+    [RelayCommand(CanExecute = nameof(CanCancel))]
+    private void CancelBeamSteering()
+    {
+        cancellation?.Cancel();
+    }
 }

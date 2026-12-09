@@ -68,13 +68,31 @@ public partial class WriteCorrectionValuesPanelViewModel : ObservableObject
     [ObservableProperty]
     [NotifyCanExecuteChangedFor(nameof(WriteCorrectionValuesCommand))]
     [NotifyCanExecuteChangedFor(nameof(CancelWriteCorrectionValuesCommand))]
+    [NotifyPropertyChangedFor(nameof(CanEditInput))]
     public partial bool IsWritingCorretcionValue { get; set; } = false;
+
+    /// <summary>
+    /// 入力欄を変えられるか。書込み中は、中断だけ押せる
+    /// </summary>
+    public bool CanEditInput => !IsWritingCorretcionValue;
+
+    /// <summary>
+    /// アプリ全体の状態。実行中を知らせる
+    /// </summary>
+    private readonly AppStatusModel appStatus;
+
+    partial void OnIsWritingCorretcionValueChanged(bool value)
+    {
+        appStatus.IsBusy = value;
+    }
 
     /// <summary>
     /// コンストラクタ
     /// </summary>
-    public WriteCorrectionValuesPanelViewModel()
+    public WriteCorrectionValuesPanelViewModel(AppStatusModel appStatus)
     {
+        this.appStatus = appStatus;
+
         FileListViewSource = new CollectionViewSource()
         {
             Source = Files

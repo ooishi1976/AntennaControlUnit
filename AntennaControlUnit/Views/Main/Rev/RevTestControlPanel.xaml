@@ -19,7 +19,7 @@
         </ResourceDictionary>
     </UserControl.Resources>
     <StackPanel>
-        <GroupBox Header="初期位相">
+        <GroupBox Header="初期位相" IsEnabled="{Binding CanEditInput}">
             <Grid>
                 <Grid.ColumnDefinitions>
                     <ColumnDefinition Width="auto" SharedSizeGroup="Caption1" />
@@ -37,7 +37,7 @@
         </GroupBox>
         <GroupBox Header="REV試験">
             <StackPanel>
-                <Grid>
+                <Grid IsEnabled="{Binding CanEditInput}">
                     <Grid.ColumnDefinitions>
                         <ColumnDefinition Width="auto" SharedSizeGroup="Caption1" />
                         <ColumnDefinition />
@@ -68,7 +68,7 @@
                              DisplayMemberPath="Value"
                              d:ItemsSource="{d:SampleData ItemCount=3}"/>
                 </Grid>
-                <Grid>
+                <Grid IsEnabled="{Binding CanEditInput}">
                     <Grid.Style>
                         <Style TargetType="{x:Type Grid}">
                             <Setter Property="Visibility" Value="Collapsed" />
@@ -96,7 +96,7 @@
                     </Button>
                     <TextBlock Grid.Row="1" Grid.Column="1" Text="Port: xxx ～ xxx" />
                 </Grid>
-                <Grid>
+                <Grid IsEnabled="{Binding CanEditInput}">
                     <Grid.Style>
                         <Style TargetType="{x:Type Grid}">
                             <Setter Property="Visibility" Value="Collapsed" />

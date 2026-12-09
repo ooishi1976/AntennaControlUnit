@@ -86,10 +86,24 @@ public partial class RevResultPanelViewModel : RevViewViewModelBase
     private CancellationTokenSource? cancellation;
 
     /// <summary>
+    /// アプリ全体の状態。実行中を知らせる
+    /// </summary>
+    private readonly AppStatusModel appStatus;
+
+    partial void OnIsWritingChanged(bool value)
+    {
+        appStatus.IsBusy = value;
+    }
+
+    /// <summary>
     /// コンストラクタ
     /// </summary>
-    public RevResultPanelViewModel(ModuleSelectionPanelViewModel moduleSelection, IContentService contentService)
+    public RevResultPanelViewModel(
+        ModuleSelectionPanelViewModel moduleSelection,
+        IContentService contentService,
+        AppStatusModel appStatus)
     {
+        this.appStatus = appStatus;
         this.moduleSelection = moduleSelection;
         this.contentService = contentService;
 

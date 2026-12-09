@@ -106,15 +106,22 @@ public partial class MainPanelViewModel : AbstractMainPanelViewModel
     private ObservableCollection<OptionMenuItem> TestMenuItems { get; set; }
 
     /// <summary>
+    /// アプリ全体の状態。実行中は、画面の切り替えや機器の操作を押せなくするために使う
+    /// </summary>
+    public AppStatusModel AppStatus { get; }
+
+    /// <summary>
     /// コンストラクタ
     /// </summary>
     public MainPanelViewModel(
         IContentService contentService,
+        AppStatusModel appStatus,
         ModuleSelectionPanelViewModel moduleSelectionPanelViewModel,
         RfIcStatusPanelViewModel rfIcStatusPanelViewModel,
         WriteCorrectionValuesPanelViewModel writeCorrectionValuesPanelViewModel)
     {
         ContentService = contentService;
+        AppStatus = appStatus;
         this.writeCorrectionValuesPanelViewModel = writeCorrectionValuesPanelViewModel;
         ModuleSelectionPanelViewModel = moduleSelectionPanelViewModel;
         RfIcStatusPanelViewModel = rfIcStatusPanelViewModel;

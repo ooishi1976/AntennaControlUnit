@@ -10,7 +10,8 @@ public partial class AxialRatioCorrectionTestPanelViewModel : BeamSteeringTestVi
     /// <summary>
     /// コンストラクタ
     /// </summary>
-    public AxialRatioCorrectionTestPanelViewModel(MiddleIcPanelViewModel middleIc) : base(middleIc)
+    public AxialRatioCorrectionTestPanelViewModel(MiddleIcPanelViewModel middleIc, AppStatusModel appStatus)
+        : base(middleIc, appStatus)
     {
     }
 
