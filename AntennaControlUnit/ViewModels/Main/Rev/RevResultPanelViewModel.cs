@@ -2,6 +2,9 @@
 using AntennaControlUnit.Enums;
 using AntennaControlUnit.Models;
 using CommunityToolkit.Mvvm.ComponentModel;
+using CommunityToolkit.Mvvm.Input;
+using MwCommonTools.Controls.Enums;
+using MwCommonTools.Services;
 
 namespace AntennaControlUnit.ViewModels.Main.Rev;
 
@@ -27,16 +30,76 @@ public partial class RevResultPanelViewModel : RevViewViewModelBase
     /// </summary>
     [ObservableProperty]
     [NotifyPropertyChangedFor(nameof(IsContentVisible))]
+    [NotifyCanExecuteChangedFor(nameof(WriteToDutCommand))]
     public partial RevResultFile? SelectedFile { get; set; }
 
     /// <inheritdoc/>
     public override bool IsContentVisible => SelectedFile is not null;
 
     /// <summary>
+    /// 画面上部で選んでいるモジュール。書込先になる
+    /// </summary>
+    private readonly ModuleSelectionPanelViewModel moduleSelection;
+
+    private readonly IContentService contentService;
+
+    /// <summary>
+    /// 書込先の表示
+    /// </summary>
+    public string WriteTargetText => $"{moduleSelection.SelectedKind.Name()}  {moduleSelection.SelectedGroup.Name()}";
+
+    /// <summary>
+    /// DUTへ書込み中か
+    /// </summary>
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(CanSelectFile))]
+    [NotifyCanExecuteChangedFor(nameof(WriteToDutCommand))]
+    [NotifyCanExecuteChangedFor(nameof(CancelWriteCommand))]
+    public partial bool IsWriting { get; private set; } = false;
+
+    /// <summary>
+    /// ファイルを選び直せるか。書込み中は変えられない
+    /// </summary>
+    public bool CanSelectFile => !IsWriting;
+
+    /// <summary>
+    /// 書き込むportの数
+    /// </summary>
+    [ObservableProperty]
+    public partial int WritePortCount { get; private set; } = 0;
+
+    /// <summary>
+    /// 書き込み終えたportの数
+    /// </summary>
+    [ObservableProperty]
+    public partial int WrittenPortCount { get; private set; } = 0;
+
+    /// <summary>
+    /// 書込み中のファイル名
+    /// </summary>
+    [ObservableProperty]
+    public partial string WriteFileName { get; private set; } = string.Empty;
+
+    /// <summary>
+    /// 書込みの中断用
+    /// </summary>
+    private CancellationTokenSource? cancellation;
+
+    /// <summary>
     /// コンストラクタ
     /// </summary>
-    public RevResultPanelViewModel()
+    public RevResultPanelViewModel(ModuleSelectionPanelViewModel moduleSelection, IContentService contentService)
     {
+        this.moduleSelection = moduleSelection;
+        this.contentService = contentService;
+
+        // 書込先のモジュールを替えたら、表示と、書込めるかを見直す
+        moduleSelection.PropertyChanged += (_, _) =>
+        {
+            OnPropertyChanged(nameof(WriteTargetText));
+            WriteToDutCommand.NotifyCanExecuteChanged();
+        };
+
         // 保存した結果は増えないため、追いかけない。開いたときからグラフを並べる
         IsFollowing = false;
         RevTestViewType = RevTestViewTypes.MapAndGraph;
@@ -87,6 +150,84 @@ public partial class RevResultPanelViewModel : RevViewViewModelBase
             var stateText = measurement is null ? "データなし" : string.Empty;
             element.ShowRevResultText(measurement?.CorrectionPhase, measurement?.PeakToPeak, stateText);
         }
+    }
+
+    /// <summary>
+    /// DUTへ書き込めるか。ファイルの対象が、書込先のモジュールと同じときだけ書き込める
+    /// </summary>
+    /// <returns></returns>
+    private bool CanWriteToDut()
+    {
+        return !IsWriting
+            && SelectedFile is RevResultFile file
+            && file.Kind == moduleSelection.SelectedKind
+            && file.Group == moduleSelection.SelectedGroup;
+    }
+
+    private bool CanCancelWrite() => IsWriting;
+
+    /// <summary>
+    /// 読み込んだREV補正位相をDUTへ書き込む。モックのため、進捗を進めるだけ
+    /// </summary>
+    [RelayCommand(CanExecute = nameof(CanWriteToDut))]
+    private async Task WriteToDutAsync()
+    {
+        if (SelectedFile is RevResultFile file && ConfirmWrite(file))
+        {
+            var tokenSource = new CancellationTokenSource();
+            var token = tokenSource.Token;
+            try
+            {
+                cancellation = tokenSource;
+                WriteFileName = file.FileName;
+                WritePortCount = file.MeasuredPortCount;
+                WrittenPortCount = 0;
+                IsWriting = true;
+
+                while (WrittenPortCount < WritePortCount)
+                {
+                    await Task.Delay(100, token);
+                    WrittenPortCount = Math.Min(WrittenPortCount + 16, WritePortCount);
+                }
+            }
+            catch (OperationCanceledException)
+            {
+                // 処理なし
+            }
+            finally
+            {
+                tokenSource.Dispose();
+                cancellation = null;
+                IsWriting = false;
+            }
+        }
+    }
+
+    /// <summary>
+    /// 全部のportのデータがないときは、書き込んでよいかを確かめる
+    /// </summary>
+    /// <param name="file">書き込むファイル</param>
+    /// <returns>書き込むときはtrue</returns>
+    private bool ConfirmWrite(RevResultFile file)
+    {
+        var isConfirmed = true;
+        if (file.MeasuredPortCount < file.PortCount)
+        {
+            var message = $"このファイルは {file.PortCountText} port 分のREV位相補正データです。\n書き込みを行いますか？";
+            var result = contentService.ShowMessage(
+                message, "DUTへ書込", MessageDialogTypes.YesNo, MessageStatusTypes.Warning);
+            isConfirmed = (result == DialogResults.Yes);
+        }
+        return isConfirmed;
+    }
+
+    /// <summary>
+    /// 書込みを中断する
+    /// </summary>
+    [RelayCommand(CanExecute = nameof(CanCancelWrite))]
+    private void CancelWrite()
+    {
+        cancellation?.Cancel();
     }
 
     /// <summary>

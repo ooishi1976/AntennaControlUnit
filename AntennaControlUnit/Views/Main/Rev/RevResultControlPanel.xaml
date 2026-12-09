@@ -22,7 +22,7 @@
     </UserControl.Resources>
     <StackPanel>
         <GroupBox Header="REV測定データ選択">
-            <StackPanel>
+            <StackPanel IsEnabled="{Binding CanSelectFile}">
                 <Grid>
                     <Grid.ColumnDefinitions>
                         <ColumnDefinition Width="auto" SharedSizeGroup="Caption1" />
@@ -52,6 +52,22 @@
                                             ElementStyle="{StaticResource ResultFileNameTextBlock}" />
                     </DataGrid.Columns>
                 </DataGrid>
+            </StackPanel>
+        </GroupBox>
+        <GroupBox Header="DUTへ書込">
+            <StackPanel>
+                <Grid Visibility="Collapsed">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="auto" SharedSizeGroup="Caption1" />
+                        <ColumnDefinition />
+                    </Grid.ColumnDefinitions>
+                    <TextBlock Grid.Column="0" Text="書込先" />
+                    <TextBlock Grid.Column="1" Text="{Binding WriteTargetText}" />
+                </Grid>
+                <StackPanel Orientation="Horizontal">
+                    <Button Content="書込み" Command="{Binding WriteToDutCommand}" />
+                    <Button Content="中断" Command="{Binding CancelWriteCommand}" />
+                </StackPanel>
             </StackPanel>
         </GroupBox>
     </StackPanel>

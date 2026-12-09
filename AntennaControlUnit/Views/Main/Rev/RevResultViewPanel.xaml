@@ -19,6 +19,30 @@
     </UserControl.Resources>
     <!-- ファイルを選ぶまでは、何も出さない -->
     <DockPanel Visibility="{Binding IsContentVisible, Converter={StaticResource BooleanToVisibilityConverter}}">
+        <!-- DUTへの書込みの進捗。書込み中だけ出す -->
+        <Grid DockPanel.Dock="Top" Margin="6">
+            <Grid.Style>
+                <Style TargetType="Grid">
+                    <Style.Triggers>
+                        <DataTrigger Binding="{Binding IsWriting}" Value="True">
+                            <Setter Property="Visibility" Value="Visible" />
+                        </DataTrigger>
+                    </Style.Triggers>
+                    <Setter Property="Visibility" Value="Collapsed" />
+                </Style>
+            </Grid.Style>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="auto" />
+                <RowDefinition Height="auto" />
+                <RowDefinition Height="auto" />
+            </Grid.RowDefinitions>
+            <TextBlock Grid.Row="0" Text="{Binding WriteFileName, StringFormat={}書込み中: {0}}" />
+            <ProgressBar Grid.Row="1" Style="{StaticResource CounterProgressBar}"
+                         Maximum="{Binding WritePortCount, Mode=OneWay}"
+                         Value="{Binding WrittenPortCount, Mode=OneWay}" />
+            <Separator Grid.Row="2" Height="5" />
+        </Grid>
+
         <!-- 読み込んだファイルの測定条件。狭いときは折り返す -->
         <Grid DockPanel.Dock="Top" MinHeight="40" Margin="6">
             <WrapPanel VerticalAlignment="Center">

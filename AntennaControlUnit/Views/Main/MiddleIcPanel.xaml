@@ -73,7 +73,7 @@
 
                 <TextBlock Grid.Row="1" Grid.Column="0" Text="位相" />
                 <TextBox Grid.Row="1" Grid.Column="1" Text="{Binding CommonPhase}" />
-                <TextBlock Grid.Row="1" Grid.Column="2" Text="deg" />
+                <TextBlock Grid.Row="1" Grid.Column="2" Text="°" />
             </Grid>
 
             <!-- portごとの値 -->
@@ -112,7 +112,7 @@
                                             Binding="{Binding Gain}"
                                             ElementStyle="{StaticResource NumberCellText}"
                                             EditingElementStyle="{StaticResource NumberCellEditor}" />
-                        <DataGridTextColumn Header="位相[deg]" Width="*"
+                        <DataGridTextColumn Header="位相[°]" Width="*"
                                             Binding="{Binding Phase}"
                                             ElementStyle="{StaticResource NumberCellText}"
                                             EditingElementStyle="{StaticResource NumberCellEditor}" />

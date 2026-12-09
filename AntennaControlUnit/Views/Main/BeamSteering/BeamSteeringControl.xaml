@@ -70,11 +70,11 @@
 
             <TextBlock Grid.Row="5" Grid.Column="0" Text="走査角 θ0" />
             <TextBox Grid.Row="5" Grid.Column="1" />
-            <TextBlock Grid.Row="5" Grid.Column="2" Text="deg" Grid.ColumnSpan="2" />
+            <TextBlock Grid.Row="5" Grid.Column="2" Text="°" Grid.ColumnSpan="2" />
 
             <TextBlock Grid.Row="6" Grid.Column="0" Text="走査角 φ0" />
             <TextBox Grid.Row="6" Grid.Column="1" />
-            <TextBlock Grid.Row="6" Grid.Column="2" Text="deg" Grid.ColumnSpan="2" />
+            <TextBlock Grid.Row="6" Grid.Column="2" Text="°" Grid.ColumnSpan="2" />
 
             <TextBlock Grid.Row="7" Grid.Column="0" Text="偏波 送信" />
             <ListBox Grid.Row="7" Grid.Column="1" Grid.ColumnSpan="2" HorizontalAlignment="Left"
