@@ -66,6 +66,12 @@
 
     <Style TargetType="TextBox" BasedOn="{StaticResource TestPanelTextBox}" />
 
+    <!-- 数値を打ち込む入力欄。行間が詰まって見えないよう、上下の余白を広げる(使う所で指定する)。
+         上下が同じ余白なので、同じ行の項目名や単位は、そのままで中央にそろう -->
+    <Style x:Key="SpacedTextBox" TargetType="TextBox" BasedOn="{StaticResource TestPanelTextBox}">
+        <Setter Property="Margin" Value="0, 4" />
+    </Style>
+
     <Style TargetType="ToggleButton" BasedOn="{StaticResource SmToggleButton}">
         <Setter Property="Margin" Value="3" />
     </Style>

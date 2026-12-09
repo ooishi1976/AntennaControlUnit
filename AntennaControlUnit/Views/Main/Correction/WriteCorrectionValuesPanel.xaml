@@ -39,7 +39,7 @@
                     </Grid.RowDefinitions>
 
                     <TextBlock Grid.Row="0" Grid.Column="0" Text="フォルダ" />
-                    <TextBox Grid.Row="0" Grid.Column="1" />
+                    <TextBox Style="{StaticResource SpacedTextBox}" Grid.Row="0" Grid.Column="1" />
                     <Button Grid.Row="0" Grid.Column="2" Style="{StaticResource ImageButton}">
                         <materialDesign:PackIcon Kind="FolderOpenOutline"/>
                     </Button>

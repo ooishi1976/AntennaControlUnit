@@ -68,11 +68,11 @@
                 </Grid.RowDefinitions>
 
                 <TextBlock Grid.Row="0" Grid.Column="0" Text="利得" />
-                <TextBox Grid.Row="0" Grid.Column="1" Text="{Binding CommonGain}" />
+                <TextBox Style="{StaticResource SpacedTextBox}" Grid.Row="0" Grid.Column="1" Text="{Binding CommonGain}" />
                 <TextBlock Grid.Row="0" Grid.Column="2" Text="dB" />
 
                 <TextBlock Grid.Row="1" Grid.Column="0" Text="位相" />
-                <TextBox Grid.Row="1" Grid.Column="1" Text="{Binding CommonPhase}" />
+                <TextBox Style="{StaticResource SpacedTextBox}" Grid.Row="1" Grid.Column="1" Text="{Binding CommonPhase}" />
                 <TextBlock Grid.Row="1" Grid.Column="2" Text="°" />
             </Grid>
 
@@ -95,7 +95,7 @@
                         <ColumnDefinition Width="auto" SharedSizeGroup="Unit" />
                     </Grid.ColumnDefinitions>
                     <TextBlock Grid.Column="0" Text="ファイル" />
-                    <TextBox Grid.Column="1" />
+                    <TextBox Style="{StaticResource SpacedTextBox}" Grid.Column="1" />
                     <Button Grid.Column="2" Style="{StaticResource ImageButton}">
                         <materialDesign:PackIcon Kind="DotsHorizontal" />
                     </Button>

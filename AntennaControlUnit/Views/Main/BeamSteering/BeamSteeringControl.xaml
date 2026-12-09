@@ -37,13 +37,13 @@
             </Grid.RowDefinitions>
 
             <TextBlock Grid.Row="0" Grid.Column="0" Text="REV補正データ" />
-            <TextBox Grid.Row="0" Grid.Column="1" />
+            <TextBox Style="{StaticResource SpacedTextBox}" Grid.Row="0" Grid.Column="1" />
             <Button Grid.Row="0" Grid.Column="2" Style="{StaticResource ImageButton}">
                 <materialDesign:PackIcon Kind="DotsHorizontal" />
             </Button>
 
             <TextBlock Grid.Row="1" Grid.Column="0" Text="軸比補正データ" />
-            <TextBox Grid.Row="1" Grid.Column="1" />
+            <TextBox Style="{StaticResource SpacedTextBox}" Grid.Row="1" Grid.Column="1" />
             <Button Grid.Row="1" Grid.Column="2" Style="{StaticResource ImageButton}">
                 <materialDesign:PackIcon Kind="DotsHorizontal" />
             </Button>
@@ -51,14 +51,14 @@
             <!-- 軸比補正用Portの指定(Ka帯のみ)。軸比補正機能がONのときだけ使う。
                  軸比補正データと同じファイルか、.iniで足りるかは顧客に確認中 -->
             <TextBlock Grid.Row="2" Grid.Column="0" Text="軸比補正用Port" />
-            <TextBox Grid.Row="2" Grid.Column="1" />
+            <TextBox Style="{StaticResource SpacedTextBox}" Grid.Row="2" Grid.Column="1" />
             <Button Grid.Row="2" Grid.Column="2" Style="{StaticResource ImageButton}">
                 <materialDesign:PackIcon Kind="DotsHorizontal" />
             </Button>
 
             <!-- 特定PortのON/OFF制御(要求機能 4-3) -->
             <TextBlock Grid.Row="3" Grid.Column="0" Text="Port ON/OFF" />
-            <TextBox Grid.Row="3" Grid.Column="1" />
+            <TextBox Style="{StaticResource SpacedTextBox}" Grid.Row="3" Grid.Column="1" />
             <Button Grid.Row="3" Grid.Column="2" Style="{StaticResource ImageButton}">
                 <materialDesign:PackIcon Kind="DotsHorizontal" />
             </Button>
@@ -69,11 +69,11 @@
             <TextBlock Grid.Row="4" Grid.Column="2" Text="MHz" Grid.ColumnSpan="2" />
 
             <TextBlock Grid.Row="5" Grid.Column="0" Text="走査角 θ0" />
-            <TextBox Grid.Row="5" Grid.Column="1" />
+            <TextBox Style="{StaticResource SpacedTextBox}" Grid.Row="5" Grid.Column="1" />
             <TextBlock Grid.Row="5" Grid.Column="2" Text="°" Grid.ColumnSpan="2" />
 
             <TextBlock Grid.Row="6" Grid.Column="0" Text="走査角 φ0" />
-            <TextBox Grid.Row="6" Grid.Column="1" />
+            <TextBox Style="{StaticResource SpacedTextBox}" Grid.Row="6" Grid.Column="1" />
             <TextBlock Grid.Row="6" Grid.Column="2" Text="°" Grid.ColumnSpan="2" />
 
             <TextBlock Grid.Row="7" Grid.Column="0" Text="偏波 送信" />

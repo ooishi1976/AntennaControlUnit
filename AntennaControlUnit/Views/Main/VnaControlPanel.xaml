@@ -35,7 +35,7 @@
                 </Grid.RowDefinitions>
 
                 <TextBlock Grid.Row="0" Grid.Column="0" Text="周波数" />
-                <TextBox Grid.Row="0" Grid.Column="1" />
+                <TextBox Style="{StaticResource SpacedTextBox}" Grid.Row="0" Grid.Column="1" />
                 <TextBlock Grid.Row="0" Grid.Column="2" Text="MHz" />
                 <materialDesign:PackIcon Grid.Row="0" Grid.Column="3" Kind="CheckCircleOutline">
                     <materialDesign:PackIcon.Style>
@@ -52,7 +52,7 @@
                 </StackPanel>
 
                 <TextBlock Grid.Row="2" Grid.Column="0" Text="出力電力" />
-                <TextBox Grid.Row="2" Grid.Column="1" />
+                <TextBox Style="{StaticResource SpacedTextBox}" Grid.Row="2" Grid.Column="1" />
                 <TextBlock Grid.Row="2" Grid.Column="2" Text="dBm" />
                 <materialDesign:PackIcon Grid.Row="2" Grid.Column="3" Kind="CheckCircleOutline">
                     <materialDesign:PackIcon.Style>
