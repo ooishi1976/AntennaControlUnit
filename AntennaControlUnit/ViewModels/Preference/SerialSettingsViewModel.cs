@@ -2,13 +2,13 @@ using System.IO.Ports;
 using AntennaControlUnit.Models;
 using CommunityToolkit.Mvvm.ComponentModel;
 
-namespace AntennaControlUnit.ViewModels.Preference;
+namespace AntennaControlUnit.ViewModels;
 
 /// <summary>
 /// シリアルで接続する機器(模擬ACU)の設定。
 /// 値は SerialPort にそのまま渡せる型で持つ。
 /// </summary>
-public partial class SerialSettingsViewModel : AbstractSettingsViewModel
+public partial class SerialSettingsViewModel : AbstractValidatableViewModel
 {
     private readonly Limits readTimeoutLimits = new(1000, int.MaxValue);
 

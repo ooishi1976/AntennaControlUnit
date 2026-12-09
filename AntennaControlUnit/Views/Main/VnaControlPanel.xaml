@@ -6,19 +6,26 @@
              xmlns:materialDesign="http://materialdesigninxaml.net/winfx/xaml/themes"
              xmlns:dataModels="clr-namespace:AntennaControlUnit.Models"
              xmlns:views="clr-namespace:AntennaControlUnit.Views.Main"
-             xmlns:models="clr-namespace:AntennaControlUnit.ViewModels.Main.Rev"
+             xmlns:controls="clr-namespace:AntennaControlUnit.Controls"
+             xmlns:models="clr-namespace:AntennaControlUnit.ViewModels.Main"
              mc:Ignorable="d" 
-             d:DataContext="{d:DesignInstance models:RevTestPanelViewModel, IsDesignTimeCreatable=False}"
+             d:DataContext="{d:DesignInstance models:VnaControlPanelViewModel, IsDesignTimeCreatable=False}"
              d:DesignHeight="1020" d:DesignWidth="800">
     <UserControl.Resources>
         <ResourceDictionary>
             <ResourceDictionary.MergedDictionaries>
                 <ResourceDictionary Source="/AntennaControlUnit;component/Styles/Main/RevTestPanelResources.xaml" />
+                <ResourceDictionary Source="/AntennaControlUnit;component/Styles/Main/CollapsibleGroupResources.xaml" />
             </ResourceDictionary.MergedDictionaries>
         </ResourceDictionary>
     </UserControl.Resources>
     <StackPanel>
-        <GroupBox Header="VNA設定">
+        <!-- 畳める枠。畳んだ時は、設定した周波数と出力電力の要約を出す -->
+        <controls:CollapsibleGroupBox Header="VNA設定" Style="{StaticResource CollapsibleGroupBoxStyle}"
+                                     IsExpanded="{Binding IsSettingExpanded}">
+            <controls:CollapsibleGroupBox.CollapsedContent>
+                <TextBlock Text="{Binding SettingSummary}" />
+            </controls:CollapsibleGroupBox.CollapsedContent>
             <Grid>
                 <Grid.ColumnDefinitions>
                     <ColumnDefinition Width="auto" SharedSizeGroup="Caption1" />
@@ -29,13 +36,10 @@
                 <Grid.RowDefinitions>
                     <RowDefinition />
                     <RowDefinition />
-                    <RowDefinition />
-                    <RowDefinition />
-                    <RowDefinition />
                 </Grid.RowDefinitions>
 
                 <TextBlock Grid.Row="0" Grid.Column="0" Text="周波数" />
-                <TextBox Style="{StaticResource SpacedTextBox}" Grid.Row="0" Grid.Column="1" />
+                <TextBox Style="{StaticResource SpacedTextBox}" Text="{Binding Frequency, UpdateSourceTrigger=PropertyChanged}" Grid.Row="0" Grid.Column="1" />
                 <TextBlock Grid.Row="0" Grid.Column="2" Text="MHz" />
                 <materialDesign:PackIcon Grid.Row="0" Grid.Column="3" Kind="CheckCircleOutline">
                     <materialDesign:PackIcon.Style>
@@ -45,30 +49,18 @@
                     </materialDesign:PackIcon.Style>
                 </materialDesign:PackIcon>
 
-                <StackPanel Grid.Row="1" Grid.Column="1" Orientation="Horizontal">
-                    <TextBlock Text="現在値:" />
-                    <TextBlock Text="xxx"/>
-                    <TextBlock Text=" MHz"/>
-                </StackPanel>
-
-                <TextBlock Grid.Row="2" Grid.Column="0" Text="出力電力" />
-                <TextBox Style="{StaticResource SpacedTextBox}" Grid.Row="2" Grid.Column="1" />
-                <TextBlock Grid.Row="2" Grid.Column="2" Text="dBm" />
-                <materialDesign:PackIcon Grid.Row="2" Grid.Column="3" Kind="CheckCircleOutline">
+                <TextBlock Grid.Row="1" Grid.Column="0" Text="出力電力" />
+                <TextBox Style="{StaticResource SpacedTextBox}" Text="{Binding OutputPower, UpdateSourceTrigger=PropertyChanged}" Grid.Row="1" Grid.Column="1" />
+                <TextBlock Grid.Row="1" Grid.Column="2" Text="dBm" />
+                <materialDesign:PackIcon Grid.Row="1" Grid.Column="3" Kind="CheckCircleOutline">
                     <materialDesign:PackIcon.Style>
                         <Style TargetType="materialDesign:PackIcon" BasedOn="{StaticResource SmallIcon}">
                             <Setter Property="Foreground" Value="{StaticResource NormalBgColor}" />
                         </Style>
                     </materialDesign:PackIcon.Style>
                 </materialDesign:PackIcon>
-
-                <StackPanel Grid.Row="3" Grid.Column="1" Orientation="Horizontal">
-                    <TextBlock Text="現在値:" />
-                    <TextBlock Text="xxx"/>
-                    <TextBlock Text=" dBm"/>
-                </StackPanel>
             </Grid>
-        </GroupBox>
+        </controls:CollapsibleGroupBox>
         <GroupBox Header="VNA操作">
             <Grid >
                 <Grid.ColumnDefinitions>

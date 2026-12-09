@@ -5,12 +5,12 @@ using AntennaControlUnit.Models;
 using AntennaControlUnit.Rules;
 using CommunityToolkit.Mvvm.ComponentModel;
 
-namespace AntennaControlUnit.ViewModels.Preference;
+namespace AntennaControlUnit.ViewModels;
 
 /// <summary>
-/// 設定項目のViewModelの基底クラス。入力エラーを持つ。
+/// 入力エラーを持つViewModelの基底クラス。
 /// </summary>
-public abstract class AbstractSettingsViewModel : ObservableObject, INotifyDataErrorInfo
+public abstract class AbstractValidatableViewModel : ObservableObject, INotifyDataErrorInfo
 {
     /// <summary>
     /// プロパティ名ごとの入力エラー

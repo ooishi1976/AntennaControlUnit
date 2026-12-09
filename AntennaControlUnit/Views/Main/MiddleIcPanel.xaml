@@ -5,6 +5,7 @@
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
              xmlns:materialDesign="http://materialdesigninxaml.net/winfx/xaml/themes"
              xmlns:enums="clr-namespace:AntennaControlUnit.Enums"
+             xmlns:controls="clr-namespace:AntennaControlUnit.Controls"
              xmlns:models="clr-namespace:AntennaControlUnit.ViewModels.Main"
              mc:Ignorable="d"
              d:DataContext="{d:DesignInstance models:MiddleIcPanelViewModel, IsDesignTimeCreatable=True}"
@@ -13,6 +14,7 @@
         <ResourceDictionary>
             <ResourceDictionary.MergedDictionaries>
                 <ResourceDictionary Source="/AntennaControlUnit;component/Styles/Main/TestPanelCommonResources.xaml" />
+                <ResourceDictionary Source="/AntennaControlUnit;component/Styles/Main/CollapsibleGroupResources.xaml" />
             </ResourceDictionary.MergedDictionaries>
 
             <!-- 数値は右に寄せる -->
@@ -29,7 +31,11 @@
         </ResourceDictionary>
     </UserControl.Resources>
     <!-- 指定する場所は仕様に無いため、顧客に確認するための仮の画面 -->
-    <GroupBox Header="Middle IC設定">
+    <controls:CollapsibleGroupBox Header="Middle IC設定" Style="{StaticResource CollapsibleGroupBoxStyle}"
+                                 IsExpanded="{Binding IsExpanded}">
+        <controls:CollapsibleGroupBox.CollapsedContent>
+            <TextBlock Text="{Binding Summary}" />
+        </controls:CollapsibleGroupBox.CollapsedContent>
         <StackPanel>
             <Grid>
                 <Grid.ColumnDefinitions>
@@ -124,5 +130,5 @@
             <!-- TextBlock Margin="4,3" Opacity="0.7" TextWrapping="Wrap"
                        Text="目安: 利得は最大利得から0～25.4 dB(0.4 dB刻み)、位相は11.25°刻み" /-->
         </StackPanel>
-    </GroupBox>
+    </controls:CollapsibleGroupBox>
 </UserControl>

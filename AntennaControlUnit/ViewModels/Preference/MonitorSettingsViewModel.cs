@@ -1,12 +1,12 @@
 using AntennaControlUnit.Models;
 using CommunityToolkit.Mvvm.ComponentModel;
 
-namespace AntennaControlUnit.ViewModels.Preference;
+namespace AntennaControlUnit.ViewModels;
 
 /// <summary>
 /// 監視の設定
 /// </summary>
-public partial class MonitorSettingsViewModel : AbstractSettingsViewModel
+public partial class MonitorSettingsViewModel : AbstractValidatableViewModel
 {
     /// <summary>
     /// 温度異常しきい値の入力範囲

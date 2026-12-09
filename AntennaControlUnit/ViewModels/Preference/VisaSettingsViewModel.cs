@@ -1,12 +1,12 @@
 using AntennaControlUnit.Models;
 using CommunityToolkit.Mvvm.ComponentModel;
 
-namespace AntennaControlUnit.ViewModels.Preference;
+namespace AntennaControlUnit.ViewModels;
 
 /// <summary>
 /// VISAで接続する機器(VNA)の設定
 /// </summary>
-public partial class VisaSettingsViewModel : AbstractSettingsViewModel
+public partial class VisaSettingsViewModel : AbstractValidatableViewModel
 {
     private readonly Limits readTimeoutLimits = new(1000, int.MaxValue);
 

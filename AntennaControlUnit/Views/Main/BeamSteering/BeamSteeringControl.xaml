@@ -33,7 +33,6 @@
                 <RowDefinition Height="Auto" />
                 <RowDefinition Height="Auto" />
                 <RowDefinition Height="Auto" />
-                <RowDefinition Height="Auto" />
             </Grid.RowDefinitions>
 
             <TextBlock Grid.Row="0" Grid.Column="0" Text="REV補正データ" />
@@ -63,20 +62,23 @@
                 <materialDesign:PackIcon Kind="DotsHorizontal" />
             </Button>
 
-            <!-- 動作周波数はVNA設定の値を映すだけにする（変更はVNA設定で行う） -->
-            <TextBlock Grid.Row="4" Grid.Column="0" Text="動作周波数" />
-            <TextBox Grid.Row="4" Grid.Column="1" IsReadOnly="True" />
-            <TextBlock Grid.Row="4" Grid.Column="2" Text="MHz" Grid.ColumnSpan="2" />
+            <TextBlock Grid.Row="4" Grid.Column="0" Text="走査角 θ0" />
+            <TextBox Style="{StaticResource SpacedTextBox}" Grid.Row="4" Grid.Column="1" />
+            <TextBlock Grid.Row="4" Grid.Column="2" Text="°" Grid.ColumnSpan="2" />
 
-            <TextBlock Grid.Row="5" Grid.Column="0" Text="走査角 θ0" />
+            <TextBlock Grid.Row="5" Grid.Column="0" Text="走査角 φ0" />
             <TextBox Style="{StaticResource SpacedTextBox}" Grid.Row="5" Grid.Column="1" />
             <TextBlock Grid.Row="5" Grid.Column="2" Text="°" Grid.ColumnSpan="2" />
 
-            <TextBlock Grid.Row="6" Grid.Column="0" Text="走査角 φ0" />
-            <TextBox Style="{StaticResource SpacedTextBox}" Grid.Row="6" Grid.Column="1" />
-            <TextBlock Grid.Row="6" Grid.Column="2" Text="°" Grid.ColumnSpan="2" />
+            <TextBlock Grid.Row="6" Grid.Column="0" Text="偏波 送信" />
+            <ListBox Grid.Row="6" Grid.Column="1" Grid.ColumnSpan="2" HorizontalAlignment="Left"
+                     Style="{StaticResource CommonSegmentedListBox}" SelectedIndex="0">
+                <ListBoxItem Content="なし" />
+                <ListBoxItem Content="右" />
+                <ListBoxItem Content="左" />
+            </ListBox>
 
-            <TextBlock Grid.Row="7" Grid.Column="0" Text="偏波 送信" />
+            <TextBlock Grid.Row="7" Grid.Column="0" Text="偏波 受信" />
             <ListBox Grid.Row="7" Grid.Column="1" Grid.ColumnSpan="2" HorizontalAlignment="Left"
                      Style="{StaticResource CommonSegmentedListBox}" SelectedIndex="0">
                 <ListBoxItem Content="なし" />
@@ -84,22 +86,14 @@
                 <ListBoxItem Content="左" />
             </ListBox>
 
-            <TextBlock Grid.Row="8" Grid.Column="0" Text="偏波 受信" />
+            <TextBlock Grid.Row="8" Grid.Column="0" Text="軸比補正機能" />
             <ListBox Grid.Row="8" Grid.Column="1" Grid.ColumnSpan="2" HorizontalAlignment="Left"
-                     Style="{StaticResource CommonSegmentedListBox}" SelectedIndex="0">
-                <ListBoxItem Content="なし" />
-                <ListBoxItem Content="右" />
-                <ListBoxItem Content="左" />
-            </ListBox>
-
-            <TextBlock Grid.Row="9" Grid.Column="0" Text="軸比補正機能" />
-            <ListBox Grid.Row="9" Grid.Column="1" Grid.ColumnSpan="2" HorizontalAlignment="Left"
                      Style="{StaticResource CommonSegmentedListBox}" SelectedIndex="0">
                 <ListBoxItem Content="なし" />
                 <ListBoxItem Content="あり" />
             </ListBox>
 
-            <Button Grid.Row="10" Grid.Column="1" Grid.ColumnSpan="2" HorizontalAlignment="Left"
+            <Button Grid.Row="9" Grid.Column="1" Grid.ColumnSpan="2" HorizontalAlignment="Left"
                     Content="ビーム走査開始" Command="{Binding StartBeamSteeringCommand}" />
         </Grid>
     </GroupBox>

@@ -18,6 +18,12 @@ public partial class MiddleIcPanelViewModel : ObservableObject
     private const int PortCount = 56;
 
     /// <summary>
+    /// 枠を展開しているか。画面を切り替えて、パネルを作り直しても保つ
+    /// </summary>
+    [ObservableProperty]
+    public partial bool IsExpanded { get; set; } = true;
+
+    /// <summary>
     /// 指定方法の選択肢
     /// </summary>
     public Dictionary<MiddleIcSettingTypes, string> SettingTypeItems { get; } = new()
@@ -30,19 +36,37 @@ public partial class MiddleIcPanelViewModel : ObservableObject
     /// 選んでいる指定方法
     /// </summary>
     [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(Summary))]
     public partial MiddleIcSettingTypes SettingType { get; set; } = MiddleIcSettingTypes.Common;
 
     /// <summary>
     /// 一括で指定する利得[dB]
     /// </summary>
     [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(Summary))]
     public partial decimal CommonGain { get; set; } = 0M;
 
     /// <summary>
     /// 一括で指定する位相[deg]
     /// </summary>
     [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(Summary))]
     public partial decimal CommonPhase { get; set; } = 0M;
+
+    /// <summary>
+    /// 枠を畳んだときに見せる要約
+    /// </summary>
+    public string Summary
+    {
+        get
+        {
+            var settingTypeName = SettingType.Name();
+
+            return SettingType == MiddleIcSettingTypes.Common
+                ? $"{settingTypeName}  利得 {CommonGain} dB / 位相 {CommonPhase}°"
+                : $"{settingTypeName}  {PortValues.Count} port";
+        }
+    }
 
     /// <summary>
     /// portごとの指定値
