@@ -4,6 +4,7 @@ using System.ComponentModel;
 using System.Linq;
 using AntennaControlUnit.Enums;
 using AntennaControlUnit.Models;
+using AntennaControlUnit.ViewModels.Preference;
 using CommunityToolkit.Mvvm.ComponentModel;
 
 namespace AntennaControlUnit.ViewModels.Main;
@@ -18,12 +19,12 @@ public partial class RfIcStatusPanelViewModel : ObservableObject
     /// </summary>
     private const int RFIC_STATUS_ITEM_NUM = 9;
 
-    /// <summary>
-    /// 温度のしきい値(モックの仮の値。本実装では.iniから読む)
-    /// </summary>
-    private const decimal Threshold = 30M;
-
     private readonly ModuleSelectionPanelViewModel selection;
+
+    /// <summary>
+    /// 温度のしきい値は、環境設定の監視の値を使う
+    /// </summary>
+    private readonly MonitorSettingsViewModel monitorSettings;
 
     /// <summary>
     /// モジュールごとの温度センサ。選択を変えても値を保つ
@@ -45,11 +46,24 @@ public partial class RfIcStatusPanelViewModel : ObservableObject
     /// <summary>
     /// コンストラクタ
     /// </summary>
-    public RfIcStatusPanelViewModel(ModuleSelectionPanelViewModel selection)
+    public RfIcStatusPanelViewModel(ModuleSelectionPanelViewModel selection, MonitorSettingsViewModel monitorSettings)
     {
         this.selection = selection;
+        this.monitorSettings = monitorSettings;
         selection.PropertyChanged += OnSelectionChanged;
+        monitorSettings.PropertyChanged += OnMonitorSettingsChanged;
         ShowSelectedModule();
+    }
+
+    private void OnMonitorSettingsChanged(object? sender, PropertyChangedEventArgs e)
+    {
+        if (e.PropertyName == nameof(MonitorSettingsViewModel.Threshold))
+        {
+            foreach (var sensor in sensorsByModule.Values.SelectMany(x => x))
+            {
+                sensor.Threshold = monitorSettings.Threshold;
+            }
+        }
     }
 
     public void Update(IReadOnlyList<RfIcStatus> statuses)
@@ -83,7 +97,7 @@ public partial class RfIcStatusPanelViewModel : ObservableObject
     /// <summary>
     /// モックの仮の温度を作る。センサの数はモジュールによって変わる(0～9個)。
     /// </summary>
-    private static RfIcStatusViewModel[] CreateSampleSensors(ModuleKinds kind, ModuleGroups group)
+    private RfIcStatusViewModel[] CreateSampleSensors(ModuleKinds kind, ModuleGroups group)
     {
         var count = (kind, group) switch
         {
@@ -95,7 +109,7 @@ public partial class RfIcStatusPanelViewModel : ObservableObject
         var isHot = kind == ModuleKinds.Kind1 && group == ModuleGroups.Group1;
         return Enumerable.Range(1, count)
             .Select(i => new RfIcStatusViewModel(
-                i, true, isHot ? i * 5.0M : random.Next(40, 60) / 2.0M, Threshold))
+                i, true, isHot ? i * 5.0M : random.Next(40, 60) / 2.0M, monitorSettings.Threshold))
             .ToArray();
     }
 }

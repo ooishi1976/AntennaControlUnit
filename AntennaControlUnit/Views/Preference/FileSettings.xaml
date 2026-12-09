@@ -1,0 +1,41 @@
+<UserControl x:Class="AntennaControlUnit.Views.Preference.FileSettings"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:materialDesign="http://materialdesigninxaml.net/winfx/xaml/themes"
+             xmlns:models="clr-namespace:AntennaControlUnit.ViewModels.Preference"
+             mc:Ignorable="d"
+             d:DataContext="{d:DesignInstance models:FileSettingsViewModel, IsDesignTimeCreatable=False}"
+             d:DesignHeight="120" d:DesignWidth="600">
+    <UserControl.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="/AntennaControlUnit;component/Styles/Preference/PreferenceSettingsResources.xaml" />
+            </ResourceDictionary.MergedDictionaries>
+        </ResourceDictionary>
+    </UserControl.Resources>
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="auto" SharedSizeGroup="PreferenceCaption" />
+            <ColumnDefinition />
+            <ColumnDefinition Width="auto" />
+        </Grid.ColumnDefinitions>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="auto" />
+            <RowDefinition Height="auto" />
+        </Grid.RowDefinitions>
+
+        <TextBlock Grid.Row="0" Grid.Column="0" Text="データ保存先" />
+        <TextBox Grid.Row="0" Grid.Column="1" Text="{Binding DataFolder, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+        <Button Grid.Row="0" Grid.Column="2" Style="{StaticResource ImageButton}" Command="{Binding SelectDataFolderCommand}">
+            <materialDesign:PackIcon Kind="FolderOpenOutline" />
+        </Button>
+
+        <TextBlock Grid.Row="1" Grid.Column="0" Text="パラメータ(.ini)" />
+        <TextBox Grid.Row="1" Grid.Column="1" Text="{Binding ParameterFile, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+        <Button Grid.Row="1" Grid.Column="2" Style="{StaticResource ImageButton}" Command="{Binding SelectParameterFileCommand}">
+            <materialDesign:PackIcon Kind="DotsHorizontal" />
+        </Button>
+    </Grid>
+</UserControl>

@@ -1,0 +1,44 @@
+<UserControl x:Class="AntennaControlUnit.Views.Preference.PreferencePanel"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:views="clr-namespace:AntennaControlUnit.Views.Preference"
+             xmlns:models="clr-namespace:AntennaControlUnit.ViewModels.Preference"
+             Style="{DynamicResource PreferencePanelStyle}"
+             mc:Ignorable="d"
+             d:DataContext="{d:DesignInstance models:PreferencePanelViewModel, IsDesignTimeCreatable=False}"
+             d:DesignHeight="1000" d:DesignWidth="1600">
+    <UserControl.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="/AntennaControlUnit;component/Styles/Preference/PreferenceSettingsResources.xaml" />
+            </ResourceDictionary.MergedDictionaries>
+        </ResourceDictionary>
+    </UserControl.Resources>
+    <ScrollViewer VerticalScrollBarVisibility="Auto" Focusable="False">
+        <Grid Grid.IsSharedSizeScope="True" Margin="12">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition />
+                <ColumnDefinition Width="12" />
+                <ColumnDefinition />
+            </Grid.ColumnDefinitions>
+            <StackPanel Grid.Column="2">
+                <GroupBox Header="VNA設定">
+                    <views:VisaSettings DataContext="{Binding Vna}" />
+                </GroupBox>
+                <GroupBox Header="模擬ACU設定">
+                    <views:SerialSettings DataContext="{Binding MockAcu}" />
+                </GroupBox>
+            </StackPanel>
+            <StackPanel Grid.Column="0">
+                <GroupBox Header="ファイル">
+                    <views:FileSettings DataContext="{Binding Files}" />
+                </GroupBox>
+                <GroupBox Header="監視">
+                    <views:MonitorSettings DataContext="{Binding Monitor}" />
+                </GroupBox>
+            </StackPanel>
+        </Grid>
+    </ScrollViewer>
+</UserControl>

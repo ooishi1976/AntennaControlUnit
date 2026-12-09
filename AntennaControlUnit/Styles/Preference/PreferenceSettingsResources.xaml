@@ -1,0 +1,21 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <ResourceDictionary.MergedDictionaries>
+        <ResourceDictionary Source="/AntennaControlUnit;component/Styles/Main/TestPanelCommonResources.xaml" />
+    </ResourceDictionary.MergedDictionaries>
+
+    <!-- 入力チェックの赤字は入力欄の下に描かれ、行の高さに入らない。下の行に重ならないよう、下に余白を取る -->
+    <Style TargetType="TextBox" BasedOn="{StaticResource TestPanelTextBox}">
+        <Setter Property="Margin" Value="0, 2, 0, 14" />
+    </Style>
+
+    <!-- 入力欄と並べたとき、行の高さがそろうように、同じ余白にする -->
+    <Style TargetType="ComboBox" BasedOn="{StaticResource MaterialDesignComboBox}">
+        <Setter Property="Margin" Value="0, 2, 0, 14" />
+    </Style>
+
+    <!-- 項目名は、入力欄(下の余白を除いた部分)の中央にそろえる -->
+    <Style TargetType="TextBlock" BasedOn="{StaticResource CaptionTextBlock}">
+        <Setter Property="Margin" Value="4, 2, 4, 14" />
+    </Style>
+</ResourceDictionary>

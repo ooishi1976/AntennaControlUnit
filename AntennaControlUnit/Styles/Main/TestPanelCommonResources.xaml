@@ -58,11 +58,13 @@
     </Style>
 
     <!-- 単位の行とボタンの行で、高さが変わらないようにする -->
-    <Style TargetType="TextBox" BasedOn="{StaticResource MaterialDesignTextBox}">
+    <Style x:Key="TestPanelTextBox" TargetType="TextBox" BasedOn="{StaticResource MaterialDesignTextBox}">
         <Setter Property="Height" Value="{StaticResource ControlHeight}" />
         <Setter Property="Margin" Value="0, 2" />
         <Setter Property="VerticalContentAlignment" Value="Center" />
     </Style>
+
+    <Style TargetType="TextBox" BasedOn="{StaticResource TestPanelTextBox}" />
 
     <Style TargetType="ToggleButton" BasedOn="{StaticResource SmToggleButton}">
         <Setter Property="Margin" Value="3" />

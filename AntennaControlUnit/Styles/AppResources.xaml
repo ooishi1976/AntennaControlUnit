@@ -6,9 +6,7 @@
         <ResourceDictionary Source="/AntennaControlUnit;component/Styles/FontResources.xaml" />
         <ResourceDictionary Source="/AntennaControlUnit;component/Styles/ButtonResources.xaml" />
         <ResourceDictionary Source="/AntennaControlUnit;component/Styles/MainPanelTemplate.xaml" />
-        <!--
         <ResourceDictionary Source="/AntennaControlUnit;component/Styles/Preference/PreferencePanelTemplate.xaml" />
-         -->
     </ResourceDictionary.MergedDictionaries>
 
     <SolidColorBrush x:Key="SectionBgColor" Color="{StaticResource Primary300}"/>

@@ -1,0 +1,32 @@
+<UserControl x:Class="AntennaControlUnit.Views.Preference.VisaSettings"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:models="clr-namespace:AntennaControlUnit.ViewModels.Preference"
+             mc:Ignorable="d"
+             d:DataContext="{d:DesignInstance models:VisaSettingsViewModel, IsDesignTimeCreatable=False}"
+             d:DesignHeight="120" d:DesignWidth="600">
+    <UserControl.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="/AntennaControlUnit;component/Styles/Preference/PreferenceSettingsResources.xaml" />
+            </ResourceDictionary.MergedDictionaries>
+        </ResourceDictionary>
+    </UserControl.Resources>
+    <!-- 入力エラーの文言が下に出るため、行の間を空ける -->
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="auto" SharedSizeGroup="PreferenceCaption" />
+            <ColumnDefinition />
+        </Grid.ColumnDefinitions>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="auto" />
+            <RowDefinition Height="auto" />
+        </Grid.RowDefinitions>
+        <TextBlock Grid.Row="0" Grid.Column="0" Text="VISAアドレス" />
+        <TextBox Grid.Row="0" Grid.Column="1" Text="{Binding VisaAddress, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+        <TextBlock Grid.Row="1" Grid.Column="0" Text="タイムアウト(ms)" />
+        <TextBox Grid.Row="1" Grid.Column="1" Text="{Binding ReadTimeoutMsStr, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+    </Grid>
+</UserControl>

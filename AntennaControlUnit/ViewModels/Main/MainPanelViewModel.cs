@@ -10,6 +10,8 @@ using System.Windows.Controls;
 using System.Windows.Data;
 using AntennaControlUnit.Models;
 using AntennaControlUnit.ViewModels.Main.Rev;
+using AntennaControlUnit.ViewModels.Preference;
+using AntennaControlUnit.Views.Preference;
 using AntennaControlUnit.Views.Main;
 using AntennaControlUnit.Views.Main.Rev;
 using CommunityToolkit.Mvvm.ComponentModel;
@@ -140,7 +142,11 @@ public partial class MainPanelViewModel : AbstractMainPanelViewModel
     /// <inheritdoc/>
     protected override void Leave()
     {
-
+        // 戻ってきたときは、パネルを作り直して最初のメニューから始める
+        SelectedMenu = null;
+        VnaPanel = null;
+        TestPanel = null;
+        CenterPanel = null;
     }
 
     /// <inheritdoc/>
@@ -152,7 +158,8 @@ public partial class MainPanelViewModel : AbstractMainPanelViewModel
     /// <inheritdoc/>
     protected override void ShowPreference()
     {
-
+        // メインウィンドウの中身を、環境設定に入れ替える
+        ContentService.Navigate<PreferencePanel, PreferencePanelViewModel>(nameof(MainWindowViewModel.MainContent));
     }
 
     /// <inheritdoc/>
