@@ -67,6 +67,12 @@ public partial class VnaControlPanelViewModel : AbstractValidatableViewModel
     public partial bool IsSettingExpanded { get; set; } = true;
 
     /// <summary>
+    /// VNAのRF出力がONか。画面を切り替えて、パネルを作り直しても保つ
+    /// </summary>
+    [ObservableProperty]
+    public partial bool IsRfOutputOn { get; set; } = false;
+
+    /// <summary>
     /// 入力した周波数[MHz]
     /// </summary>
     [ObservableProperty]

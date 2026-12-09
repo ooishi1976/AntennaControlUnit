@@ -88,7 +88,7 @@
                 <Button Grid.Row="0" Grid.Column="1" Content="設定" Command="{Binding SendSettingCommand}" />
 
                 <TextBlock Grid.Row="0" Grid.Column="2" Text="RF出力" />
-                <ToggleButton Grid.Row="0" Grid.Column="3" />
+                <ToggleButton Grid.Row="0" Grid.Column="3" IsChecked="{Binding IsRfOutputOn}" />
             </Grid>
         </GroupBox>
     </StackPanel>
