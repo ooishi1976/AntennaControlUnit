@@ -41,10 +41,16 @@
                 <TextBlock Grid.Row="0" Grid.Column="0" Text="周波数" />
                 <TextBox Style="{StaticResource SpacedTextBox}" Text="{Binding Frequency, UpdateSourceTrigger=PropertyChanged}" Grid.Row="0" Grid.Column="1" />
                 <TextBlock Grid.Row="0" Grid.Column="2" Text="MHz" />
+                <!-- VNAに設定して確認できたときだけ出す。入力を変えると消える -->
                 <materialDesign:PackIcon Grid.Row="0" Grid.Column="3" Kind="CheckCircleOutline">
                     <materialDesign:PackIcon.Style>
                         <Style TargetType="materialDesign:PackIcon" BasedOn="{StaticResource SmallIcon}">
                             <Setter Property="Foreground" Value="{StaticResource NormalBgColor}" />
+                            <Style.Triggers>
+                                <DataTrigger Binding="{Binding IsFrequencyApplied}" Value="False">
+                                    <Setter Property="Visibility" Value="Hidden" />
+                                </DataTrigger>
+                            </Style.Triggers>
                         </Style>
                     </materialDesign:PackIcon.Style>
                 </materialDesign:PackIcon>
@@ -56,6 +62,11 @@
                     <materialDesign:PackIcon.Style>
                         <Style TargetType="materialDesign:PackIcon" BasedOn="{StaticResource SmallIcon}">
                             <Setter Property="Foreground" Value="{StaticResource NormalBgColor}" />
+                            <Style.Triggers>
+                                <DataTrigger Binding="{Binding IsOutputPowerApplied}" Value="False">
+                                    <Setter Property="Visibility" Value="Hidden" />
+                                </DataTrigger>
+                            </Style.Triggers>
                         </Style>
                     </materialDesign:PackIcon.Style>
                 </materialDesign:PackIcon>
@@ -74,7 +85,7 @@
                 </Grid.RowDefinitions>
                 
                 <TextBlock Grid.Row="0" Grid.Column="0" Text="設定送信" />
-                <Button Grid.Row="0" Grid.Column="1" Content="設定" />
+                <Button Grid.Row="0" Grid.Column="1" Content="設定" Command="{Binding SendSettingCommand}" />
 
                 <TextBlock Grid.Row="0" Grid.Column="2" Text="RF出力" />
                 <ToggleButton Grid.Row="0" Grid.Column="3" />

@@ -1,5 +1,7 @@
 ﻿using AntennaControlUnit.Models;
 using CommunityToolkit.Mvvm.ComponentModel;
+using CommunityToolkit.Mvvm.Input;
+using System.ComponentModel;
 
 namespace AntennaControlUnit.ViewModels.Main;
 
@@ -14,6 +16,21 @@ public partial class VnaControlPanelViewModel : AbstractValidatableViewModel
     private const string EmptyText = "---";
 
     /// <summary>
+    /// 設定を送ってから、確認できるまでの待ち時間[ms]。モックのため、仮の時間
+    /// </summary>
+    private const int SendDelayMs = 500;
+
+    /// <summary>
+    /// 周波数[MHz]の初期値。動作周波数の範囲の真ん中。仮の値
+    /// </summary>
+    private const string DefaultFrequency = "30000";
+
+    /// <summary>
+    /// 出力電力[dBm]の初期値。仮の値
+    /// </summary>
+    private const string DefaultOutputPower = "0";
+
+    /// <summary>
     /// 周波数[MHz]の範囲。DUT諸元1-3の動作周波数 25～35 GHz(LSB 1 MHz)
     /// </summary>
     private static readonly Limits FrequencyLimits = new(25000, 35000);
@@ -22,6 +39,26 @@ public partial class VnaControlPanelViewModel : AbstractValidatableViewModel
     /// 出力電力[dBm]の範囲。仕様に無いため、仮の広い値にしてある。決まったらここだけ直す
     /// </summary>
     private static readonly Limits OutputPowerLimits = new(-999, 999);
+
+    /// <summary>
+    /// コンストラクタ
+    /// </summary>
+    public VnaControlPanelViewModel()
+    {
+        // 入力エラーがある間は、設定を送れないようにする
+        ErrorsChanged += OnErrorsChanged;
+
+        // 初期値を入れて、入力の検査と、数値への変換を通す
+        Frequency = DefaultFrequency;
+        OutputPower = DefaultOutputPower;
+    }
+
+    private void OnErrorsChanged(object? sender, DataErrorsChangedEventArgs e)
+    {
+        SendSettingCommand.NotifyCanExecuteChanged();
+    }
+
+    private bool CanSendSetting() => !HasErrors;
 
     /// <summary>
     /// VNA設定の枠を展開しているか。画面を切り替えて、パネルを作り直しても保つ
@@ -38,7 +75,9 @@ public partial class VnaControlPanelViewModel : AbstractValidatableViewModel
 
     partial void OnFrequencyChanged(string value)
     {
-        ValidateInteger(value, FrequencyLimits, nameof(Frequency));
+        var isValid = ValidateInteger(value, FrequencyLimits, nameof(Frequency));
+
+        FrequencyMhz = isValid ? int.Parse(value) : null;
     }
 
     /// <summary>
@@ -50,13 +89,70 @@ public partial class VnaControlPanelViewModel : AbstractValidatableViewModel
 
     partial void OnOutputPowerChanged(string value)
     {
-        ValidateNumeric(value, OutputPowerLimits, nameof(OutputPower));
+        var isValid = ValidateNumeric(value, OutputPowerLimits, nameof(OutputPower));
+
+        OutputPowerDbm = isValid ? decimal.Parse(value) : null;
     }
+
+    /// <summary>
+    /// 周波数[MHz]。入力が正しいときだけ値が入る
+    /// </summary>
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(IsFrequencyApplied))]
+    public partial int? FrequencyMhz { get; private set; }
+
+    /// <summary>
+    /// 出力電力[dBm]。入力が正しいときだけ値が入る
+    /// </summary>
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(IsOutputPowerApplied))]
+    public partial decimal? OutputPowerDbm { get; private set; }
+
+    /// <summary>
+    /// VNAに設定して、確認できた周波数[MHz]
+    /// </summary>
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(IsFrequencyApplied))]
+    public partial int? AppliedFrequencyMhz { get; private set; }
+
+    /// <summary>
+    /// VNAに設定して、確認できた出力電力[dBm]
+    /// </summary>
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(IsOutputPowerApplied))]
+    public partial decimal? AppliedOutputPowerDbm { get; private set; }
+
+    /// <summary>
+    /// 入力している周波数が、VNAに設定して確認できた値と同じか。入力を変えると、外れる
+    /// </summary>
+    public bool IsFrequencyApplied => FrequencyMhz is not null && FrequencyMhz == AppliedFrequencyMhz;
+
+    /// <summary>
+    /// 入力している出力電力が、VNAに設定して確認できた値と同じか。入力を変えると、外れる
+    /// </summary>
+    public bool IsOutputPowerApplied => OutputPowerDbm is not null && OutputPowerDbm == AppliedOutputPowerDbm;
 
     /// <summary>
     /// VNA設定の枠を畳んだときに見せる要約
     /// </summary>
     public string SettingSummary => $"{ToDisplay(Frequency)} MHz / {ToDisplay(OutputPower)} dBm";
+
+    /// <summary>
+    /// 入力した周波数と出力電力を、VNAに設定する。
+    /// モックのため、一定の時間のあと、設定できたものとして扱う
+    /// </summary>
+    [RelayCommand(CanExecute = nameof(CanSendSetting))]
+    private async Task SendSettingAsync()
+    {
+        var frequency = FrequencyMhz;
+        var outputPower = OutputPowerDbm;
+
+        await Task.Delay(SendDelayMs);
+
+        // 本実装では、設定を送ったあとに Query で値を読み戻し、一致したら確認できたものとする
+        AppliedFrequencyMhz = frequency ?? AppliedFrequencyMhz;
+        AppliedOutputPowerDbm = outputPower ?? AppliedOutputPowerDbm;
+    }
 
     private static string ToDisplay(string value)
     {
