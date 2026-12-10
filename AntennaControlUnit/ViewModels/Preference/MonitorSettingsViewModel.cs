@@ -1,7 +1,7 @@
 using AntennaControlUnit.Models;
 using CommunityToolkit.Mvvm.ComponentModel;
 
-namespace AntennaControlUnit.ViewModels;
+namespace AntennaControlUnit.ViewModels.Preference;
 
 /// <summary>
 /// 監視の設定

@@ -16,69 +16,79 @@
                 <ResourceDictionary Source="/AntennaControlUnit;component/Styles/Main/RfIcStatusPanelResources.xaml" />
             </ResourceDictionary.MergedDictionaries>
             <converter:EnabledValueConverter x:Key="EnabledValueConverter" />
+
+            <!-- 空中線の状態と、温度センサのセルで、見た目をそろえる -->
+            <Style x:Key="StatusCellStyle" TargetType="controls:SingleStatusIndicator">
+                <Setter Property="MinWidth" Value="68" />
+                <Setter Property="HeaderBackground" Value="{StaticResource HeaderBgColor}" />
+                <Setter Property="HeaderForeground" Value="{StaticResource HeaderFgColor}" />
+                <Setter Property="ErrorColor" Value="{StaticResource ErrorBgColor}" />
+                <Setter Property="FontWeight" Value="Bold" />
+                <Style.Triggers>
+                    <Trigger Property="Status" Value="{x:Static enums:DeviceStatus.NG}">
+                        <Setter Property="Foreground" Value="{StaticResource ErrorFgColor}" />
+                    </Trigger>
+                </Style.Triggers>
+            </Style>
         </ResourceDictionary>
     </UserControl.Resources>
-    <Grid>
-        <TextBlock VerticalAlignment="Center" Margin="6" Text="このモジュールに温度センサはありません">
-            <TextBlock.Style>
-                <Style TargetType="TextBlock">
-                    <Setter Property="Visibility" Value="Collapsed" />
-                    <Style.Triggers>
-                        <DataTrigger Binding="{Binding HasNoSensor}" Value="True">
-                            <Setter Property="Visibility" Value="Visible" />
-                        </DataTrigger>
-                    </Style.Triggers>
-                </Style>
-            </TextBlock.Style>
-        </TextBlock>
+    <DockPanel>
+        <!-- 空中線の状態。温度センサのセルの左に、下をそろえて置く -->
+        <controls:SingleStatusIndicator DockPanel.Dock="Left" VerticalAlignment="Bottom" Margin="1,1,8,1"
+                                        Style="{StaticResource StatusCellStyle}"
+                                        Header="空中線"
+                                        Status="{Binding AntennaStatus}"
+                                        Text="{Binding AntennaStatusText}" />
 
-        <!-- 選んでいるモジュールのセンサ。画面の幅が足りないときは次の段に折り返す。
-             3段以上になるときは、上段を高くせずにスクロールする。横スクロールを禁止すると折り返す -->
-        <ScrollViewer MaxHeight="90" VerticalAlignment="Bottom" Focusable="False"
-                      VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
-            <ItemsControl ItemsSource="{Binding RfIcStatusItems}">
-                <ItemsControl.ItemContainerStyle>
-                    <Style TargetType="ContentPresenter">
-                        <Setter Property="Margin" Value="1" />
+        <Grid>
+            <TextBlock VerticalAlignment="Center" Margin="6" Text="このモジュールに温度センサはありません">
+                <TextBlock.Style>
+                    <Style TargetType="TextBlock">
+                        <Setter Property="Visibility" Value="Collapsed" />
+                        <Style.Triggers>
+                            <DataTrigger Binding="{Binding HasNoSensor}" Value="True">
+                                <Setter Property="Visibility" Value="Visible" />
+                            </DataTrigger>
+                        </Style.Triggers>
                     </Style>
-                </ItemsControl.ItemContainerStyle>
-                <ItemsControl.ItemsPanel>
-                    <ItemsPanelTemplate>
-                        <WrapPanel />
-                    </ItemsPanelTemplate>
-                </ItemsControl.ItemsPanel>
-                <ItemsControl.ItemTemplate>
-                    <DataTemplate DataType="models:RfIcStatusViewModel">
-                        <controls:SingleStatusIndicator MinWidth="68"
-                                                        Header="{Binding Index, StringFormat={}センサ {0}}"
-                                                        HeaderBackground="{StaticResource HeaderBgColor}"
-                                                        HeaderForeground="{StaticResource HeaderFgColor}"
-                                                        ErrorColor="{StaticResource ErrorBgColor}"
-                                                        Status="{Binding Status}">
-                            <controls:SingleStatusIndicator.Style>
-                                <Style TargetType="controls:SingleStatusIndicator">
-                                    <Style.Triggers>
-                                        <DataTrigger Binding="{Binding Status}" Value="{x:Static enums:DeviceStatus.NG}">
-                                            <Setter Property="Foreground" Value="{StaticResource ErrorFgColor}" />
-                                        </DataTrigger>
-                                    </Style.Triggers>
-                                    <Setter Property="FontWeight" Value="Bold" />
-                                </Style>
-                            </controls:SingleStatusIndicator.Style>
-                            <controls:SingleStatusIndicator.Text>
-                                <TextBlock>
-                                    <TextBlock.Text>
-                                        <MultiBinding Converter="{StaticResource EnabledValueConverter}" ConverterParameter="{}{0:F1}℃">
-                                            <Binding Path="Temperature" />
-                                            <Binding Path="Enabled" />
-                                        </MultiBinding>
-                                    </TextBlock.Text>
-                                </TextBlock>
-                            </controls:SingleStatusIndicator.Text>
-                        </controls:SingleStatusIndicator>
-                    </DataTemplate>
-                </ItemsControl.ItemTemplate>
-            </ItemsControl>
-        </ScrollViewer>
-    </Grid>
+                </TextBlock.Style>
+            </TextBlock>
+
+            <!-- 選んでいるモジュールのセンサ。画面の幅が足りないときは次の段に折り返す。
+                 3段以上になるときは、上段を高くせずにスクロールする。横スクロールを禁止すると折り返す -->
+            <ScrollViewer MaxHeight="90" VerticalAlignment="Bottom" Focusable="False"
+                          VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+                <ItemsControl ItemsSource="{Binding RfIcStatusItems}">
+                    <ItemsControl.ItemContainerStyle>
+                        <Style TargetType="ContentPresenter">
+                            <Setter Property="Margin" Value="1" />
+                        </Style>
+                    </ItemsControl.ItemContainerStyle>
+                    <ItemsControl.ItemsPanel>
+                        <ItemsPanelTemplate>
+                            <WrapPanel />
+                        </ItemsPanelTemplate>
+                    </ItemsControl.ItemsPanel>
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate DataType="models:RfIcStatusViewModel">
+                            <controls:SingleStatusIndicator Style="{StaticResource StatusCellStyle}"
+                                                            Header="{Binding Index, StringFormat={}センサ {0}}"
+                                                            Status="{Binding Status}">
+                                <controls:SingleStatusIndicator.Text>
+                                    <TextBlock>
+                                        <TextBlock.Text>
+                                            <MultiBinding Converter="{StaticResource EnabledValueConverter}" ConverterParameter="{}{0:F1}℃">
+                                                <Binding Path="Temperature" />
+                                                <Binding Path="Enabled" />
+                                            </MultiBinding>
+                                        </TextBlock.Text>
+                                    </TextBlock>
+                                </controls:SingleStatusIndicator.Text>
+                            </controls:SingleStatusIndicator>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+            </ScrollViewer>
+        </Grid>
+    </DockPanel>
 </UserControl>

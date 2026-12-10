@@ -2,7 +2,7 @@ using System.IO.Ports;
 using AntennaControlUnit.Models;
 using CommunityToolkit.Mvvm.ComponentModel;
 
-namespace AntennaControlUnit.ViewModels;
+namespace AntennaControlUnit.ViewModels.Preference;
 
 /// <summary>
 /// シリアルで接続する機器(模擬ACU)の設定。

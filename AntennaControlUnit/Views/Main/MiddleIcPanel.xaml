@@ -101,7 +101,7 @@
                         <ColumnDefinition Width="auto" SharedSizeGroup="Unit" />
                     </Grid.ColumnDefinitions>
                     <TextBlock Grid.Column="0" Text="ファイル" />
-                    <TextBox Style="{StaticResource SpacedTextBox}" Grid.Column="1" />
+                    <TextBox Style="{StaticResource PathTextBox}" Grid.Column="1" />
                     <Button Grid.Column="2" Style="{StaticResource ImageButton}">
                         <materialDesign:PackIcon Kind="DotsHorizontal" />
                     </Button>

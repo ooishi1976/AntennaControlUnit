@@ -51,15 +51,22 @@
                 <ColumnDefinition Width="420" MinWidth="360" />
             </Grid.ColumnDefinitions>
             <materialDesign:Card Style="{StaticResource GroupCardStyle}">
-                <ContentControl Content="{Binding CenterPanel}" />
+                <ContentControl Content="{Binding CenterPanel}" Focusable="False" />
             </materialDesign:Card>
             <GridSplitter Grid.Column="1" 
                           HorizontalAlignment="Stretch" 
                           Style="{StaticResource HoverSplitterStyle}" />
             <ScrollViewer Grid.Column="2" VerticalScrollBarVisibility="Auto" Focusable="False">
                 <StackPanel Grid.IsSharedSizeScope="True">
-                    <ContentControl Content="{Binding VnaPanel}" IsEnabled="{Binding AppStatus.IsIdle}" />
-                    <ContentControl Content="{Binding TestPanel}" />
+                    <!-- 項目名の列(Caption1)の最小の幅をそろえる。高さの無い見えないGridで、
+                         どの画面でも同じ幅になる(ラベルがこれより長いときは、長いほうに広がる) -->
+                    <Grid Height="0">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="auto" MinWidth="105" SharedSizeGroup="Caption1" />
+                        </Grid.ColumnDefinitions>
+                    </Grid>
+                    <ContentControl Content="{Binding VnaPanel}" IsEnabled="{Binding AppStatus.IsIdle}" Focusable="False" />
+                    <ContentControl Content="{Binding TestPanel}" Focusable="False" />
                 </StackPanel>
             </ScrollViewer>
         </Grid>

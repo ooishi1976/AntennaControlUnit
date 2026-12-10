@@ -44,6 +44,17 @@ public partial class RfIcStatusPanelViewModel : ObservableObject
     public bool HasNoSensor => RfIcStatusItems.Length == 0;
 
     /// <summary>
+    /// 空中線の状態(要求機能 6-2)。NGが異常、それ以外は正常。
+    /// 何を監視するかが決まっていないため、モックは正常に固定する
+    /// </summary>
+    public DeviceStatus AntennaStatus { get; } = DeviceStatus.Off;
+
+    /// <summary>
+    /// 空中線の状態の表示
+    /// </summary>
+    public string AntennaStatusText => AntennaStatus == DeviceStatus.NG ? "異常" : "正常";
+
+    /// <summary>
     /// コンストラクタ
     /// </summary>
     public RfIcStatusPanelViewModel(ModuleSelectionPanelViewModel selection, MonitorSettingsViewModel monitorSettings)

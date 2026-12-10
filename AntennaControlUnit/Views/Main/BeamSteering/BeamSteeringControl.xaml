@@ -6,7 +6,7 @@
              xmlns:materialDesign="http://materialdesigninxaml.net/winfx/xaml/themes"
              xmlns:models="clr-namespace:AntennaControlUnit.ViewModels.Main"
              mc:Ignorable="d"
-             d:DataContext="{d:DesignInstance models:BeamSteeringControlViewModel, IsDesignTimeCreatable=False}"
+             d:DataContext="{d:DesignInstance models:BeamSteeringTestViewModelBase, IsDesignTimeCreatable=False}"
              d:DesignHeight="500" d:DesignWidth="500">
     <UserControl.Resources>
         <ResourceDictionary>
@@ -37,13 +37,13 @@
             </Grid.RowDefinitions>
 
             <TextBlock Grid.Row="0" Grid.Column="0" Text="REV補正データ" />
-            <TextBox Style="{StaticResource SpacedTextBox}" Grid.Row="0" Grid.Column="1" />
+            <TextBox Style="{StaticResource PathTextBox}" Grid.Row="0" Grid.Column="1" />
             <Button Grid.Row="0" Grid.Column="2" Style="{StaticResource ImageButton}">
                 <materialDesign:PackIcon Kind="DotsHorizontal" />
             </Button>
 
             <TextBlock Grid.Row="1" Grid.Column="0" Text="軸比補正データ" />
-            <TextBox Style="{StaticResource SpacedTextBox}" Grid.Row="1" Grid.Column="1" />
+            <TextBox Style="{StaticResource PathTextBox}" Grid.Row="1" Grid.Column="1" />
             <Button Grid.Row="1" Grid.Column="2" Style="{StaticResource ImageButton}">
                 <materialDesign:PackIcon Kind="DotsHorizontal" />
             </Button>
@@ -51,14 +51,14 @@
             <!-- 軸比補正用Portの指定(Ka帯のみ)。軸比補正機能がONのときだけ使う。
                  軸比補正データと同じファイルか、.iniで足りるかは顧客に確認中 -->
             <TextBlock Grid.Row="2" Grid.Column="0" Text="軸比補正用Port" />
-            <TextBox Style="{StaticResource SpacedTextBox}" Grid.Row="2" Grid.Column="1" />
+            <TextBox Style="{StaticResource PathTextBox}" Grid.Row="2" Grid.Column="1" />
             <Button Grid.Row="2" Grid.Column="2" Style="{StaticResource ImageButton}">
                 <materialDesign:PackIcon Kind="DotsHorizontal" />
             </Button>
 
             <!-- 特定PortのON/OFF制御(要求機能 4-3) -->
             <TextBlock Grid.Row="3" Grid.Column="0" Text="Port ON/OFF" />
-            <TextBox Style="{StaticResource SpacedTextBox}" Grid.Row="3" Grid.Column="1" />
+            <TextBox Style="{StaticResource PathTextBox}" Grid.Row="3" Grid.Column="1" />
             <Button Grid.Row="3" Grid.Column="2" Style="{StaticResource ImageButton}">
                 <materialDesign:PackIcon Kind="DotsHorizontal" />
             </Button>
@@ -95,17 +95,11 @@
             </ListBox>
 
         </Grid>
-        <Grid>
-            <Grid.ColumnDefinitions>
-                <ColumnDefinition Width="auto" SharedSizeGroup="Caption1" />
-                <ColumnDefinition />
-                <ColumnDefinition Width="auto" SharedSizeGroup="Unit" />
-            </Grid.ColumnDefinitions>
-            <StackPanel Grid.Column="1" Grid.ColumnSpan="2" Orientation="Horizontal">
-                <Button Content="実行" Command="{Binding StartBeamSteeringCommand}" />
-                <Button Content="中断" Command="{Binding CancelBeamSteeringCommand}" />
-            </StackPanel>
-        </Grid>
+        <!-- 実行と中断は、REV試験のボタンと同じ、左端の位置に置く -->
+        <StackPanel Orientation="Horizontal">
+            <Button Content="実行" Command="{Binding StartBeamSteeringCommand}" />
+            <Button Content="中断" Command="{Binding StartBeamSteeringCancelCommand}" />
+        </StackPanel>
         </StackPanel>
     </GroupBox>
 </UserControl>

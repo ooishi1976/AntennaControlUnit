@@ -23,29 +23,29 @@
                              IsEnabled="{Binding DataContext.CanEditInput, RelativeSource={RelativeSource AncestorType=UserControl}}" />
         <views:BeamSteeringControl />
         <GroupBox Header="軸比補正演算">
-            <Grid>
-                <Grid.ColumnDefinitions>
-                    <ColumnDefinition Width="auto" SharedSizeGroup="Caption1" />
-                    <ColumnDefinition />
-                    <ColumnDefinition Width="auto" SharedSizeGroup="Unit" />
-                </Grid.ColumnDefinitions>
-                <Grid.RowDefinitions>
-                    <RowDefinition Height="Auto" />
-                    <RowDefinition Height="Auto" />
-                    <RowDefinition Height="Auto" />
-                </Grid.RowDefinitions>
+            <StackPanel>
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="auto" SharedSizeGroup="Caption1" />
+                        <ColumnDefinition />
+                        <ColumnDefinition Width="auto" SharedSizeGroup="Unit" />
+                    </Grid.ColumnDefinitions>
 
-                <StackPanel Grid.Row="0" Grid.Column="0" VerticalAlignment="Center">
-                    <TextBlock Text="放射パターン" />
-                    <TextBlock Text="測定データ" />
+                    <StackPanel Grid.Column="0" VerticalAlignment="Center">
+                        <TextBlock Text="放射パターン" />
+                        <TextBlock Text="測定データ" />
+                    </StackPanel>
+                    <TextBox Style="{StaticResource PathTextBox}" Grid.Column="1" IsEnabled="{Binding CanEditInput}" />
+                    <Button Grid.Column="2" Style="{StaticResource ImageButton}" IsEnabled="{Binding CanEditInput}">
+                        <materialDesign:PackIcon Kind="DotsHorizontal" />
+                    </Button>
+                </Grid>
+                <!-- 実行と中断は、ほかのボタンと同じ、左端の位置に置く。中断は、軸比補正演算だけを止める -->
+                <StackPanel Orientation="Horizontal">
+                    <Button Content="実行" Command="{Binding CalculateCommand}" />
+                    <Button Content="中断" Command="{Binding CalculateCancelCommand}" />
                 </StackPanel>
-                <TextBox Style="{StaticResource SpacedTextBox}" Grid.Row="0" Grid.Column="1" IsEnabled="{Binding CanEditInput}" />
-                <Button Grid.Row="0" Grid.Column="2" Style="{StaticResource ImageButton}" IsEnabled="{Binding CanEditInput}">
-                    <materialDesign:PackIcon Kind="DotsHorizontal" />
-                </Button>
-                <Button Grid.Row="1" Grid.Column="1" Grid.ColumnSpan="2" HorizontalAlignment="Left"
-                        Content="軸比補正演算" Command="{Binding CalculateCommand}" />
-            </Grid>
+            </StackPanel>
         </GroupBox>
     </StackPanel>
 </UserControl>

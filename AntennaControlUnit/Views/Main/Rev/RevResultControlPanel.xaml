@@ -32,7 +32,7 @@
                     </Grid.ColumnDefinitions>
 
                     <TextBlock Grid.Column="0" Text="フォルダ" />
-                    <TextBox Style="{StaticResource SpacedTextBox}" Grid.Column="1" />
+                    <TextBox Style="{StaticResource PathTextBox}" Grid.Column="1" />
                     <Button Grid.Column="2" Style="{StaticResource ImageButton}">
                         <materialDesign:PackIcon Kind="FolderOpenOutline" />
                     </Button>
@@ -54,7 +54,7 @@
                 </DataGrid>
             </StackPanel>
         </GroupBox>
-        <GroupBox Header="DUTへ書込">
+        <GroupBox Header="DUT書込">
             <StackPanel>
                 <Grid Visibility="Collapsed">
                     <Grid.ColumnDefinitions>

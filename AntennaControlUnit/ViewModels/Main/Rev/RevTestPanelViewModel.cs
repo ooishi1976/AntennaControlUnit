@@ -2,6 +2,7 @@
 using AntennaControlUnit.Models;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
+using Microsoft.Win32;
 
 namespace AntennaControlUnit.ViewModels.Main.Rev;
 
@@ -140,6 +141,25 @@ public partial class RevTestPanelViewModel : RevViewViewModelBase
     /// </summary>
     /// <returns></returns>
     private bool CanCancelRev() => IsRunning;
+
+    /// <summary>
+    /// 初期位相のファイル(要求機能 2-1)
+    /// </summary>
+    [ObservableProperty]
+    public partial string InitialPhaseFile { get; set; } = string.Empty;
+
+    /// <summary>
+    /// 初期位相のファイルを、ファイル選択ダイアログで指定する
+    /// </summary>
+    [RelayCommand]
+    private void SelectInitialPhaseFile()
+    {
+        var dialog = new OpenFileDialog() { Filter = "初期位相ファイル (*.csv)|*.csv|すべてのファイル (*.*)|*.*" };
+        if (dialog.ShowDialog() == true)
+        {
+            InitialPhaseFile = dialog.FileName;
+        }
+    }
 
     /// <summary>
     /// REV試験を実行する。モックのため、仮の値を作りながらportを順に進める。

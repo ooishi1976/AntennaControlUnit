@@ -27,13 +27,13 @@
         </Grid.RowDefinitions>
         
         <TextBlock Grid.Row="0" Grid.Column="0" Text="パラメータ(.ini)" />
-        <TextBox Grid.Row="0" Grid.Column="1" Text="{Binding ParameterFile, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+        <TextBox Style="{StaticResource PathTextBox}" Grid.Row="0" Grid.Column="1" Text="{Binding ParameterFile, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
         <Button Grid.Row="0" Grid.Column="2" Style="{StaticResource ImageButton}" Command="{Binding SelectParameterFileCommand}">
             <materialDesign:PackIcon Kind="DotsHorizontal" />
         </Button>
 
         <TextBlock Grid.Row="1" Grid.Column="0" Text="データ保存先" />
-        <TextBox Grid.Row="1" Grid.Column="1" Text="{Binding DataFolder, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+        <TextBox Style="{StaticResource PathTextBox}" Grid.Row="1" Grid.Column="1" Text="{Binding DataFolder, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
         <Button Grid.Row="1" Grid.Column="2" Style="{StaticResource ImageButton}" Command="{Binding SelectDataFolderCommand}">
             <materialDesign:PackIcon Kind="FolderOpenOutline" />
         </Button>

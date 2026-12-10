@@ -72,6 +72,12 @@
         <Setter Property="Margin" Value="0, 4" />
     </Style>
 
+    <!-- ファイルやフォルダのパスを入れる入力欄(参照ボタンのある欄)。
+         入力していないときはパスの末尾を見せる -->
+    <Style x:Key="PathTextBox" TargetType="TextBox" BasedOn="{StaticResource SpacedTextBox}">
+        <Setter Property="controls:PathTextBoxAssist.ShowPathEnd" Value="True" />
+    </Style>
+
     <Style TargetType="ToggleButton" BasedOn="{StaticResource SmToggleButton}">
         <Setter Property="Margin" Value="3" />
     </Style>

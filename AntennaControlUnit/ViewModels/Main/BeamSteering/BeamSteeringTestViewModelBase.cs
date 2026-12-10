@@ -58,13 +58,7 @@ public abstract partial class BeamSteeringTestViewModelBase : ObservableObject
     protected virtual void NotifyCommandStates()
     {
         StartBeamSteeringCommand.NotifyCanExecuteChanged();
-        CancelBeamSteeringCommand.NotifyCanExecuteChanged();
     }
-
-    /// <summary>
-    /// 実行中の処理を止める合図
-    /// </summary>
-    private CancellationTokenSource? cancellation;
 
     /// <summary>
     /// 処理を始められるか
@@ -73,23 +67,17 @@ public abstract partial class BeamSteeringTestViewModelBase : ObservableObject
     protected bool CanStart() => !IsRunning;
 
     /// <summary>
-    /// 処理を中断できるか
-    /// </summary>
-    private bool CanCancel() => IsRunning;
-
-    /// <summary>
     /// 処理を実行する。モックのため、実行中の表示を一定の時間だけ出す。中断すると、そこで終わる
     /// </summary>
     /// <param name="name">処理の名前</param>
-    protected async Task RunAsync(string name)
+    /// <param name="token">中断の合図</param>
+    protected async Task RunAsync(string name, CancellationToken token)
     {
-        var tokenSource = new CancellationTokenSource();
         try
         {
-            cancellation = tokenSource;
             RunningText = $"{name} 実行中";
             IsRunning = true;
-            await Task.Delay(5000, tokenSource.Token);
+            await Task.Delay(5000, token);
         }
         catch (OperationCanceledException)
         {
@@ -97,24 +85,13 @@ public abstract partial class BeamSteeringTestViewModelBase : ObservableObject
         }
         finally
         {
-            tokenSource.Dispose();
-            cancellation = null;
             IsRunning = false;
         }
     }
 
     /// <summary>
-    /// ビーム走査を開始する
+    /// ビーム走査を開始する。中断の命令(StartBeamSteeringCancelCommand)は、この処理だけを止める
     /// </summary>
-    [RelayCommand(CanExecute = nameof(CanStart))]
-    private Task StartBeamSteeringAsync() => RunAsync("ビーム走査");
-
-    /// <summary>
-    /// 実行中の処理を中断する
-    /// </summary>
-    [RelayCommand(CanExecute = nameof(CanCancel))]
-    private void CancelBeamSteering()
-    {
-        cancellation?.Cancel();
-    }
+    [RelayCommand(CanExecute = nameof(CanStart), IncludeCancelCommand = true)]
+    private Task StartBeamSteeringAsync(CancellationToken token) => RunAsync("ビーム走査", token);
 }

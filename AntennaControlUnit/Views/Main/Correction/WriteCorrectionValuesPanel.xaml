@@ -7,7 +7,7 @@
              xmlns:views="clr-namespace:AntennaControlUnit.Views.Main"
              xmlns:models="clr-namespace:AntennaControlUnit.ViewModels.Main"
              mc:Ignorable="d"
-             d:DataContext="{d:DesignInstance models:WriteCorrectionValuesPanelViewModel, IsDesignTimeCreatable=True}"
+             d:DataContext="{d:DesignInstance models:WriteCorrectionValuesPanelViewModel, IsDesignTimeCreatable=False}"
              d:DesignHeight="800" d:DesignWidth="400">
     <UserControl.Resources>
         <ResourceDictionary>
@@ -39,7 +39,7 @@
                     </Grid.RowDefinitions>
 
                     <TextBlock Grid.Row="0" Grid.Column="0" Text="フォルダ" />
-                    <TextBox Style="{StaticResource SpacedTextBox}" Grid.Row="0" Grid.Column="1" />
+                    <TextBox Style="{StaticResource PathTextBox}" Grid.Row="0" Grid.Column="1" />
                     <Button Grid.Row="0" Grid.Column="2" Style="{StaticResource ImageButton}">
                         <materialDesign:PackIcon Kind="FolderOpenOutline"/>
                     </Button>

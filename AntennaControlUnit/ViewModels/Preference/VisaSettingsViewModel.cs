@@ -1,7 +1,7 @@
 using AntennaControlUnit.Models;
 using CommunityToolkit.Mvvm.ComponentModel;
 
-namespace AntennaControlUnit.ViewModels;
+namespace AntennaControlUnit.ViewModels.Preference;
 
 /// <summary>
 /// VISAで接続する機器(VNA)の設定

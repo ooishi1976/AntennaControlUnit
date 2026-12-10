@@ -23,8 +23,8 @@ public partial class AxialRatioCorrectionTestPanelViewModel : BeamSteeringTestVi
     }
 
     /// <summary>
-    /// 軸比補正演算を実行する
+    /// 軸比補正演算を実行する。中断の命令(CalculateCancelCommand)は、この処理だけを止める
     /// </summary>
-    [RelayCommand(CanExecute = nameof(CanStart))]
-    private Task CalculateAsync() => RunAsync("軸比補正演算");
+    [RelayCommand(CanExecute = nameof(CanStart), IncludeCancelCommand = true)]
+    private Task CalculateAsync(CancellationToken token) => RunAsync("軸比補正演算", token);
 }

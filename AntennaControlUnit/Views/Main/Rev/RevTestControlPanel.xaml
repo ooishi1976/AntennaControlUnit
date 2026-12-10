@@ -27,8 +27,9 @@
                     <ColumnDefinition Width="auto" SharedSizeGroup="RefButton" />
                 </Grid.ColumnDefinitions>
                 <TextBlock Grid.Row="0" Grid.Column="0" Text="ファイル  " />
-                <TextBox Style="{StaticResource SpacedTextBox}" Grid.Row="0" Grid.Column="1" />
-                <Button Grid.Row="0" Grid.Column="2" Style="{StaticResource ImageButton}">
+                <TextBox Style="{StaticResource PathTextBox}" Grid.Row="0" Grid.Column="1" Text="{Binding InitialPhaseFile}" />
+                <Button Grid.Row="0" Grid.Column="2" Style="{StaticResource ImageButton}"
+                        Command="{Binding SelectInitialPhaseFileCommand}">
                     <Button.Content>
                         <materialDesign:PackIcon Kind="DotsHorizontal" />
                     </Button.Content>
@@ -90,7 +91,7 @@
                     </Grid.RowDefinitions>
 
                     <TextBlock Grid.Row="0" Grid.Column="0" Grid.RowSpan="2" Text="Port範囲" />
-                    <TextBox Style="{StaticResource SpacedTextBox}" Grid.Row="0" Grid.Column="1" />
+                    <TextBox Style="{StaticResource PathTextBox}" Grid.Row="0" Grid.Column="1" />
                     <Button Grid.Row="0" Grid.Column="2" Style="{StaticResource ImageButton}">
                         <materialDesign:PackIcon Kind="DotsHorizontal" />
                     </Button>
