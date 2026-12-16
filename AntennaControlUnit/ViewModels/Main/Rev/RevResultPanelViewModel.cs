@@ -86,7 +86,7 @@ public partial class RevResultPanelViewModel : RevViewViewModelBase
     private CancellationTokenSource? cancellation;
 
     /// <summary>
-    /// アプリ全体の状態。実行中を知らせる
+    /// アプリ全体の状態。実行中を知らせる。ダイアログのタイトルにも使う
     /// </summary>
     private readonly AppStatusModel appStatus;
 
@@ -227,9 +227,9 @@ public partial class RevResultPanelViewModel : RevViewViewModelBase
         var isConfirmed = true;
         if (file.MeasuredPortCount < file.PortCount)
         {
-            var message = $"このファイルは {file.PortCountText} port 分のREV位相補正データです。\n書き込みを行いますか？";
+            var message = $"このファイルは {file.PortCountText} port 分のREV位相補正データです。\nDUTへの書き込みを行いますか？";
             var result = contentService.ShowMessage(
-                message, "DUTへ書込", MessageDialogTypes.YesNo, MessageStatusTypes.Warning);
+                message, appStatus.WindowTitle, MessageDialogTypes.YesNo, MessageStatusTypes.Warning);
             isConfirmed = (result == DialogResults.Yes);
         }
         return isConfirmed;

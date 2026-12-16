@@ -43,4 +43,38 @@ public partial class ModuleSelectionPanelViewModel : ObservableObject
     /// </summary>
     [ObservableProperty]
     public partial ModuleGroups SelectedGroup { get; set; } = ModuleGroups.Group1;
+
+    /// <summary>
+    /// RF-ICの電源がONか
+    /// </summary>
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(CanOperateRfIcPower))]
+    public partial bool IsRfIcPowerOn { get; set; } = false;
+
+    partial void OnIsRfIcPowerOnChanging(bool value)
+    {
+        // 電源を切るときは、先にRF出力を切る
+        if (!value)
+        {
+            IsRfIcRfOutputOn = false;
+        }
+    }
+
+    /// <summary>
+    /// RF-ICのRF出力がONか。電源がONの間だけ、ONにできる
+    /// </summary>
+    [ObservableProperty]
+    public partial bool IsRfIcRfOutputOn { get; set; } = false;
+
+    /// <summary>
+    /// 選んでいるモジュールが温度異常か。温度を監視する側が知らせる
+    /// </summary>
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(CanOperateRfIcPower))]
+    public partial bool HasTemperatureError { get; set; } = false;
+
+    /// <summary>
+    /// RF-ICの電源を操作できるか。温度異常の間は、ONにできない。OFFにする操作は、いつでもできる
+    /// </summary>
+    public bool CanOperateRfIcPower => IsRfIcPowerOn || !HasTemperatureError;
 }

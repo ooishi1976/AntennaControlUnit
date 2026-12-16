@@ -19,17 +19,25 @@ public partial class MainWindowViewModel : AbstractMainWindowViewModel
     public AppStatusModel AppStatus { get; private set; }
 
     /// <summary>
+    /// 画面の上部に出す警告
+    /// </summary>
+    public WarningPanelViewModel WarningPanel { get; }
+
+    /// <summary>
     /// コンストラクタ
     /// </summary>
     /// <param name="appStatusModel"></param>
+    /// <param name="warningPanel"></param>
     /// <param name="contentService"></param>
     /// <param name="loggerFactory"></param>
     public MainWindowViewModel(
         AppStatusModel appStatusModel,
+        WarningPanelViewModel warningPanel,
         IContentService contentService,
         ILoggerFactory loggerFactory) : base(contentService, loggerFactory)
     {
         AppStatus = appStatusModel;
+        WarningPanel = warningPanel;
     }
 
     protected override void Closing(CancelEventArgs e)

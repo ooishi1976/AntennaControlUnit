@@ -46,7 +46,7 @@ public partial class RfIcStatusViewModel : ObservableObject
             var result = DeviceStatus.None;
             if (Enabled) 
             {
-                if (Threshold < Temperature) 
+                if (Threshold <= Temperature) 
                 {
                     result = DeviceStatus.NG;
                 }

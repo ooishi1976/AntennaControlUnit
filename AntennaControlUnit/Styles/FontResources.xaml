@@ -11,6 +11,8 @@
     <system:Double x:Key="CaptionFontSize">14</system:Double>
     <system:Double x:Key="NoticeFontSize">14</system:Double>
     <system:Double x:Key="BodyFontSize">14</system:Double>
+    <!-- 画面の上部に出す警告の文字 -->
+    <system:Double x:Key="WarningFontSize">16</system:Double>
     <system:Double x:Key="OptionMenuFontSize">16</system:Double>
     <!-- オプションメニューのアイコンの縦横。文字の大きさに合わせて決める -->
     <system:Double x:Key="OptionMenuIconSize">24</system:Double>

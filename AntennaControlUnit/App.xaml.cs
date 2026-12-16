@@ -59,6 +59,7 @@ public partial class App : AppBase
 
         // VM
         services.AddSingleton<AppStatusModel>();
+        services.AddSingleton<WarningPanelViewModel>();
         services.AddSingleton<MainWindowViewModel>();
         services.AddSingleton<MainPanelViewModel>();
         services.AddSingleton<ModuleSelectionPanelViewModel>();

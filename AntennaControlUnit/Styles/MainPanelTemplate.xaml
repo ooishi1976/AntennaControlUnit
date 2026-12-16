@@ -87,6 +87,11 @@
                                         </Style>
                                     </materialDesign:PopupBox.Style>
                                     <ItemsControl ItemsSource="{Binding OptionMenuViewSource.View}">
+                                        <ItemsControl.GroupStyle>
+                                            <!-- AlternationCountはグループ数より大きくし、先頭グループだけを0番にする -->
+                                            <GroupStyle AlternationCount="100"
+                                                        ContainerStyle="{StaticResource MenuGroupItemStyle}" />
+                                        </ItemsControl.GroupStyle>
                                         <ItemsControl.ItemTemplate>
                                             <DataTemplate DataType="dataModel:OptionMenuItem">
                                                 <Button Style="{StaticResource OptionMenuButtonStyle}"
@@ -112,10 +117,8 @@
                                 </materialDesign:PopupBox>
                             </Grid>
                         </materialDesign:Card>
-                        <materialDesign:DrawerHost OpenMode="Standard" IsTabStop="False">
-                            <!-- 個別のパネル -->
-                            <ContentPresenter />
-                        </materialDesign:DrawerHost>
+                        <!-- 個別のパネル -->
+                        <ContentPresenter />
                     </DockPanel>
                 </ControlTemplate>
             </Setter.Value>

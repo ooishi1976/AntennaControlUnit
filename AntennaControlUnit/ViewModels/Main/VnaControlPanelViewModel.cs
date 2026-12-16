@@ -1,6 +1,8 @@
 ﻿using AntennaControlUnit.Models;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
+using MwCommonTools.Controls.Enums;
+using MwCommonTools.Services;
 using System.ComponentModel;
 
 namespace AntennaControlUnit.ViewModels.Main;
@@ -41,10 +43,23 @@ public partial class VnaControlPanelViewModel : AbstractValidatableViewModel
     private static readonly Limits OutputPowerLimits = new(-999, 999);
 
     /// <summary>
+    /// コンテンツサービス。ダイアログを出すときに使う
+    /// </summary>
+    private readonly IContentService contentService;
+
+    /// <summary>
+    /// アプリ全体の状態。ダイアログのタイトルに使う
+    /// </summary>
+    private readonly AppStatusModel appStatus;
+
+    /// <summary>
     /// コンストラクタ
     /// </summary>
-    public VnaControlPanelViewModel()
+    public VnaControlPanelViewModel(IContentService contentService, AppStatusModel appStatus)
     {
+        this.contentService = contentService;
+        this.appStatus = appStatus;
+
         // 入力エラーがある間は、設定を送れないようにする
         ErrorsChanged += OnErrorsChanged;
 
@@ -71,6 +86,11 @@ public partial class VnaControlPanelViewModel : AbstractValidatableViewModel
     /// </summary>
     [ObservableProperty]
     public partial bool IsRfOutputOn { get; set; } = false;
+
+    /// <summary>
+    /// 設定を失敗させるか。エラーの見え方を確かめるための、モック用の仮の印
+    /// </summary>
+    public bool IsSettingFailureSample { get; set; } = false;
 
     /// <summary>
     /// 入力した周波数[MHz]
@@ -145,7 +165,8 @@ public partial class VnaControlPanelViewModel : AbstractValidatableViewModel
 
     /// <summary>
     /// 入力した周波数と出力電力を、VNAに設定する。
-    /// モックのため、一定の時間のあと、設定できたものとして扱う
+    /// モックのため、一定の時間のあと、設定できたものとして扱う。
+    /// 失敗は、ユーザの操作の結果のため、上部の警告ではなくダイアログで知らせる
     /// </summary>
     [RelayCommand(CanExecute = nameof(CanSendSetting))]
     private async Task SendSettingAsync()
@@ -155,9 +176,23 @@ public partial class VnaControlPanelViewModel : AbstractValidatableViewModel
 
         await Task.Delay(SendDelayMs);
 
-        // 本実装では、設定を送ったあとに Query で値を読み戻し、一致したら確認できたものとする
-        AppliedFrequencyMhz = frequency ?? AppliedFrequencyMhz;
-        AppliedOutputPowerDbm = outputPower ?? AppliedOutputPowerDbm;
+        if (IsSettingFailureSample)
+        {
+            // VNAの今の値が分からないため、設定済みのチェックマークを消す
+            AppliedFrequencyMhz = null;
+            AppliedOutputPowerDbm = null;
+            contentService.ShowMessage(
+                "VNAに設定できませんでした。",
+                title: appStatus.WindowTitle,
+                type: MessageDialogTypes.OK,
+                status: MessageStatusTypes.Error);
+        }
+        else
+        {
+            // 本実装では、設定を送ったあとに Query で値を読み戻し、一致したら確認できたものとする
+            AppliedFrequencyMhz = frequency ?? AppliedFrequencyMhz;
+            AppliedOutputPowerDbm = outputPower ?? AppliedOutputPowerDbm;
+        }
     }
 
     private static string ToDisplay(string value)

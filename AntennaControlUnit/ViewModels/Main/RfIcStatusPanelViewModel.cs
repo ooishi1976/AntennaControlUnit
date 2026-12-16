@@ -19,6 +19,11 @@ public partial class RfIcStatusPanelViewModel : ObservableObject
     /// </summary>
     private const int RFIC_STATUS_ITEM_NUM = 9;
 
+    /// <summary>
+    /// モックの仮の温度異常で、最後のセンサに入れる温度[℃]
+    /// </summary>
+    private const decimal SampleHotTemperature = 45.0M;
+
     private readonly ModuleSelectionPanelViewModel selection;
 
     /// <summary>
@@ -44,15 +49,50 @@ public partial class RfIcStatusPanelViewModel : ObservableObject
     public bool HasNoSensor => RfIcStatusItems.Length == 0;
 
     /// <summary>
-    /// 空中線の状態(要求機能 6-2)。NGが異常、それ以外は正常。
-    /// 何を監視するかが決まっていないため、モックは正常に固定する
+    /// 状態を取得できているか。通信異常の間はfalseにして、古い温度を出さない
     /// </summary>
-    public DeviceStatus AntennaStatus { get; } = DeviceStatus.Off;
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(AntennaStatus))]
+    [NotifyPropertyChangedFor(nameof(AntennaStatusText))]
+    public partial bool IsMonitoring { get; set; } = true;
+
+    partial void OnIsMonitoringChanged(bool value)
+    {
+        foreach (var sensor in sensorsByModule.Values.SelectMany(x => x))
+        {
+            sensor.Enabled = value;
+        }
+        UpdateTemperatureError();
+    }
+
+    /// <summary>
+    /// 温度異常の見本を出すか。見え方を確かめるための、モック用の仮の印
+    /// </summary>
+    [ObservableProperty]
+    public partial bool IsTemperatureErrorSample { get; set; } = false;
+
+    partial void OnIsTemperatureErrorSampleChanged(bool value)
+    {
+        // 見本の温度を作り直す
+        sensorsByModule.Clear();
+        ShowSelectedModule();
+    }
+
+    /// <summary>
+    /// 空中線の状態(要求機能 6-2)。NGが異常、Noneは取得できず不明、それ以外は正常。
+    /// 何を監視するかが決まっていないため、モックは、取得できている間は正常に固定する
+    /// </summary>
+    public DeviceStatus AntennaStatus => IsMonitoring ? DeviceStatus.Off : DeviceStatus.None;
 
     /// <summary>
     /// 空中線の状態の表示
     /// </summary>
-    public string AntennaStatusText => AntennaStatus == DeviceStatus.NG ? "異常" : "正常";
+    public string AntennaStatusText => AntennaStatus switch
+    {
+        DeviceStatus.NG => "異常",
+        DeviceStatus.None => "-",
+        _ => "正常"
+    };
 
     /// <summary>
     /// コンストラクタ
@@ -74,6 +114,7 @@ public partial class RfIcStatusPanelViewModel : ObservableObject
             {
                 sensor.Threshold = monitorSettings.Threshold;
             }
+            UpdateTemperatureError();
         }
     }
 
@@ -83,11 +124,23 @@ public partial class RfIcStatusPanelViewModel : ObservableObject
         {
             RfIcStatusItems[s.Index - 1].Update(s);
         }
+        UpdateTemperatureError();
+    }
+
+    /// <summary>
+    /// 選んでいるモジュールが温度異常かを、電源を操作する側に知らせる
+    /// </summary>
+    private void UpdateTemperatureError()
+    {
+        selection.HasTemperatureError = RfIcStatusItems.Any(x => x.Status == DeviceStatus.NG);
     }
 
     private void OnSelectionChanged(object? sender, PropertyChangedEventArgs e)
     {
-        ShowSelectedModule();
+        if (e.PropertyName is nameof(ModuleSelectionPanelViewModel.SelectedKind) or nameof(ModuleSelectionPanelViewModel.SelectedGroup))
+        {
+            ShowSelectedModule();
+        }
     }
 
     /// <summary>
@@ -103,10 +156,12 @@ public partial class RfIcStatusPanelViewModel : ObservableObject
             sensorsByModule.Add((kind, group), sensors);
         }
         RfIcStatusItems = sensors;
+        UpdateTemperatureError();
     }
 
     /// <summary>
-    /// モックの仮の温度を作る。センサの数はモジュールによって変わる(0～9個)。
+    /// モックの仮の温度を作る。センサの数はモジュールによって変わる(0～9個)。<br/>
+    /// ふだんは全て正常にして、温度異常の見本を出す間だけ、最後のセンサを熱くする
     /// </summary>
     private RfIcStatusViewModel[] CreateSampleSensors(ModuleKinds kind, ModuleGroups group)
     {
@@ -117,10 +172,13 @@ public partial class RfIcStatusPanelViewModel : ObservableObject
             _ => RFIC_STATUS_ITEM_NUM,
         };
         var random = new Random((int)kind * 10 + (int)group);
-        var isHot = kind == ModuleKinds.Kind1 && group == ModuleGroups.Group1;
-        return Enumerable.Range(1, count)
-            .Select(i => new RfIcStatusViewModel(
-                i, true, isHot ? i * 5.0M : random.Next(40, 60) / 2.0M, monitorSettings.Threshold))
+        var sensors = Enumerable.Range(1, count)
+            .Select(i => new RfIcStatusViewModel(i, IsMonitoring, random.Next(40, 60) / 2.0M, monitorSettings.Threshold))
             .ToArray();
+        if (IsTemperatureErrorSample && 0 < sensors.Length)
+        {
+            sensors[^1].Temperature = SampleHotTemperature;
+        }
+        return sensors;
     }
 }

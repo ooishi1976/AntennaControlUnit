@@ -24,6 +24,27 @@
         <Setter Property="Foreground" Value="{DynamicResource MaterialDesign.Brush.Foreground}" />
     </Style>
 
+    <!-- メニューのグループ(左のメニューと、オプションメニュー): グループの間にだけ区切り線を出す。
+         先頭グループ(AlternationIndex=0)は線を消す。
+         GroupStyle側のAlternationCountはグループ数より大きくしておくこと。 -->
+    <Style x:Key="MenuGroupItemStyle" TargetType="GroupItem">
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="GroupItem">
+                    <StackPanel>
+                        <Separator x:Name="GroupSeparator" Margin="4,6" />
+                        <ItemsPresenter />
+                    </StackPanel>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="ItemsControl.AlternationIndex" Value="0">
+                            <Setter TargetName="GroupSeparator" Property="Visibility" Value="Collapsed" />
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
     <Style x:Key="CommonDatePickerStyle" TargetType="DatePicker">
         <Setter Property="Margin" Value="3" />
     </Style>

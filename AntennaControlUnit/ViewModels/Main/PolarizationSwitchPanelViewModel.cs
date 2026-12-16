@@ -44,11 +44,14 @@ public partial class PolarizationSwitchPanelViewModel : ObservableObject
         this.moduleSelection = moduleSelection;
 
         // 前のモジュールの選択が残らないように、対象が変わったら初期値の左旋に戻す
-        moduleSelection.PropertyChanged += (_, _) =>
+        moduleSelection.PropertyChanged += (_, e) =>
         {
-            SelectedPolarization = PolarizationTypes.LeftHanded;
-            OnPropertyChanged(nameof(IsKaBand));
-            SwitchPolarizationCommand.NotifyCanExecuteChanged();
+            if (e.PropertyName is nameof(ModuleSelectionPanelViewModel.SelectedKind) or nameof(ModuleSelectionPanelViewModel.SelectedGroup))
+            {
+                SelectedPolarization = PolarizationTypes.LeftHanded;
+                OnPropertyChanged(nameof(IsKaBand));
+                SwitchPolarizationCommand.NotifyCanExecuteChanged();
+            }
         };
     }
 

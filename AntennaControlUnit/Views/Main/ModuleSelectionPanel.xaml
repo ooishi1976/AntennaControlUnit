@@ -49,9 +49,12 @@
                   DisplayMemberPath="Value" />
 
         <TextBlock Grid.Row="0" Grid.Column="3" Text="RF-IC 電源" />
-        <ToggleButton Grid.Row="0" Grid.Column="4" />
+        <ToggleButton Grid.Row="0" Grid.Column="4" IsChecked="{Binding IsRfIcPowerOn}"
+                      IsEnabled="{Binding CanOperateRfIcPower}" />
 
         <TextBlock Grid.Row="1" Grid.Column="3" Text="RF-IC RF出力" />
-        <ToggleButton Grid.Row="1" Grid.Column="4" />
+        <!-- 電源を入れてから、RF出力を入れる(図10.2) -->
+        <ToggleButton Grid.Row="1" Grid.Column="4" IsChecked="{Binding IsRfIcRfOutputOn}"
+                      IsEnabled="{Binding IsRfIcPowerOn}" />
     </Grid>
 </UserControl>

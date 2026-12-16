@@ -4,10 +4,11 @@
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:i="http://schemas.microsoft.com/xaml/behaviors"        
+        xmlns:materialDesign="http://materialdesigninxaml.net/winfx/xaml/themes"
         xmlns:local="clr-namespace:AntennaControlUnit.Views"
         xmlns:models="clr-namespace:AntennaControlUnit.ViewModels"
         mc:Ignorable="d"
-        d:DataContext="{d:DesignInstance models:AbstractMainWindowViewModel, IsDesignTimeCreatable=False}"
+        d:DataContext="{d:DesignInstance models:MainWindowViewModel, IsDesignTimeCreatable=False}"
         d:DesignHeight="240" 
         d:DesignWidth="320">
     <Window.Style>
@@ -26,7 +27,13 @@
             <i:InvokeCommandAction Command="{Binding ClosingCommand}" PassEventArgsToCommand="True" />
         </i:EventTrigger>
     </i:Interaction.Triggers>
-    <DockPanel LastChildFill="True">
-        <ContentControl Content="{Binding MainContent}" />
-    </DockPanel>
+    <!-- 警告は、環境設定に切り替えても見えるように、ウィンドウに置く。
+         Standardは、出している間も下の画面を操作できる。下の画面は、警告の高さだけ下がる -->
+    <materialDesign:DrawerHost OpenMode="Standard" IsTabStop="False"
+                               IsTopDrawerOpen="{Binding WarningPanel.IsOpen, Mode=OneWay}">
+        <materialDesign:DrawerHost.TopDrawerContent>
+            <local:WarningPanel DataContext="{Binding WarningPanel}" />
+        </materialDesign:DrawerHost.TopDrawerContent>
+        <ContentControl Content="{Binding MainContent}" Focusable="False" />
+    </materialDesign:DrawerHost>
 </Window>
