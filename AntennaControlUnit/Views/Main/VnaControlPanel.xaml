@@ -77,8 +77,8 @@
                 <Grid.ColumnDefinitions>
                     <ColumnDefinition Width="auto" SharedSizeGroup="Caption1" />
                     <ColumnDefinition Width="auto" SharedSizeGroup="CommandButton" />
-                    <ColumnDefinition Width="auto" SharedSizeGroup="Caption1" />
-                    <ColumnDefinition Width="auto" SharedSizeGroup="CommandButton" />
+                    <ColumnDefinition Width="auto"  />
+                    <ColumnDefinition Width="*"  />
                 </Grid.ColumnDefinitions>
                 <Grid.RowDefinitions>
                     <RowDefinition Height="auto" />

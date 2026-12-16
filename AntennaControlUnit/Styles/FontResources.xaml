@@ -11,7 +11,13 @@
     <system:Double x:Key="CaptionFontSize">14</system:Double>
     <system:Double x:Key="NoticeFontSize">14</system:Double>
     <system:Double x:Key="BodyFontSize">14</system:Double>
-    <system:Double x:Key="OptionMenuFontSize">20</system:Double>
+    <system:Double x:Key="OptionMenuFontSize">16</system:Double>
+    <!-- オプションメニューのアイコンの縦横。文字の大きさに合わせて決める -->
+    <system:Double x:Key="OptionMenuIconSize">24</system:Double>
+    <!-- オプションメニューの項目の高さ -->
+    <system:Double x:Key="OptionMenuItemHeight">36</system:Double>
+    <!-- 見出しの帯に置くアイコン(右上の「⋮」と、環境設定の戻る矢印)の縦横 -->
+    <system:Double x:Key="HeaderIconSize">42</system:Double>
     <system:Double x:Key="TestMenuFontSize">16</system:Double>
 
     <system:Double x:Key="CommonButtonFontSize">14</system:Double>

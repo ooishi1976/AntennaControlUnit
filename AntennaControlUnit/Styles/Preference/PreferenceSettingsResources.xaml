@@ -4,11 +4,30 @@
         <ResourceDictionary Source="/AntennaControlUnit;component/Styles/Main/TestPanelCommonResources.xaml" />
     </ResourceDictionary.MergedDictionaries>
 
-    <!-- メイン画面の入力欄と同じ余白にする。上下が同じ余白なので、項目名などは中央にそろう。
-         入力チェックの赤字が下の行に重なるのは許容する -->
-    <Style TargetType="TextBox" BasedOn="{StaticResource SpacedTextBox}" />
+    <!-- 入力欄の上下の余白。項目名が2行になっても、1行の行と高さがそろう値にする。
+         上下が同じ余白なので、項目名などは中央にそろう -->
+    <Thickness x:Key="PreferenceRowMargin">0, 7</Thickness>
+
+    <!-- 入力チェックの赤字が下の行に重なるのは許容する -->
+    <Style TargetType="TextBox" BasedOn="{StaticResource SpacedTextBox}">
+        <Setter Property="Margin" Value="{StaticResource PreferenceRowMargin}" />
+    </Style>
+
+    <!-- 参照ボタンのあるパスの入力欄 -->
+    <Style x:Key="PreferencePathTextBox" TargetType="TextBox" BasedOn="{StaticResource PathTextBox}">
+        <Setter Property="Margin" Value="{StaticResource PreferenceRowMargin}" />
+    </Style>
 
     <Style TargetType="ComboBox" BasedOn="{StaticResource MaterialDesignComboBox}">
-        <Setter Property="Margin" Value="0, 4" />
+        <Setter Property="Margin" Value="{StaticResource PreferenceRowMargin}" />
+    </Style>
+
+    <Style x:Key="CaptionStackPanel" TargetType="StackPanel">
+        <Setter Property="Margin" Value="0, 2" />
+        <!--Style.Resources>
+            <Style TargetType="TextBlock" BasedOn="{StaticResource CaptionTextBlock}">
+                <Setter Property="Margin" Value="3, 1" />
+            </Style>
+        </Style.Resources-->
     </Style>
 </ResourceDictionary>

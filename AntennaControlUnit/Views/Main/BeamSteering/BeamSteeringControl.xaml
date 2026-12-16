@@ -36,7 +36,7 @@
                 <RowDefinition Height="Auto" />
             </Grid.RowDefinitions>
 
-            <TextBlock Grid.Row="0" Grid.Column="0" Text="REV補正データ" />
+            <TextBlock Grid.Row="0" Grid.Column="0" Text="REV補正値データ" />
             <TextBox Style="{StaticResource PathTextBox}" Grid.Row="0" Grid.Column="1" />
             <Button Grid.Row="0" Grid.Column="2" Style="{StaticResource ImageButton}">
                 <materialDesign:PackIcon Kind="DotsHorizontal" />
@@ -57,34 +57,33 @@
             </Button>
 
             <!-- 特定PortのON/OFF制御(要求機能 4-3) -->
-            <TextBlock Grid.Row="3" Grid.Column="0" Text="Port ON/OFF" />
+            <TextBlock Grid.Row="3" Grid.Column="0" Text="Port On/Off" />
             <TextBox Style="{StaticResource PathTextBox}" Grid.Row="3" Grid.Column="1" />
             <Button Grid.Row="3" Grid.Column="2" Style="{StaticResource ImageButton}">
                 <materialDesign:PackIcon Kind="DotsHorizontal" />
             </Button>
 
-            <TextBlock Grid.Row="4" Grid.Column="0" Text="走査角 θ0" />
-            <TextBox Style="{StaticResource SpacedTextBox}" Grid.Row="4" Grid.Column="1" />
-            <TextBlock Grid.Row="4" Grid.Column="2" Text="°" Grid.ColumnSpan="2" />
+            <!-- ユーザがportごとに指定するオフセット利得。ファイルか.iniかは顧客に確認中 -->
+            <TextBlock Grid.Row="4" Grid.Column="0" Text="オフセット位相・利得" />
+            <TextBox Style="{StaticResource PathTextBox}" Grid.Row="4" Grid.Column="1" />
+            <Button Grid.Row="4" Grid.Column="2" Style="{StaticResource ImageButton}">
+                <materialDesign:PackIcon Kind="DotsHorizontal" />
+            </Button>
 
-            <TextBlock Grid.Row="5" Grid.Column="0" Text="走査角 φ0" />
+            <TextBlock Grid.Row="5" Grid.Column="0" Text="走査角 θ0" />
             <TextBox Style="{StaticResource SpacedTextBox}" Grid.Row="5" Grid.Column="1" />
             <TextBlock Grid.Row="5" Grid.Column="2" Text="°" Grid.ColumnSpan="2" />
 
-            <TextBlock Grid.Row="6" Grid.Column="0" Text="偏波 送信" />
-            <ListBox Grid.Row="6" Grid.Column="1" Grid.ColumnSpan="2" HorizontalAlignment="Left"
-                     Style="{StaticResource CommonSegmentedListBox}" SelectedIndex="0">
-                <ListBoxItem Content="なし" />
-                <ListBoxItem Content="右" />
-                <ListBoxItem Content="左" />
-            </ListBox>
+            <TextBlock Grid.Row="6" Grid.Column="0" Text="走査角 φ0" />
+            <TextBox Style="{StaticResource SpacedTextBox}" Grid.Row="6" Grid.Column="1" />
+            <TextBlock Grid.Row="6" Grid.Column="2" Text="°" Grid.ColumnSpan="2" />
 
-            <TextBlock Grid.Row="7" Grid.Column="0" Text="偏波 受信" />
+            <!-- 偏波。左旋と右旋でよいかは顧客に確認中。左の項目が左旋、右の項目が右旋 -->
+            <TextBlock Grid.Row="7" Grid.Column="0" Text="偏波" />
             <ListBox Grid.Row="7" Grid.Column="1" Grid.ColumnSpan="2" HorizontalAlignment="Left"
                      Style="{StaticResource CommonSegmentedListBox}" SelectedIndex="0">
-                <ListBoxItem Content="なし" />
-                <ListBoxItem Content="右" />
-                <ListBoxItem Content="左" />
+                <ListBoxItem Content="左旋" />
+                <ListBoxItem Content="右旋" />
             </ListBox>
 
             <TextBlock Grid.Row="8" Grid.Column="0" Text="軸比補正機能" />

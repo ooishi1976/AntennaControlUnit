@@ -48,7 +48,8 @@
                 <ColumnDefinition />
                 <ColumnDefinition Width="5" />
                 <!-- 右の列はAutoにすると、中の「*」の列(DataGridの列やTextBox)がつぶれるため、幅を指定する -->
-                <ColumnDefinition Width="420" MinWidth="360" />
+                <!-- 幅はスクロールバー込みの幅 -->
+                <ColumnDefinition Width="420" MinWidth="4" />
             </Grid.ColumnDefinitions>
             <materialDesign:Card Style="{StaticResource GroupCardStyle}">
                 <ContentControl Content="{Binding CenterPanel}" Focusable="False" />
@@ -57,7 +58,8 @@
                           HorizontalAlignment="Stretch" 
                           Style="{StaticResource HoverSplitterStyle}" />
             <ScrollViewer Grid.Column="2" VerticalScrollBarVisibility="Auto" Focusable="False">
-                <StackPanel Grid.IsSharedSizeScope="True">
+                <!-- 最小幅はスクロールバー抜きの幅 -->
+                <StackPanel Grid.IsSharedSizeScope="True" MinWidth="400">
                     <!-- 項目名の列(Caption1)の最小の幅をそろえる。高さの無い見えないGridで、
                          どの画面でも同じ幅になる(ラベルがこれより長いときは、長いほうに広がる) -->
                     <Grid Height="0">

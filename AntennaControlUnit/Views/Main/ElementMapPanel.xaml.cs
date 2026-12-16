@@ -3,6 +3,7 @@ using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Input;
 using System.Windows.Threading;
+using AntennaControlUnit.Models;
 using AntennaControlUnit.ViewModels.Main;
 
 namespace AntennaControlUnit.Views.Main;
@@ -12,6 +13,18 @@ namespace AntennaControlUnit.Views.Main;
 /// </summary>
 public partial class ElementMapPanel : UserControl
 {
+    public static readonly DependencyProperty LegendProperty =
+        DependencyProperty.Register(nameof(Legend), typeof(FrameworkElement), typeof(ElementMapPanel));
+
+    /// <summary>
+    /// マップの右隣に置く凡例。何を出すかは、素子マップを使う画面が決める
+    /// </summary>
+    public FrameworkElement? Legend
+    {
+        get => (FrameworkElement?)GetValue(LegendProperty);
+        set => SetValue(LegendProperty, value);
+    }
+
     public ElementMapPanel()
     {
         InitializeComponent();
@@ -33,6 +46,20 @@ public partial class ElementMapPanel : UserControl
         if (DataContext is ElementMapPanelViewModel { OpenCommand: { } command } && command.CanExecute(null))
         {
             command.Execute(null);
+        }
+    }
+
+    /// <summary>
+    /// 対象を選ぶ状態のときは、クリックした素子を対象に入れる、または外す。
+    /// 選んでいる素子をもう一度クリックしても効くように、選択の変化ではなくクリックを見る
+    /// </summary>
+    private void OnMapClick(object sender, MouseButtonEventArgs e)
+    {
+        if (DataContext is ElementMapPanelViewModel viewModel
+            && sender is ListBox map
+            && ItemsControl.ContainerFromElement(map, (DependencyObject)e.OriginalSource) is ListBoxItem { DataContext: ElementMapItem element })
+        {
+            viewModel.ToggleTarget(element);
         }
     }
 
@@ -63,6 +90,12 @@ public partial class ElementMapPanel : UserControl
             Key.Down => (0, 1),
             _ => (0, 0),
         };
+        // 対象を選ぶ状態では、スペースキーでもクリックと同じ操作をする
+        if (e.Key == Key.Space && DataContext is ElementMapPanelViewModel { IsTargetSelecting: true, SelectedElement: { } selected } selecting)
+        {
+            selecting.ToggleTarget(selected);
+            e.Handled = true;
+        }
         if (DataContext is ElementMapPanelViewModel viewModel && (dx, dy) != (0, 0) && sender is ListBox map)
         {
             viewModel.MoveSelection(dx, dy);

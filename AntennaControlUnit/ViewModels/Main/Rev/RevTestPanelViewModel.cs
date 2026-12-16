@@ -1,5 +1,6 @@
 ﻿using AntennaControlUnit.Enums;
 using AntennaControlUnit.Models;
+using AntennaControlUnit.ViewModels.Preference;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using Microsoft.Win32;
@@ -54,7 +55,7 @@ public partial class RevTestPanelViewModel : RevViewViewModelBase
     public partial bool HasStarted { get; private set; } = false;
 
     /// <inheritdoc/>
-    public override bool IsContentVisible => HasStarted;
+    public override bool IsContentVisible => HasStarted || RevTestType == RevTestTypes.Check;
 
     /// <summary>
     /// REV試験タイプリスト
@@ -70,7 +71,106 @@ public partial class RevTestPanelViewModel : RevViewViewModelBase
     /// REV試験タイプ
     /// </summary>
     [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(IsContentVisible))]
+    [NotifyCanExecuteChangedFor(nameof(StartRevCommand))]
     public partial RevTestTypes RevTestType { get; set; } = RevTestTypes.All;
+
+    partial void OnRevTestTypeChanged(RevTestTypes value)
+    {
+        // まだ結果がないときは、すぐに対象を選べるようにする。結果があるときは、結果を見る操作を優先する
+        ElementMap.IsTargetSelecting = value == RevTestTypes.Check && results.Count == 0;
+        if (!IsRunning)
+        {
+            ShowProgressStates();
+        }
+        ShowTargets();
+    }
+
+    /// <summary>
+    /// 対象portの指定の区切り
+    /// </summary>
+    private static readonly char[] TargetSeparators = [',', '、', ' ', '　'];
+
+    /// <summary>
+    /// REV_checkの対象port。port Aをすべて測ってから、port Bを測る順に並ぶ
+    /// </summary>
+    private readonly SortedSet<(ElementPortTypes PortType, int ElementNumber)> targets = [];
+
+    /// <summary>
+    /// REV_checkの対象portの指定(例: 012A,030B)。書き方は仮
+    /// </summary>
+    [ObservableProperty]
+    public partial string TargetText { get; set; } = string.Empty;
+
+    partial void OnTargetTextChanged(string value)
+    {
+        targets.Clear();
+        var hasInvalid = false;
+        foreach (var token in value.Split(TargetSeparators, StringSplitOptions.RemoveEmptyEntries))
+        {
+            var portName = char.ToUpperInvariant(token[^1]);
+            var isNumber = int.TryParse(token[..^1], out var number);
+            if (isNumber && 1 <= number && number <= ElementCount && portName is 'A' or 'B')
+            {
+                var portType = portName == 'A' ? ElementPortTypes.PortA : ElementPortTypes.PortB;
+                targets.Add((portType, number));
+            }
+            else
+            {
+                hasInvalid = true;
+            }
+        }
+
+        var message = hasInvalid ? $"素子番号(1～{ElementCount})とAかBを、012A,030B の形で入力してください" : string.Empty;
+        SetInputError(nameof(TargetText), message);
+        ShowTargets();
+        StartRevCommand.NotifyCanExecuteChanged();
+    }
+
+    /// <summary>
+    /// 素子マップでクリックした素子を、出しているportの対象に入れる、または外す
+    /// </summary>
+    [RelayCommand]
+    private void ToggleTarget(ElementMapItem element)
+    {
+        var target = (ElementMap.DisplayPortType, element.Number);
+        if (!targets.Remove(target))
+        {
+            targets.Add(target);
+        }
+        UpdateTargetText();
+    }
+
+    /// <summary>
+    /// 対象をすべて外す
+    /// </summary>
+    [RelayCommand]
+    private void ClearTargets()
+    {
+        targets.Clear();
+        UpdateTargetText();
+    }
+
+    /// <summary>
+    /// 素子マップで変えた対象を、指定の欄に反映する
+    /// </summary>
+    private void UpdateTargetText()
+    {
+        var names = targets.Select(x => $"{x.ElementNumber:000}{(x.PortType == ElementPortTypes.PortA ? "A" : "B")}");
+        TargetText = string.Join(",", names);
+    }
+
+    /// <summary>
+    /// 素子マップに、対象の印を付ける。REV_checkを選んでいないときは、印を出さない
+    /// </summary>
+    private void ShowTargets()
+    {
+        foreach (var element in ElementMap.Elements)
+        {
+            element.IsTarget = RevTestType == RevTestTypes.Check
+                && targets.Contains((ElementMap.DisplayPortType, element.Number));
+        }
+    }
 
     /// <summary>
     /// REV法リスト
@@ -101,23 +201,40 @@ public partial class RevTestPanelViewModel : RevViewViewModelBase
     partial void OnIsRunningChanged(bool value)
     {
         appStatus.IsBusy = value;
+        ElementMap.CanSelectTarget = !value;
     }
+
+    /// <summary>
+    /// 今回の実行で測るportの数
+    /// </summary>
+    [ObservableProperty]
+    public partial int MeasureCount { get; private set; } = ElementCount * 2;
+
+    /// <summary>
+    /// 環境設定のファイルの置き場所。ファイル選択で最初に開くフォルダに使う
+    /// </summary>
+    private readonly FileSettingsViewModel fileSettings;
 
     /// <summary>
     /// コンストラクタ
     /// </summary>
-    public RevTestPanelViewModel(AppStatusModel appStatus)
+    public RevTestPanelViewModel(AppStatusModel appStatus, FileSettingsViewModel fileSettings)
     {
         this.appStatus = appStatus;
+        this.fileSettings = fileSettings;
 
-        // 素子マップは片方のportだけを出すため、portを切り替えるたびに進み具合を入れ直す
+        // 素子マップは片方のportだけを出すため、portを切り替えるたびに進み具合と対象の印を入れ直す
         ElementMap.PropertyChanged += (_, e) =>
         {
             if (e.PropertyName == nameof(ElementMapPanelViewModel.DisplayPortType))
             {
                 ShowProgressStates();
+                ShowTargets();
             }
         };
+
+        // 対象の指定は、REVの試験だけで使う
+        ElementMap.ToggleTargetCommand = ToggleTargetCommand;
     }
 
     /// <summary>
@@ -134,7 +251,8 @@ public partial class RevTestPanelViewModel : RevViewViewModelBase
     /// REV試験を実行できるか
     /// </summary>
     /// <returns></returns>
-    private bool CanStartRev() => !IsRunning;
+    private bool CanStartRev() => !IsRunning
+        && (RevTestType != RevTestTypes.Check || (0 < targets.Count && !HasErrors));
 
     /// <summary>
     /// REV試験を中断できるか
@@ -154,7 +272,11 @@ public partial class RevTestPanelViewModel : RevViewViewModelBase
     [RelayCommand]
     private void SelectInitialPhaseFile()
     {
-        var dialog = new OpenFileDialog() { Filter = "初期位相ファイル (*.csv)|*.csv|すべてのファイル (*.*)|*.*" };
+        var dialog = new OpenFileDialog()
+        {
+            Filter = "初期位相ファイル (*.csv)|*.csv|すべてのファイル (*.*)|*.*",
+            InitialDirectory = fileSettings.InitialPhaseFolder,
+        };
         if (dialog.ShowDialog() == true)
         {
             InitialPhaseFile = dialog.FileName;
@@ -172,6 +294,14 @@ public partial class RevTestPanelViewModel : RevViewViewModelBase
         try
         {
             cancellation = tokenSource;
+            // REV_checkは対象のportだけ、ほかは全部のportを測る(範囲指定の絞り込みは、モックでは未対応)
+            var allIndices = Enumerable.Range(0, PortCount).ToList();
+            var targetIndices = targets
+                .Select(x => x.ElementNumber - 1 + (x.PortType == ElementPortTypes.PortA ? 0 : ElementCount))
+                .ToList();
+            var indices = RevTestType == RevTestTypes.Check ? targetIndices : allIndices;
+            MeasureCount = indices.Count;
+            ElementMap.IsTargetSelecting = false;
             IsRunning = true;
             HasStarted = true;
             results.Clear();
@@ -185,11 +315,11 @@ public partial class RevTestPanelViewModel : RevViewViewModelBase
                 RevTestViewType = RevTestViewTypes.MapAndGraph;
             }
 
-            for (var i = 0; i < PortCount; i++)
+            for (var i = 0; i < indices.Count; i++)
             {
                 token.ThrowIfCancellationRequested();
 
-                var measurement = CreateSampleMeasurement(i, i);
+                var measurement = CreateSampleMeasurement(indices[i], indices[i]);
                 CurrentPortText = ToPortText(measurement.ElementNumber, measurement.PortType);
                 measuringTarget = measurement;
                 // 測定を追いかけているときは、素子マップも測っているportにする

@@ -3,7 +3,16 @@
   <PropertyGroup>
     <OutputType>WinExe</OutputType>
     <UseWPF>true</UseWPF>
+    <ApplicationIcon>icon_sample2.ico</ApplicationIcon>
   </PropertyGroup>
+
+  <ItemGroup>
+    <None Remove="AntennaControlUnit.csproj.Backup.tmp" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Content Include="icon_sample2.ico" />
+  </ItemGroup>
 
   <ItemGroup>
     <PackageReference Include="MaterialDesignThemes" Version="5.4.0" />

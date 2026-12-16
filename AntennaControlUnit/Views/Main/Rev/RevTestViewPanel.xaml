@@ -53,7 +53,7 @@
 
             <ProgressBar Grid.Row="1" Grid.Column="0" Grid.ColumnSpan="4"
                          Style="{StaticResource CounterProgressBar}"
-                         Maximum="{Binding PortCount, Mode=OneWay}"
+                         Maximum="{Binding MeasureCount, Mode=OneWay}"
                          Value="{Binding CompletedCount, Mode=OneWay}" />
             <Separator Grid.Row="2" Grid.Column="0" Grid.ColumnSpan="4" Height="5" />
         </Grid>

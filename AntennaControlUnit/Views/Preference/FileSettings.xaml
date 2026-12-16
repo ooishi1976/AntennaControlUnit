@@ -7,7 +7,7 @@
              xmlns:models="clr-namespace:AntennaControlUnit.ViewModels.Preference"
              mc:Ignorable="d"
              d:DataContext="{d:DesignInstance models:FileSettingsViewModel, IsDesignTimeCreatable=False}"
-             d:DesignHeight="120" d:DesignWidth="600">
+             d:DesignHeight="220" d:DesignWidth="600">
     <UserControl.Resources>
         <ResourceDictionary>
             <ResourceDictionary.MergedDictionaries>
@@ -24,17 +24,40 @@
         <Grid.RowDefinitions>
             <RowDefinition Height="auto" />
             <RowDefinition Height="auto" />
+            <RowDefinition Height="auto" />
+            <RowDefinition Height="auto" />
         </Grid.RowDefinitions>
         
-        <TextBlock Grid.Row="0" Grid.Column="0" Text="パラメータ(.ini)" />
-        <TextBox Style="{StaticResource PathTextBox}" Grid.Row="0" Grid.Column="1" Text="{Binding ParameterFile, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+        <TextBlock Grid.Row="0" Grid.Column="0" Text="パラメータファイル" />
+        <TextBox Style="{StaticResource PreferencePathTextBox}" Grid.Row="0" Grid.Column="1" Text="{Binding ParameterFile, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
         <Button Grid.Row="0" Grid.Column="2" Style="{StaticResource ImageButton}" Command="{Binding SelectParameterFileCommand}">
             <materialDesign:PackIcon Kind="DotsHorizontal" />
         </Button>
 
-        <TextBlock Grid.Row="1" Grid.Column="0" Text="データ保存先" />
-        <TextBox Style="{StaticResource PathTextBox}" Grid.Row="1" Grid.Column="1" Text="{Binding DataFolder, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
-        <Button Grid.Row="1" Grid.Column="2" Style="{StaticResource ImageButton}" Command="{Binding SelectDataFolderCommand}">
+        <StackPanel Grid.Row="1" Grid.Column="0" Style="{StaticResource CaptionStackPanel}">
+            <TextBlock Text="試験結果" />
+            <TextBlock Text="出力フォルダ" />
+        </StackPanel>
+        <TextBox Style="{StaticResource PreferencePathTextBox}" Grid.Row="1" Grid.Column="1" Text="{Binding TestResultFolder, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+        <Button Grid.Row="1" Grid.Column="2" Style="{StaticResource ImageButton}" Command="{Binding SelectTestResultFolderCommand}">
+            <materialDesign:PackIcon Kind="FolderOpenOutline" />
+        </Button>
+
+        <StackPanel Grid.Row="2" Grid.Column="0" Style="{StaticResource CaptionStackPanel}">
+            <TextBlock Text="初期位相ファイル" />
+            <TextBlock Text="格納フォルダ" />
+        </StackPanel>
+        <TextBox Style="{StaticResource PreferencePathTextBox}" Grid.Row="2" Grid.Column="1" Text="{Binding InitialPhaseFolder, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+        <Button Grid.Row="2" Grid.Column="2" Style="{StaticResource ImageButton}" Command="{Binding SelectInitialPhaseFolderCommand}">
+            <materialDesign:PackIcon Kind="FolderOpenOutline" />
+        </Button>
+
+        <StackPanel Grid.Row="3" Grid.Column="0" Style="{StaticResource CaptionStackPanel}">
+            <TextBlock Text="放射パターン測定データ" />
+            <TextBlock Text="格納フォルダ" />
+        </StackPanel>
+        <TextBox Style="{StaticResource PreferencePathTextBox}" Grid.Row="3" Grid.Column="1" Text="{Binding RadiationPatternFolder, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+        <Button Grid.Row="3" Grid.Column="2" Style="{StaticResource ImageButton}" Command="{Binding SelectRadiationPatternFolderCommand}">
             <materialDesign:PackIcon Kind="FolderOpenOutline" />
         </Button>
     </Grid>

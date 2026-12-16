@@ -48,6 +48,7 @@ public partial class App : AppBase
         services.AddTransient<RevTestViewPanel>();
         services.AddTransient<RevResultViewPanel>();
         services.AddTransient<PreferencePanel>();
+        services.AddTransient<PolarizationSwitchPanel>();
 
         // 環境設定。値はアプリを動かしている間、保持する
         services.AddSingleton<PreferencePanelViewModel>();
@@ -72,6 +73,7 @@ public partial class App : AppBase
         // Middle ICの指定値は、軸比補正と放射パターンで共通
         services.AddSingleton<MiddleIcPanelViewModel>();
         services.AddSingleton<WriteCorrectionValuesPanelViewModel>();
+        services.AddSingleton<PolarizationSwitchPanelViewModel>();
 
         // サービス
         services.AddSingleton<TestResultFileStore>();

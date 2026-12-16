@@ -17,6 +17,13 @@
         <Setter Property="Padding" Value="0" />
     </Style>
 
+    <!-- オプションメニューの項目。既定の部品は高さの下限が48で下げられないため、FlatButtonをもとにする -->
+    <Style x:Key="OptionMenuButtonStyle" TargetType="Button" BasedOn="{StaticResource MaterialDesignFlatButton}">
+        <Setter Property="Height" Value="{DynamicResource OptionMenuItemHeight}" />
+        <Setter Property="HorizontalContentAlignment" Value="Left" />
+        <Setter Property="Foreground" Value="{DynamicResource MaterialDesign.Brush.Foreground}" />
+    </Style>
+
     <Style x:Key="CommonDatePickerStyle" TargetType="DatePicker">
         <Setter Property="Margin" Value="3" />
     </Style>

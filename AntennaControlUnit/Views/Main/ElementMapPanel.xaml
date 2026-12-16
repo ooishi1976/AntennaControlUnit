@@ -18,6 +18,9 @@
             <converters:PhaseToBrushConverter x:Key="PhaseToBrushConverter" />
 
             <!-- タイルの中身 -->
+            <!-- 試験の対象の印の色 -->
+            <SolidColorBrush x:Key="TargetMarkBrush" Color="#5E35B1" />
+
             <DataTemplate x:Key="ColorTileTemplate">
                 <Grid />
             </DataTemplate>
@@ -32,41 +35,32 @@
         </ResourceDictionary>
     </UserControl.Resources>
     <DockPanel>
-        <!-- 表示の操作 -->
-        <Grid DockPanel.Dock="Top" Margin="3">
+        <!-- 表示するportの切り替え -->
+        <ListBox DockPanel.Dock="Top" Margin="3" HorizontalAlignment="Left"
+                 Style="{StaticResource CommonSegmentedListBox}"
+                 ItemsSource="{Binding ElementPortTypeItems}"
+                 SelectedValue="{Binding DisplayPortType}"
+                 SelectedValuePath="Key"
+                 DisplayMemberPath="Value"
+                 d:ItemsSource="{d:SampleData ItemCount=2}">
+        </ListBox>
+
+        <!-- 選んだ素子の内容と、拡大・縮小。
+             REVの画面で素子マップだけを出しているときは、結果のある素子をグラフで開ける(ダブルクリックでも開く) -->
+        <Grid DockPanel.Dock="Bottom" MinHeight="38">
             <Grid.Resources>
                 <Style TargetType="materialDesign:PackIcon" BasedOn="{StaticResource MiddleIcon}" />
             </Grid.Resources>
-            <!-- 狭いときはスライダーが縮む。広いときはスライダーを220で止め、余りは左の空きに回す -->
+            <!-- 内容の文とスライダーで、空きを半分ずつ使う。スライダーは220で止め、余りは文に回す -->
             <Grid.ColumnDefinitions>
                 <ColumnDefinition Width="auto" />
                 <ColumnDefinition />
                 <ColumnDefinition Width="auto" />
-                <ColumnDefinition Width="1000*" MinWidth="60" MaxWidth="220" />
+                <ColumnDefinition MinWidth="60" MaxWidth="220" />
                 <ColumnDefinition Width="auto" />
                 <ColumnDefinition Width="auto" />
             </Grid.ColumnDefinitions>
-            <ListBox Grid.Column="0" Style="{StaticResource CommonSegmentedListBox}"
-                     ItemsSource="{Binding ElementPortTypeItems}"
-                     SelectedValue="{Binding DisplayPortType}"
-                     SelectedValuePath="Key"
-                     DisplayMemberPath="Value"
-                     d:ItemsSource="{d:SampleData ItemCount=2}">
-            </ListBox>
-            <materialDesign:PackIcon Grid.Column="2" Kind="MagnifyMinusOutline" />
-            <Slider Grid.Column="3" Minimum="0.2" Maximum="3" Value="{Binding Zoom}" VerticalAlignment="Center" />
-            <!-- TextBlock Text="{Binding Zoom, StringFormat={}{0:P0}}" /-->
-            <materialDesign:PackIcon Grid.Column="4" Kind="MagnifyPlusOutline" />
-            <Button Grid.Column="5" Click="OnFitClick" Style="{StaticResource ImageButton}" ToolTip="全体表示">
-                <Button.Content>
-                    <materialDesign:PackIcon Kind="FitToScreenOutline" />
-                </Button.Content>
-            </Button>
-        </Grid>
-
-        <!-- 選んだ素子の内容。REVの画面で素子マップだけを出しているときは、結果のある素子をグラフで開ける(ダブルクリックでも開く) -->
-        <StackPanel DockPanel.Dock="Bottom" Orientation="Horizontal" MinHeight="38">
-            <Button Content="グラフを見る" Command="{Binding OpenCommand}">
+            <Button Grid.Column="0" Content="グラフを見る" Command="{Binding OpenCommand}">
                 <Button.Visibility>
                     <Binding Path="IsOpenButtonVisible">
                         <Binding.Converter>
@@ -75,9 +69,21 @@
                     </Binding>
                 </Button.Visibility>
             </Button>
-            <TextBlock Margin="6" VerticalAlignment="Center"
+            <TextBlock Grid.Column="1" Margin="6" VerticalAlignment="Center" TextWrapping="Wrap"
                        Text="{Binding SelectedElement.SummaryText, FallbackValue=素子をクリックすると内容を表示します}" />
-        </StackPanel>
+            <materialDesign:PackIcon Grid.Column="2" Kind="MagnifyMinusOutline" />
+            <Slider Grid.Column="3" Minimum="0.2" Maximum="3" Value="{Binding Zoom}" VerticalAlignment="Center" />
+            <materialDesign:PackIcon Grid.Column="4" Kind="MagnifyPlusOutline" />
+            <Button Grid.Column="5" Click="OnFitClick" Style="{StaticResource ImageButton}" ToolTip="全体表示">
+                <Button.Content>
+                    <materialDesign:PackIcon Kind="FitToScreenOutline" />
+                </Button.Content>
+            </Button>
+        </Grid>
+
+        <!-- 凡例はマップの右隣だけに置き、上下の行は幅いっぱいを使う -->
+        <ContentControl DockPanel.Dock="Right" Focusable="False"
+                        Content="{Binding Legend, RelativeSource={RelativeSource AncestorType=UserControl}}" />
 
         <!-- 素子マップ。Ctrl+ホイールで拡大・縮小する -->
         <ScrollViewer x:Name="MapScroll" SizeChanged="OnMapSizeChanged" HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Auto"
@@ -91,6 +97,7 @@
                      Width="{Binding MapWidth}" Height="{Binding MapHeight}"
                      RenderOptions.EdgeMode="Aliased"
                      MouseDoubleClick="OnMapDoubleClick"
+                     PreviewMouseLeftButtonUp="OnMapClick"
                      PreviewKeyDown="OnMapKeyDown">
                 <ListBox.RenderTransform>
                     <ScaleTransform ScaleX="{Binding DataContext.Zoom, RelativeSource={RelativeSource AncestorType=UserControl}}"
@@ -128,6 +135,16 @@
                                             <!-- 拡大率の段階で中身を差し替え、小さいときは文字の部品を作らない -->
                                             <ContentPresenter x:Name="Tile" Content="{Binding}"
                                                               ContentTemplate="{StaticResource ColorTileTemplate}" />
+                                            <!-- 試験の対象の印。色だけの段階は太い枠。
+                                                 文字を出す段階は、文字に被らないように細い枠と左上の角印にする -->
+                                            <Grid x:Name="TargetMark" Visibility="Collapsed">
+                                                <Border x:Name="TargetFrame" BorderBrush="{StaticResource TargetMarkBrush}" BorderThickness="10" />
+                                                <Grid x:Name="TargetBadge" Width="30" Height="30"
+                                                      HorizontalAlignment="Left" VerticalAlignment="Top" Visibility="Collapsed">
+                                                    <Path Data="M 0,0 H 30 L 0,30 Z" Fill="{StaticResource TargetMarkBrush}" />
+                                                    <Path Data="M 4.5,10.5 L 8,14 L 16,6" Stroke="White" StrokeThickness="2.6" />
+                                                </Grid>
+                                            </Grid>
                                             <Border x:Name="SelectionFrame" BorderBrush="Black" BorderThickness="3" Visibility="Collapsed" />
                                         </Grid>
                                     </Border>
@@ -148,13 +165,22 @@
                                         <DataTrigger Binding="{Binding DetailLevel}" Value="Number">
                                             <Setter TargetName="Tile" Property="ContentTemplate" Value="{StaticResource NumberTileTemplate}" />
                                             <Setter TargetName="TileFrame" Property="Margin" Value="1" />
+                                            <Setter TargetName="TargetFrame" Property="BorderThickness" Value="3" />
+                                            <Setter TargetName="TargetBadge" Property="Visibility" Value="Visible" />
                                         </DataTrigger>
                                         <DataTrigger Binding="{Binding DetailLevel}" Value="Detail">
                                             <Setter TargetName="Tile" Property="ContentTemplate" Value="{StaticResource DetailTileTemplate}" />
                                             <Setter TargetName="TileFrame" Property="Margin" Value="1" />
+                                            <Setter TargetName="TargetFrame" Property="BorderThickness" Value="3" />
+                                            <Setter TargetName="TargetBadge" Property="Visibility" Value="Visible" />
+                                        </DataTrigger>
+                                        <DataTrigger Binding="{Binding IsTarget}" Value="True">
+                                            <Setter TargetName="TargetMark" Property="Visibility" Value="Visible" />
                                         </DataTrigger>
                                         <Trigger Property="IsSelected" Value="True">
                                             <Setter TargetName="SelectionFrame" Property="Visibility" Value="Visible" />
+                                            <!-- 選択の黒枠の内側に、対象の枠が見えるようにする -->
+                                            <Setter TargetName="TargetFrame" Property="Margin" Value="3" />
                                         </Trigger>
                                     </ControlTemplate.Triggers>
                                 </ControlTemplate>

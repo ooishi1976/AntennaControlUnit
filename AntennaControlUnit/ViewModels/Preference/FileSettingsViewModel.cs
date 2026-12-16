@@ -10,10 +10,22 @@ namespace AntennaControlUnit.ViewModels.Preference;
 public partial class FileSettingsViewModel : ObservableObject
 {
     /// <summary>
-    /// 試験データの保存先フォルダ
+    /// 試験結果ファイルの保存先フォルダ
     /// </summary>
     [ObservableProperty]
-    public partial string DataFolder { get; set; } = string.Empty;
+    public partial string TestResultFolder { get; set; } = string.Empty;
+
+    /// <summary>
+    /// 初期位相ファイルを置いてあるフォルダ
+    /// </summary>
+    [ObservableProperty]
+    public partial string InitialPhaseFolder { get; set; } = string.Empty;
+
+    /// <summary>
+    /// 放射パターン測定データを置いてあるフォルダ
+    /// </summary>
+    [ObservableProperty]
+    public partial string RadiationPatternFolder { get; set; } = string.Empty;
 
     /// <summary>
     /// パラメータファイル(.ini)
@@ -22,13 +34,21 @@ public partial class FileSettingsViewModel : ObservableObject
     public partial string ParameterFile { get; set; } = string.Empty;
 
     [RelayCommand]
-    private void SelectDataFolder()
+    private void SelectTestResultFolder()
     {
-        var dialog = new OpenFolderDialog() { InitialDirectory = DataFolder };
-        if (dialog.ShowDialog() == true)
-        {
-            DataFolder = dialog.FolderName;
-        }
+        TestResultFolder = SelectFolder(TestResultFolder);
+    }
+
+    [RelayCommand]
+    private void SelectInitialPhaseFolder()
+    {
+        InitialPhaseFolder = SelectFolder(InitialPhaseFolder);
+    }
+
+    [RelayCommand]
+    private void SelectRadiationPatternFolder()
+    {
+        RadiationPatternFolder = SelectFolder(RadiationPatternFolder);
     }
 
     [RelayCommand]
@@ -39,5 +59,15 @@ public partial class FileSettingsViewModel : ObservableObject
         {
             ParameterFile = dialog.FileName;
         }
+    }
+
+    /// <summary>
+    /// フォルダを選ぶダイアログを出す。取り消したときは、今のフォルダのままにする。
+    /// </summary>
+    private static string SelectFolder(string currentFolder)
+    {
+        var dialog = new OpenFolderDialog() { InitialDirectory = currentFolder };
+
+        return dialog.ShowDialog() == true ? dialog.FolderName : currentFolder;
     }
 }

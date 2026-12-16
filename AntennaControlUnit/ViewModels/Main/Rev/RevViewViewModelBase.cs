@@ -11,7 +11,7 @@ namespace AntennaControlUnit.ViewModels.Main.Rev;
 /// REVの結果を素子マップとグラフで見る画面の、共通のViewModel。
 /// REV試験(測定中の結果)と、REV結果読込(保存した結果)で使う。結果はそれぞれが別に持つ。
 /// </summary>
-public abstract partial class RevViewViewModelBase : ObservableObject
+public abstract partial class RevViewViewModelBase : AbstractValidatableViewModel
 {
     // モック用の数。本実装では .ini などから読む
     protected const int ElementCount = 728;

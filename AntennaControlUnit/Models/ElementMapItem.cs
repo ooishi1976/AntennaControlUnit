@@ -80,6 +80,12 @@ public partial class ElementMapItem : ObservableObject
     public partial RevElementStates? MeasureState { get; set; }
 
     /// <summary>
+    /// 試験の対象に選んでいるか。対象を指定する画面だけが使う
+    /// </summary>
+    [ObservableProperty]
+    public partial bool IsTarget { get; set; }
+
+    /// <summary>
     /// 利得[dB]
     /// </summary>
     [ObservableProperty]

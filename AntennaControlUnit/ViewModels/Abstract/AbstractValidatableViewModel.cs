@@ -75,6 +75,23 @@ public abstract class AbstractValidatableViewModel : ObservableObject, INotifyDa
     }
 
     /// <summary>
+    /// 派生クラスで調べた結果を、入力エラーにする。messageが空のときはエラーなし
+    /// </summary>
+    protected void SetInputError(string propertyName, string message)
+    {
+        ErrorInfo? errorInfo = null;
+        if (!string.IsNullOrEmpty(message))
+        {
+            errorInfo = new ErrorInfo()
+            {
+                Kind = Enums.ValidationErrorKinds.InvalidType,
+                Message = message
+            };
+        }
+        SetError(propertyName, errorInfo);
+    }
+
+    /// <summary>
     /// 入力エラーを入れ替える。nullはエラーなし
     /// </summary>
     private void SetError(string propertyName, ErrorInfo? errorInfo)

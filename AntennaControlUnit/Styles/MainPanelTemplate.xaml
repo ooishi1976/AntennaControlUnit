@@ -74,7 +74,7 @@
                                     <materialDesign:PopupBox.ToggleContent>
                                         <materialDesign:PackIcon Kind="DotsVertical" Focusable="False"
                                                                  Foreground="{DynamicResource SectionColor}" 
-                                                                 Width="42" Height="42" />
+                                                                 Width="{DynamicResource HeaderIconSize}" Height="{DynamicResource HeaderIconSize}" />
                                     </materialDesign:PopupBox.ToggleContent>
                                     <i:Interaction.Triggers>
                                         <i:EventTrigger EventName="Opened">
@@ -89,14 +89,15 @@
                                     <ItemsControl ItemsSource="{Binding OptionMenuViewSource.View}">
                                         <ItemsControl.ItemTemplate>
                                             <DataTemplate DataType="dataModel:OptionMenuItem">
-                                                <Button Padding="10, 0" 
+                                                <Button Style="{StaticResource OptionMenuButtonStyle}"
+                                                        Padding="10, 0"
                                                         VerticalContentAlignment="Center"
                                                         Command="{Binding Command}">
                                                     <Button.Content>
                                                         <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
                                                             <materialDesign:PackIcon Kind="{Binding IconKind}" 
-                                                                     Width="42" 
-                                                                     Height="42"
+                                                                     Width="{DynamicResource OptionMenuIconSize}"
+                                                                     Height="{DynamicResource OptionMenuIconSize}"
                                                                      VerticalAlignment="Center"
                                                                      VerticalContentAlignment="Center"/>
                                                             <TextBlock Margin="3" 

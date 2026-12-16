@@ -115,9 +115,27 @@
                     </Grid.ColumnDefinitions>
                     <Grid.RowDefinitions>
                         <RowDefinition />
+                        <RowDefinition />
                     </Grid.RowDefinitions>
                     <TextBlock Grid.Row="0" Grid.Column="0" Text="Port指定" />
-                    <TextBox Style="{StaticResource SpacedTextBox}" Grid.Row="0" Grid.Column="1" />
+                    <TextBox Grid.Row="0" Grid.Column="1" 
+                             Style="{StaticResource SpacedTextBox}" 
+                             Text="{Binding TargetText, UpdateSourceTrigger=PropertyChanged}"
+                             ToolTip="素子番号とAかBを、012A,030B の形で入力します" />
+
+                    <Button Grid.Row="0" Grid.Column="2" 
+                            Style="{StaticResource ImageButton}"
+                            Command="{Binding ClearTargetsCommand}" 
+                            ToolTip="対象をすべて外す">
+                        <materialDesign:PackIcon Kind="TrashCanOutline" />
+                    </Button>
+
+                    <!-- 欄の下の操作。チェックがONのあいだは、素子マップのクリックで対象を入れる、または外す。
+                         ゴミ箱は欄の右端にそろえる -->
+                    <CheckBox Grid.Row="1" Grid.Column="1"
+                              VerticalAlignment="Center"
+                              Content="マップから選択"
+                              IsChecked="{Binding ElementMap.IsTargetSelecting}" />
                 </Grid>
 
                 <StackPanel Grid.Row="5" Grid.Column="1" Grid.ColumnSpan="2" Orientation="Horizontal">

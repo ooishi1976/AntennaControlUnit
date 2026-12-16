@@ -22,7 +22,6 @@
         <Grid DockPanel.Dock="Top">
             <Grid.ColumnDefinitions>
                 <ColumnDefinition />
-                <ColumnDefinition />
             </Grid.ColumnDefinitions>
             <ListBox Grid.Column="0"
                      Style="{StaticResource CommonSegmentedListBox}"
@@ -41,11 +40,10 @@
                 <ColumnDefinition Width="{Binding GraphColumnWidth, Mode=TwoWay}" />
             </Grid.ColumnDefinitions>
             <!-- 素子マップは自分のDataContextを持つため、表示の切り替えは外側のGridで行う -->
-            <DockPanel Grid.Column="0" Visibility="{Binding IsMapVisible, Converter={StaticResource BooleanToVisibilityConverter}}">
-                <ContentControl DockPanel.Dock="Right" Focusable="False"
-                                Content="{Binding MapLegend, RelativeSource={RelativeSource AncestorType=UserControl}}" />
-                <mainViews:ElementMapPanel DataContext="{Binding ElementMap}" />
-            </DockPanel>
+            <Grid Grid.Column="0" Visibility="{Binding IsMapVisible, Converter={StaticResource BooleanToVisibilityConverter}}">
+                <mainViews:ElementMapPanel DataContext="{Binding ElementMap}"
+                                           Legend="{Binding MapLegend, RelativeSource={RelativeSource AncestorType=UserControl}}" />
+            </Grid>
             <GridSplitter Grid.Column="1" Width="5" HorizontalAlignment="Stretch"
                           Style="{StaticResource HoverSplitterStyle}"
                           Visibility="{Binding IsSplit, Converter={StaticResource BooleanToVisibilityConverter}}" />

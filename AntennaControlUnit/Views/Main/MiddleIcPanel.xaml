@@ -114,11 +114,11 @@
                         <DataGridTextColumn Header="port" Width="60" IsReadOnly="True"
                                             Binding="{Binding Port}"
                                             ElementStyle="{StaticResource NumberCellText}" />
-                        <DataGridTextColumn Header="利得[dB]" Width="*"
+                        <DataGridTextColumn Header="利得(dB)" Width="*"
                                             Binding="{Binding Gain}"
                                             ElementStyle="{StaticResource NumberCellText}"
                                             EditingElementStyle="{StaticResource NumberCellEditor}" />
-                        <DataGridTextColumn Header="位相[°]" Width="*"
+                        <DataGridTextColumn Header="位相(°)" Width="*"
                                             Binding="{Binding Phase}"
                                             ElementStyle="{StaticResource NumberCellText}"
                                             EditingElementStyle="{StaticResource NumberCellEditor}" />

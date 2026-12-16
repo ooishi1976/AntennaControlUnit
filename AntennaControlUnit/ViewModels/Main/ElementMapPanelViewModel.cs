@@ -88,6 +88,36 @@ public partial class ElementMapPanelViewModel : ObservableObject
     public partial bool IsOpenButtonVisible { get; set; } = false;
 
     /// <summary>
+    /// クリックで対象を選ぶ状態か。そうでないときは、クリックは素子の内容を見るだけ
+    /// </summary>
+    [ObservableProperty]
+    public partial bool IsTargetSelecting { get; set; } = false;
+
+    /// <summary>
+    /// 対象を変えられるか。試験の実行中は変えられない
+    /// </summary>
+    [ObservableProperty]
+    public partial bool CanSelectTarget { get; set; } = true;
+
+    /// <summary>
+    /// 素子を対象に入れる、または外す。素子マップを使う画面が入れる
+    /// </summary>
+    [ObservableProperty]
+    public partial IRelayCommand? ToggleTargetCommand { get; set; }
+
+    /// <summary>
+    /// 選ぶ状態のときに、素子を対象に入れる、または外す
+    /// </summary>
+    /// <param name="element">クリックした素子</param>
+    public void ToggleTarget(ElementMapItem element)
+    {
+        if (IsTargetSelecting && CanSelectTarget)
+        {
+            ToggleTargetCommand?.Execute(element);
+        }
+    }
+
+    /// <summary>
     /// 拡大率
     /// </summary>
     [ObservableProperty]

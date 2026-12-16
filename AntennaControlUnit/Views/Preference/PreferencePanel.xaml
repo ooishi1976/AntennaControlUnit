@@ -17,26 +17,27 @@
         </ResourceDictionary>
     </UserControl.Resources>
     <ScrollViewer VerticalScrollBarVisibility="Auto" Focusable="False">
-        <Grid Grid.IsSharedSizeScope="True" Margin="12">
+        <Grid Grid.IsSharedSizeScope="True">
             <Grid.ColumnDefinitions>
                 <ColumnDefinition />
-                <ColumnDefinition Width="12" />
+                <ColumnDefinition Width="auto"/>
                 <ColumnDefinition />
             </Grid.ColumnDefinitions>
+            <StackPanel Grid.Column="0">
+                <GroupBox Header="ファイル・フォルダ設定">
+                    <views:FileSettings DataContext="{Binding Files}" />
+                </GroupBox>
+                <GroupBox Header="監視設定">
+                    <views:MonitorSettings DataContext="{Binding Monitor}" />
+                </GroupBox>
+            </StackPanel>
+            <GridSplitter Grid.Column="1" Width="5" Style="{StaticResource HoverSplitterStyle}" />
             <StackPanel Grid.Column="2">
                 <GroupBox Header="VNA設定">
                     <views:VisaSettings DataContext="{Binding Vna}" />
                 </GroupBox>
                 <GroupBox Header="模擬ACU設定">
                     <views:SerialSettings DataContext="{Binding MockAcu}" />
-                </GroupBox>
-            </StackPanel>
-            <StackPanel Grid.Column="0">
-                <GroupBox Header="ファイル">
-                    <views:FileSettings DataContext="{Binding Files}" />
-                </GroupBox>
-                <GroupBox Header="監視">
-                    <views:MonitorSettings DataContext="{Binding Monitor}" />
                 </GroupBox>
             </StackPanel>
         </Grid>

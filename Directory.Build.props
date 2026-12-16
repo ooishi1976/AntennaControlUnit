@@ -13,6 +13,7 @@
 		<IncludeSourceRevisionInInformationalVersion>false</IncludeSourceRevisionInInformationalVersion>
 		<ImplicitUsings>enable</ImplicitUsings>
 		<NeutralLanguage>ja-JP</NeutralLanguage>
+		<RuntimeIdentifier>win-x64</RuntimeIdentifier>		
 	</PropertyGroup>
 	
 	<!-- Configrationによって設定を変える場合はここに設定を書く -->

@@ -2,7 +2,18 @@
   <Folder Name="/ソリューション項目/" />
   <Folder Name="/ソリューション項目/Docs/">
     <File Path="Directory.Build.props" />
+    <File Path="Docs/icon_sample2.ico" />
+    <File Path="Docs/icon_sample2.png" />
+    <File Path="Docs/REV試験_入力項目.md" />
+    <File Path="Docs/UIイメージ.txt" />
+    <File Path="Docs/データ保存の方針.md" />
+    <File Path="Docs/画面と全体の検討.md" />
+    <File Path="Docs/補正値書込_検討.md" />
+    <File Path="Docs/軸比補正・放射パターン・ビーム走査_入力項目.md" />
   </Folder>
   <Project Path="AntennaControlUnit/AntennaControlUnit.csproj" />
+  <Project Path="SetupAntennaControlUnit/SetupAntennaControlUnit.vdproj" Type="Installer">
+    <Build />
+  </Project>
   <Project Path="submodules/MwCommonTools/MwCommonTools/MwCommonTools.csproj" />
 </Solution>

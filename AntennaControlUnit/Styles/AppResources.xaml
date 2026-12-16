@@ -124,7 +124,7 @@
         <Setter Property="BorderThickness" Value="1,0,0,0" />
         <Setter Property="FocusVisualStyle" Value="{x:Null}" />
         <!-- 短い文字の項目でも、セグメントの幅をそろえる -->
-        <Setter Property="MinWidth" Value="48" />
+        <Setter Property="MinWidth" Value="60" />
         <!-- 項目の枠が文字より広いとき、文字を中央に置く -->
         <Setter Property="HorizontalContentAlignment" Value="Center" />
         <Style.Triggers>

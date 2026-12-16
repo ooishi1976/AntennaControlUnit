@@ -19,13 +19,15 @@
                                     <TextBlock Text="{Binding WindowTitle}"
                                                Style="{DynamicResource MaterialDesignHeadline4TextBlock}" />
                                 </Label>
-                                <Button HorizontalAlignment="Left" Width="42" Height="42" Margin="6,0" Padding="0"
+                                <Button HorizontalAlignment="Left" Margin="6,0" Padding="0"
+                                        Width="{DynamicResource HeaderIconSize}" Height="{DynamicResource HeaderIconSize}"
                                         Background="Transparent" BorderBrush="Transparent"
                                         Foreground="{DynamicResource SectionColor}"
                                         Style="{DynamicResource MaterialDesignFloatingActionButton}"
                                         ToolTip="戻る"
                                         Command="{Binding MoveBackCommand}">
-                                    <materialDesign:PackIcon Kind="ArrowLeft" Width="32" Height="32" />
+                                    <materialDesign:PackIcon Kind="ArrowLeft"
+                                                             Width="{DynamicResource HeaderIconSize}" Height="{DynamicResource HeaderIconSize}" />
                                 </Button>
                             </Grid>
                         </materialDesign:Card>
