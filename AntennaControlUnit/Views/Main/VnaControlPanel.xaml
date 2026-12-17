@@ -19,77 +19,82 @@
             </ResourceDictionary.MergedDictionaries>
         </ResourceDictionary>
     </UserControl.Resources>
-    <StackPanel>
-        <!-- 畳める枠。畳んだ時は、設定した周波数と出力電力の要約を出す -->
-        <controls:CollapsibleGroupBox Header="VNA設定" Style="{StaticResource CollapsibleGroupBoxStyle}"
-                                     IsExpanded="{Binding IsSettingExpanded}">
-            <controls:CollapsibleGroupBox.CollapsedContent>
-                <TextBlock Text="{Binding SettingSummary}" />
-            </controls:CollapsibleGroupBox.CollapsedContent>
+    <!-- 畳める枠。畳んだ時は、周波数と出力電力の要約と、RF出力を出す。
+         畳んでいても、RF出力の状態が見えて、切れるようにする -->
+    <controls:CollapsibleGroupBox Header="VNA設定" Style="{StaticResource CollapsibleGroupBoxStyle}"
+                                 IsExpanded="{Binding IsSettingExpanded}">
+        <controls:CollapsibleGroupBox.CollapsedContent>
+            <!-- 狭いときは要約を縮めて、RF出力を必ず見せる -->
             <Grid>
                 <Grid.ColumnDefinitions>
-                    <ColumnDefinition Width="auto" SharedSizeGroup="Caption1" />
                     <ColumnDefinition />
                     <ColumnDefinition Width="auto" />
                     <ColumnDefinition Width="auto" />
                 </Grid.ColumnDefinitions>
-                <Grid.RowDefinitions>
-                    <RowDefinition />
-                    <RowDefinition />
-                </Grid.RowDefinitions>
-
-                <TextBlock Grid.Row="0" Grid.Column="0" Text="周波数" />
-                <TextBox Style="{StaticResource SpacedTextBox}" Text="{Binding Frequency, UpdateSourceTrigger=PropertyChanged}" Grid.Row="0" Grid.Column="1" />
-                <TextBlock Grid.Row="0" Grid.Column="2" Text="MHz" />
-                <!-- VNAに設定して確認できたときだけ出す。入力を変えると消える -->
-                <materialDesign:PackIcon Grid.Row="0" Grid.Column="3" Kind="CheckCircleOutline">
-                    <materialDesign:PackIcon.Style>
-                        <Style TargetType="materialDesign:PackIcon" BasedOn="{StaticResource SmallIcon}">
-                            <Setter Property="Foreground" Value="{StaticResource NormalBgColor}" />
-                            <Style.Triggers>
-                                <DataTrigger Binding="{Binding IsFrequencyApplied}" Value="False">
-                                    <Setter Property="Visibility" Value="Hidden" />
-                                </DataTrigger>
-                            </Style.Triggers>
-                        </Style>
-                    </materialDesign:PackIcon.Style>
-                </materialDesign:PackIcon>
-
-                <TextBlock Grid.Row="1" Grid.Column="0" Text="出力電力" />
-                <TextBox Style="{StaticResource SpacedTextBox}" Text="{Binding OutputPower, UpdateSourceTrigger=PropertyChanged}" Grid.Row="1" Grid.Column="1" />
-                <TextBlock Grid.Row="1" Grid.Column="2" Text="dBm" />
-                <materialDesign:PackIcon Grid.Row="1" Grid.Column="3" Kind="CheckCircleOutline">
-                    <materialDesign:PackIcon.Style>
-                        <Style TargetType="materialDesign:PackIcon" BasedOn="{StaticResource SmallIcon}">
-                            <Setter Property="Foreground" Value="{StaticResource NormalBgColor}" />
-                            <Style.Triggers>
-                                <DataTrigger Binding="{Binding IsOutputPowerApplied}" Value="False">
-                                    <Setter Property="Visibility" Value="Hidden" />
-                                </DataTrigger>
-                            </Style.Triggers>
-                        </Style>
-                    </materialDesign:PackIcon.Style>
-                </materialDesign:PackIcon>
+                <TextBlock Grid.Column="0" Text="{Binding SettingSummary}" TextTrimming="CharacterEllipsis" />
+                <TextBlock Grid.Column="1" Text="RF出力" />
+                <ToggleButton Grid.Column="2" IsChecked="{Binding IsRfOutputOn}" />
             </Grid>
-        </controls:CollapsibleGroupBox>
-        <GroupBox Header="VNA操作">
-            <Grid >
+        </controls:CollapsibleGroupBox.CollapsedContent>
+        <Grid>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="auto" SharedSizeGroup="Caption1" />
+                <ColumnDefinition />
+                <ColumnDefinition Width="auto" />
+                <ColumnDefinition Width="auto" />
+            </Grid.ColumnDefinitions>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+                <!-- 出力電力のエラーの文が、ボタンに重ならないための余白 -->
+                <RowDefinition Height="12" />
+                <RowDefinition Height="Auto" />
+            </Grid.RowDefinitions>
+
+            <TextBlock Grid.Row="0" Grid.Column="0" Text="周波数" />
+            <TextBox Style="{StaticResource SpacedTextBox}" Text="{Binding Frequency, UpdateSourceTrigger=PropertyChanged}" Grid.Row="0" Grid.Column="1" />
+            <TextBlock Grid.Row="0" Grid.Column="2" Text="MHz" />
+            <!-- VNAに設定して確認できたときだけ出す。入力を変えると消える -->
+            <materialDesign:PackIcon Grid.Row="0" Grid.Column="3" Kind="CheckCircleOutline">
+                <materialDesign:PackIcon.Style>
+                    <Style TargetType="materialDesign:PackIcon" BasedOn="{StaticResource SmallIcon}">
+                        <Setter Property="Foreground" Value="{StaticResource NormalBgColor}" />
+                        <Style.Triggers>
+                            <DataTrigger Binding="{Binding IsFrequencyApplied}" Value="False">
+                                <Setter Property="Visibility" Value="Hidden" />
+                            </DataTrigger>
+                        </Style.Triggers>
+                    </Style>
+                </materialDesign:PackIcon.Style>
+            </materialDesign:PackIcon>
+
+            <TextBlock Grid.Row="1" Grid.Column="0" Text="出力電力" />
+            <TextBox Style="{StaticResource SpacedTextBox}" Text="{Binding OutputPower, UpdateSourceTrigger=PropertyChanged}" Grid.Row="1" Grid.Column="1" />
+            <TextBlock Grid.Row="1" Grid.Column="2" Text="dBm" />
+            <materialDesign:PackIcon Grid.Row="1" Grid.Column="3" Kind="CheckCircleOutline">
+                <materialDesign:PackIcon.Style>
+                    <Style TargetType="materialDesign:PackIcon" BasedOn="{StaticResource SmallIcon}">
+                        <Setter Property="Foreground" Value="{StaticResource NormalBgColor}" />
+                        <Style.Triggers>
+                            <DataTrigger Binding="{Binding IsOutputPowerApplied}" Value="False">
+                                <Setter Property="Visibility" Value="Hidden" />
+                            </DataTrigger>
+                        </Style.Triggers>
+                    </Style>
+                </materialDesign:PackIcon.Style>
+            </materialDesign:PackIcon>
+
+            <!-- RF出力は、畳んだときと同じ右端に置く -->
+            <Grid Grid.Row="3" Grid.Column="0" Grid.ColumnSpan="4">
                 <Grid.ColumnDefinitions>
-                    <ColumnDefinition Width="auto" SharedSizeGroup="Caption1" />
-                    <ColumnDefinition Width="auto" SharedSizeGroup="CommandButton" />
-                    <ColumnDefinition Width="auto"  />
-                    <ColumnDefinition Width="*"  />
+                    <ColumnDefinition />
+                    <ColumnDefinition Width="auto" />
+                    <ColumnDefinition Width="auto" />
                 </Grid.ColumnDefinitions>
-                <Grid.RowDefinitions>
-                    <RowDefinition Height="auto" />
-                </Grid.RowDefinitions>
-                
-                <TextBlock Grid.Row="0" Grid.Column="0" Text="設定送信" />
-                <Button Grid.Row="0" Grid.Column="1" Content="設定" Command="{Binding SendSettingCommand}" />
-
-                <TextBlock Grid.Row="0" Grid.Column="2" Text="RF出力" />
-                <ToggleButton Grid.Row="0" Grid.Column="3" IsChecked="{Binding IsRfOutputOn}" />
+                <Button Grid.Column="0" HorizontalAlignment="Left" Content="設定" Command="{Binding SendSettingCommand}" />
+                <TextBlock Grid.Column="1" Text="RF出力" />
+                <ToggleButton Grid.Column="2" IsChecked="{Binding IsRfOutputOn}" />
             </Grid>
-        </GroupBox>
-    </StackPanel>
+        </Grid>
+    </controls:CollapsibleGroupBox>
 </UserControl>

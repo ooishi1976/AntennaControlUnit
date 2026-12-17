@@ -76,7 +76,7 @@ public partial class VnaControlPanelViewModel : AbstractValidatableViewModel
     private bool CanSendSetting() => !HasErrors;
 
     /// <summary>
-    /// VNA設定の枠を展開しているか。画面を切り替えて、パネルを作り直しても保つ
+    /// VNAの枠を展開しているか。画面を切り替えて、パネルを作り直しても保つ
     /// </summary>
     [ObservableProperty]
     public partial bool IsSettingExpanded { get; set; } = true;
@@ -159,7 +159,7 @@ public partial class VnaControlPanelViewModel : AbstractValidatableViewModel
     public bool IsOutputPowerApplied => OutputPowerDbm is not null && OutputPowerDbm == AppliedOutputPowerDbm;
 
     /// <summary>
-    /// VNA設定の枠を畳んだときに見せる要約
+    /// VNAの枠を畳んだときに見せる要約
     /// </summary>
     public string SettingSummary => $"{ToDisplay(Frequency)} MHz / {ToDisplay(OutputPower)} dBm";
 
