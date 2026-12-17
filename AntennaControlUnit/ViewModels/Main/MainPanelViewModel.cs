@@ -231,7 +231,77 @@ public partial class MainPanelViewModel : AbstractMainPanelViewModel
     /// <inheritdoc/>
     protected override void Closing(CancelEventArgs e)
     {
+        if (AppStatus.IsBusy)
+        {
+            ContentService.ShowMessage(
+                $"{AppStatus.RunningKind.Message()}\n中断してから終了してください。",
+                title: AppStatus.WindowTitle,
+                type: MessageDialogTypes.OK,
+                status: MessageStatusTypes.Warning);
+            e.Cancel = true;
+        }
+        else
+        {
+            var onItems = GetOnItemNames();
+            if (0 < onItems.Count)
+            {
+                if (ConfirmTurnOffAndExit(onItems))
+                {
+                    TurnOffAll();
+                }
+                else
+                {
+                    e.Cancel = true;
+                }
+            }
+        }
+    }
 
+    /// <summary>
+    /// ONになっている電源とRFの名前を返す
+    /// </summary>
+    private List<string> GetOnItemNames()
+    {
+        var result = new List<string>();
+        if (vnaControlPanelViewModel.IsRfOutputOn)
+        {
+            result.Add("VNA RF出力");
+        }
+        if (ModuleSelectionPanelViewModel.IsRfIcRfOutputOn)
+        {
+            result.Add("RF-IC RF出力");
+        }
+        if (ModuleSelectionPanelViewModel.IsRfIcPowerOn)
+        {
+            result.Add("RF-IC 電源");
+        }
+        return result;
+    }
+
+    /// <summary>
+    /// ONになっているものを見せて、OFFにして終了してよいかを確かめる
+    /// </summary>
+    /// <param name="onItems">ONになっているものの名前</param>
+    /// <returns>終了するときはtrue</returns>
+    private bool ConfirmTurnOffAndExit(List<string> onItems)
+    {
+        var list = string.Join("\n", onItems.Select(x => $"・{x}"));
+        var result = ContentService.ShowMessage(
+            $"次の項目がONになっています。\n\n{list}\n\nすべてOFFにして終了しますか？",
+            title: AppStatus.WindowTitle,
+            type: MessageDialogTypes.YesNo,
+            status: MessageStatusTypes.Warning);
+        return result == DialogResults.Yes;
+    }
+
+    /// <summary>
+    /// VNAのRF、RF-ICのRF、RF-ICの電源の順にOFFにする
+    /// </summary>
+    private void TurnOffAll()
+    {
+        vnaControlPanelViewModel.IsRfOutputOn = false;
+        // 電源をOFFにすると、先にRF出力もOFFになる
+        ModuleSelectionPanelViewModel.IsRfIcPowerOn = false;
     }
 
     /// <inheritdoc/>

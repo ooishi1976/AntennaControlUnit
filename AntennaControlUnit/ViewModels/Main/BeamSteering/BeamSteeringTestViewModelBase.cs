@@ -1,3 +1,4 @@
+using AntennaControlUnit.Enums;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 
@@ -48,7 +49,7 @@ public abstract partial class BeamSteeringTestViewModelBase : ObservableObject
 
     partial void OnIsRunningChanged(bool value)
     {
-        appStatus.IsBusy = value;
+        appStatus.RunningKind = value ? RunningKinds.Test : RunningKinds.None;
         NotifyCommandStates();
     }
 

@@ -4,6 +4,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows;
+using AntennaControlUnit.Enums;
 using CommunityToolkit.Mvvm.ComponentModel;
 
 namespace AntennaControlUnit.ViewModels;
@@ -12,7 +13,6 @@ public partial class AppStatusModel : ObservableObject
 {
     /// <summary>
     /// Windowタイトル<br/>
-    /// Ku/Lで変わるため持たせてる。
     /// </summary>
     [ObservableProperty]
     public partial string WindowTitle { get; set; } = string.Empty;
@@ -25,13 +25,18 @@ public partial class AppStatusModel : ObservableObject
     public partial Window? MainWindow { get; set; } = null;
 
     /// <summary>
-    /// 試験や書込みを実行中か。<br />
-    /// 実行中は、実行中の処理を止めてからでないと、画面や機器の操作を変えられない。
-    /// 実行する側が立てて、終わったら下ろす。
+    /// 実行中の処理の種別。実行する側が入れて、終わったら None に戻す
     /// </summary>
     [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(IsBusy))]
     [NotifyPropertyChangedFor(nameof(IsIdle))]
-    public partial bool IsBusy { get; set; } = false;
+    public partial RunningKinds RunningKind { get; set; } = RunningKinds.None;
+
+    /// <summary>
+    /// 試験や書込みを実行中か。<br />
+    /// 実行中は、実行中の処理を止めてからでないと、画面や機器の操作を変えられない。
+    /// </summary>
+    public bool IsBusy => RunningKind != RunningKinds.None;
 
     /// <summary>
     /// 実行中ではないか。画面の部品を、実行中は押せなくするときに結ぶ

@@ -92,7 +92,7 @@ public partial class RevResultPanelViewModel : RevViewViewModelBase
 
     partial void OnIsWritingChanged(bool value)
     {
-        appStatus.IsBusy = value;
+        appStatus.RunningKind = value ? RunningKinds.Write : RunningKinds.None;
     }
 
     /// <summary>

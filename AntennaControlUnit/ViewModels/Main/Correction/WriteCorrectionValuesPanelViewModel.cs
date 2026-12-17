@@ -6,6 +6,7 @@ using System.Linq;
 using System.Text;
 using System.Windows;
 using System.Windows.Data;
+using AntennaControlUnit.Enums;
 using AntennaControlUnit.Models;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
@@ -83,7 +84,7 @@ public partial class WriteCorrectionValuesPanelViewModel : ObservableObject
 
     partial void OnIsWritingCorretcionValueChanged(bool value)
     {
-        appStatus.IsBusy = value;
+        appStatus.RunningKind = value ? RunningKinds.Write : RunningKinds.None;
     }
 
     /// <summary>

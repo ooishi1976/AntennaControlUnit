@@ -200,7 +200,7 @@ public partial class RevTestPanelViewModel : RevViewViewModelBase
 
     partial void OnIsRunningChanged(bool value)
     {
-        appStatus.IsBusy = value;
+        appStatus.RunningKind = value ? RunningKinds.Test : RunningKinds.None;
         ElementMap.CanSelectTarget = !value;
     }
 
