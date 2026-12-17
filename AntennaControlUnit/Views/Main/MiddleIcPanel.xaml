@@ -74,11 +74,19 @@
                 </Grid.RowDefinitions>
 
                 <TextBlock Grid.Row="0" Grid.Column="0" Text="利得" />
-                <TextBox Style="{StaticResource SpacedTextBox}" Grid.Row="0" Grid.Column="1" Text="{Binding CommonGain}" />
+                <materialDesign:DecimalUpDown Style="{StaticResource SpacedDecimalUpDown}" Grid.Row="0" Grid.Column="1"
+                                              Value="{Binding CommonGain}"
+                                              Minimum="0"
+                                              Maximum="{x:Static models:MiddleIcPanelViewModel.GainMax}"
+                                              ValueStep="{x:Static models:MiddleIcPanelViewModel.GainStep}" />
                 <TextBlock Grid.Row="0" Grid.Column="2" Text="dB" />
 
                 <TextBlock Grid.Row="1" Grid.Column="0" Text="位相" />
-                <TextBox Style="{StaticResource SpacedTextBox}" Grid.Row="1" Grid.Column="1" Text="{Binding CommonPhase}" />
+                <materialDesign:DecimalUpDown Style="{StaticResource SpacedDecimalUpDown}" Grid.Row="1" Grid.Column="1"
+                                              Value="{Binding CommonPhase}"
+                                              Minimum="0"
+                                              Maximum="{x:Static models:MiddleIcPanelViewModel.PhaseMax}"
+                                              ValueStep="{x:Static models:MiddleIcPanelViewModel.PhaseStep}" />
                 <TextBlock Grid.Row="1" Grid.Column="2" Text="°" />
             </Grid>
 

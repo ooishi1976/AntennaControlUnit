@@ -72,6 +72,14 @@
         <Setter Property="Margin" Value="0, 4" />
     </Style>
 
+    <!-- 刻みのある数値の入力欄。高さと余白を、SpacedTextBoxにそろえる -->
+    <Style x:Key="SpacedDecimalUpDown" TargetType="materialDesign:DecimalUpDown"
+           BasedOn="{StaticResource {x:Type materialDesign:DecimalUpDown}}">
+        <Setter Property="Height" Value="{StaticResource ControlHeight}" />
+        <Setter Property="Margin" Value="0, 4" />
+        <Setter Property="VerticalContentAlignment" Value="Center" />
+    </Style>
+
     <!-- ファイルやフォルダのパスを入れる入力欄(参照ボタンのある欄)。
          入力していないときはパスの末尾を見せる -->
     <Style x:Key="PathTextBox" TargetType="TextBox" BasedOn="{StaticResource SpacedTextBox}">

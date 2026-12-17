@@ -1,4 +1,5 @@
-﻿using System.Collections.Generic;
+﻿using System;
+using System.Collections.Generic;
 using System.Linq;
 using AntennaControlUnit.Enums;
 using AntennaControlUnit.Models;
@@ -16,6 +17,28 @@ public partial class MiddleIcPanelViewModel : ObservableObject
     /// Middle ICの有効portの数(DUT諸元)
     /// </summary>
     private const int PortCount = 56;
+
+    // 利得と位相の範囲は、RF-ICの諸元(表10.4)に合わせた仮の値。Middle ICにも当てはまるかは未確認
+
+    /// <summary>
+    /// 利得の刻み[dB]
+    /// </summary>
+    public const decimal GainStep = 0.4M;
+
+    /// <summary>
+    /// 利得の上限[dB]。0から0.4刻みで64状態
+    /// </summary>
+    public const decimal GainMax = 25.2M;
+
+    /// <summary>
+    /// 位相の刻み[deg]
+    /// </summary>
+    public const decimal PhaseStep = 11.25M;
+
+    /// <summary>
+    /// 位相の上限[deg]。0から11.25刻みで32状態
+    /// </summary>
+    public const decimal PhaseMax = 348.75M;
 
     /// <summary>
     /// 枠を展開しているか。画面を切り替えて、パネルを作り直しても保つ
@@ -44,14 +67,32 @@ public partial class MiddleIcPanelViewModel : ObservableObject
     /// </summary>
     [ObservableProperty]
     [NotifyPropertyChangedFor(nameof(Summary))]
-    public partial decimal CommonGain { get; set; } = 0M;
+    public partial decimal CommonGain { get; set; } = 0.0M;
 
     /// <summary>
     /// 一括で指定する位相[deg]
     /// </summary>
     [ObservableProperty]
     [NotifyPropertyChangedFor(nameof(Summary))]
-    public partial decimal CommonPhase { get; set; } = 0M;
+    public partial decimal CommonPhase { get; set; } = 0.00M;
+
+    partial void OnCommonGainChanged(decimal value)
+    {
+        CommonGain = RoundToStep(value, GainStep);
+    }
+
+    partial void OnCommonPhaseChanged(decimal value)
+    {
+        CommonPhase = RoundToStep(value, PhaseStep);
+    }
+
+    /// <summary>
+    /// 設定できる値だけになるように、いちばん近い刻みの値にそろえる
+    /// </summary>
+    private static decimal RoundToStep(decimal value, decimal step)
+    {
+        return Math.Round(value / step, MidpointRounding.AwayFromZero) * step;
+    }
 
     /// <summary>
     /// 枠を畳んだときに見せる要約
