@@ -52,6 +52,8 @@ public partial class RfIcStatusPanelViewModel : ObservableObject
     /// 状態を取得できているか。通信異常の間はfalseにして、古い温度を出さない
     /// </summary>
     [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(AcuStatus))]
+    [NotifyPropertyChangedFor(nameof(AcuStatusText))]
     [NotifyPropertyChangedFor(nameof(AntennaStatus))]
     [NotifyPropertyChangedFor(nameof(AntennaStatusText))]
     public partial bool IsMonitoring { get; set; } = true;
@@ -77,6 +79,16 @@ public partial class RfIcStatusPanelViewModel : ObservableObject
         sensorsByModule.Clear();
         ShowSelectedModule();
     }
+
+    /// <summary>
+    /// ACU(G01は模擬ACU)との通信の状態。NGが異常、それ以外は正常
+    /// </summary>
+    public DeviceStatus AcuStatus => IsMonitoring ? DeviceStatus.Off : DeviceStatus.NG;
+
+    /// <summary>
+    /// ACUとの通信の状態の表示
+    /// </summary>
+    public string AcuStatusText => IsMonitoring ? "正常" : "異常";
 
     /// <summary>
     /// 空中線の状態(要求機能 6-2)。NGが異常、Noneは取得できず不明、それ以外は正常。

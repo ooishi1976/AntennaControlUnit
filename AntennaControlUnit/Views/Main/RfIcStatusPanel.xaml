@@ -17,8 +17,10 @@
             </ResourceDictionary.MergedDictionaries>
             <converter:EnabledValueConverter x:Key="EnabledValueConverter" />
 
-            <!-- 空中線の状態と、温度センサのセルで、見た目をそろえる -->
+            <!-- ACUとの通信、空中線の状態、温度センサのセルで、見た目をそろえる -->
             <Style x:Key="StatusCellStyle" TargetType="controls:SingleStatusIndicator">
+                <!-- セルどうしの隙間 -->
+                <Setter Property="Margin" Value="1" />
                 <Setter Property="MinWidth" Value="68" />
                 <!-- 上下の隙間を足して1段45。折り返したときに、2段で下のScrollViewerのMaxHeight(90)にぴったり収まる -->
                 <Setter Property="Height" Value="43" />
@@ -35,12 +37,19 @@
         </ResourceDictionary>
     </UserControl.Resources>
     <DockPanel>
-        <!-- 空中線の状態。温度センサのセルの左に、下をそろえて置く -->
-        <controls:SingleStatusIndicator DockPanel.Dock="Left" VerticalAlignment="Bottom" Margin="1,1,8,1"
-                                        Style="{StaticResource StatusCellStyle}"
-                                        Header="空中線"
-                                        Status="{Binding AntennaStatus}"
-                                        Text="{Binding AntennaStatusText}" />
+        <!-- いつも見せておく状態。温度センサと一緒にスクロールしないように、外に出す。
+             温度センサのセルの左に、少し離して、下をそろえて置く -->
+        <StackPanel DockPanel.Dock="Left" Orientation="Horizontal" VerticalAlignment="Bottom" Margin="0,0,7,0">
+            <!-- ACUとの通信の状態。空中線の扱いが変わっても残せるように、別のセルにする -->
+            <controls:SingleStatusIndicator Style="{StaticResource StatusCellStyle}"
+                                            Header="ACU通信"
+                                            Status="{Binding AcuStatus}"
+                                            Text="{Binding AcuStatusText}" />
+            <controls:SingleStatusIndicator Style="{StaticResource StatusCellStyle}"
+                                            Header="空中線"
+                                            Status="{Binding AntennaStatus}"
+                                            Text="{Binding AntennaStatusText}" />
+        </StackPanel>
 
         <Grid>
             <TextBlock VerticalAlignment="Center" Margin="6" Text="このモジュールに温度センサはありません">
@@ -61,11 +70,6 @@
             <ScrollViewer MaxHeight="90" VerticalAlignment="Bottom" Focusable="False"
                           VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
                 <ItemsControl ItemsSource="{Binding RfIcStatusItems}">
-                    <ItemsControl.ItemContainerStyle>
-                        <Style TargetType="ContentPresenter">
-                            <Setter Property="Margin" Value="1" />
-                        </Style>
-                    </ItemsControl.ItemContainerStyle>
                     <ItemsControl.ItemsPanel>
                         <ItemsPanelTemplate>
                             <WrapPanel />
