@@ -15,7 +15,7 @@
             <BooleanToVisibilityConverter x:Key="BooleanToVisibilityConverter" />
         </ResourceDictionary>
     </UserControl.Resources>
-    <!-- 軸比補正と放射パターンの中央。出す内容が決まるまでは、実行中だけ表示する。
+    <!-- 軸比補正とビーム走査の中央。出す内容が決まるまでは、実行中だけ表示する。
          終わるまでの時間が分からないため、件数ではなく回り続ける円にする -->
     <StackPanel VerticalAlignment="Center"
                 Visibility="{Binding IsRunning, Converter={StaticResource BooleanToVisibilityConverter}}">

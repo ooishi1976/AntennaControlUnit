@@ -22,7 +22,7 @@ public enum TestMenus
     AxialRatioCorrection = 2,
 
     /// <summary>
-    /// 放射パターン試験
+    /// ビーム走査
     /// </summary>
     BeamSteering = 3,
 

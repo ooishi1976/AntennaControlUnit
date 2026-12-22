@@ -425,9 +425,9 @@ public partial class MainPanelViewModel : AbstractMainPanelViewModel
             },
             new OptionMenuItem()
             {
-                Name = "放射パターン",
-                IconKind = MaterialDesignThemes.Wpf.PackIconKind.Radar,
-                Command = ShowRadiationPatternTestCommand,
+                Name = "ビーム走査",
+                IconKind = MaterialDesignThemes.Wpf.PackIconKind.SatelliteUplink,
+                Command = ShowBeamSteeringTestCommand,
                 Group = TestMenuGroupTest
             },
             new OptionMenuItem()
@@ -488,11 +488,11 @@ public partial class MainPanelViewModel : AbstractMainPanelViewModel
     }
 
     [RelayCommand]
-    private void ShowRadiationPatternTest()
+    private void ShowBeamSteeringTest()
     {
         ShowDevicePanels(showVna: true);
-        ContentService.Navigate<RadiationPatternTestPanel, RadiationPatternTestPanelViewModel>(nameof(TestPanel));
-        ContentService.Navigate<BeamSteeringViewPanel, RadiationPatternTestPanelViewModel>(nameof(CenterPanel));
+        ContentService.Navigate<BeamSteeringTestPanel, BeamSteeringTestPanelViewModel>(nameof(TestPanel));
+        ContentService.Navigate<BeamSteeringViewPanel, BeamSteeringTestPanelViewModel>(nameof(CenterPanel));
     }
 
     [RelayCommand]

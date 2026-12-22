@@ -5,7 +5,7 @@ using CommunityToolkit.Mvvm.Input;
 namespace AntennaControlUnit.ViewModels.Main;
 
 /// <summary>
-/// ビーム走査を使う試験(軸比補正、放射パターン)の、共通のViewModel。
+/// ビーム走査の部品を使う試験(軸比補正、ビーム走査)の、共通のViewModel。
 /// 右の試験パネルと、中央の実行中の表示で同じインスタンスを使う。
 /// </summary>
 public abstract partial class BeamSteeringTestViewModelBase : ObservableObject

@@ -41,7 +41,7 @@ public partial class App : AppBase
         services.AddTransient<RevTestControlPanel>();
         services.AddTransient<RevResultControlPanel>();
         services.AddTransient<AxialRatioCorrectionTestPanel>();
-        services.AddTransient<RadiationPatternTestPanel>();
+        services.AddTransient<BeamSteeringTestPanel>();
         services.AddTransient<WriteCorrectionValuesPanel>();
         services.AddTransient<CorrectionTableViewPanel>();
         services.AddTransient<BeamSteeringViewPanel>();
@@ -68,10 +68,10 @@ public partial class App : AppBase
         services.AddSingleton<RevTestPanelViewModel>();
         services.AddSingleton<RevResultPanelViewModel>();
         services.AddSingleton<AxialRatioCorrectionTestPanelViewModel>();
-        services.AddSingleton<RadiationPatternTestPanelViewModel>();
+        services.AddSingleton<BeamSteeringTestPanelViewModel>();
         // ビーム走査の部品は、使う試験パネルごとに別のインスタンスにする
         services.AddTransient<BeamSteeringControlViewModel>();
-        // Middle ICの指定値は、軸比補正と放射パターンで共通
+        // Middle ICの指定値は、軸比補正とビーム走査で共通
         services.AddSingleton<MiddleIcPanelViewModel>();
         services.AddSingleton<WriteCorrectionValuesPanelViewModel>();
         services.AddSingleton<PolarizationSwitchPanelViewModel>();

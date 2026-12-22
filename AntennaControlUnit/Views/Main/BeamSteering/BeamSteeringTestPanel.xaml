@@ -1,4 +1,4 @@
-﻿<UserControl x:Class="AntennaControlUnit.Views.Main.RadiationPatternTestPanel"
+﻿<UserControl x:Class="AntennaControlUnit.Views.Main.BeamSteeringTestPanel"
              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
@@ -8,7 +8,7 @@
              xmlns:views="clr-namespace:AntennaControlUnit.Views.Main"
              xmlns:models="clr-namespace:AntennaControlUnit.ViewModels.Main"
              mc:Ignorable="d"
-             d:DataContext="{d:DesignInstance models:RadiationPatternTestPanelViewModel, IsDesignTimeCreatable=False}"
+             d:DataContext="{d:DesignInstance models:BeamSteeringTestPanelViewModel, IsDesignTimeCreatable=False}"
              d:DesignHeight="1020" d:DesignWidth="500">
     <UserControl.Resources>
         <ResourceDictionary>
@@ -18,7 +18,7 @@
         </ResourceDictionary>
     </UserControl.Resources>
     <StackPanel>
-        <!-- 放射パターン試験は、ビーム走査(条件を切り替えて実行)のあと、外部システムで測定する -->
+        <!-- 条件を切り替えてビーム走査を実行する。放射パターンは、外部システムで測定する -->
         <views:MiddleIcPanel DataContext="{Binding MiddleIc}"
                              IsEnabled="{Binding DataContext.CanEditInput, RelativeSource={RelativeSource AncestorType=UserControl}}" />
         <views:BeamSteeringControl />

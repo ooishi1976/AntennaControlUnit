@@ -15,9 +15,9 @@ namespace AntennaControlUnit.Views.Main;
 /// <summary>
 /// RadiatationPatternTestPanel.xaml の相互作用ロジック
 /// </summary>
-public partial class RadiationPatternTestPanel : UserControl
+public partial class BeamSteeringTestPanel : UserControl
 {
-    public RadiationPatternTestPanel()
+    public BeamSteeringTestPanel()
     {
         InitializeComponent();
     }
