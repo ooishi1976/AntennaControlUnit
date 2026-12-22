@@ -20,6 +20,8 @@
             <!-- 空中線の状態と、温度センサのセルで、見た目をそろえる -->
             <Style x:Key="StatusCellStyle" TargetType="controls:SingleStatusIndicator">
                 <Setter Property="MinWidth" Value="68" />
+                <!-- 上下の隙間を足して1段45。折り返したときに、2段で下のScrollViewerのMaxHeight(90)にぴったり収まる -->
+                <Setter Property="Height" Value="43" />
                 <Setter Property="HeaderBackground" Value="{StaticResource HeaderBgColor}" />
                 <Setter Property="HeaderForeground" Value="{StaticResource HeaderFgColor}" />
                 <Setter Property="ErrorColor" Value="{StaticResource ErrorBgColor}" />
