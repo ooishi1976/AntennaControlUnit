@@ -441,7 +441,7 @@ public partial class MainPanelViewModel : AbstractMainPanelViewModel
             {
                 Name = "補正値書込",
                 IconKind = MaterialDesignThemes.Wpf.PackIconKind.Memory,
-                Command = ShowWriteWriteCorrectionValuesCommand,
+                Command = ShowWriteCorrectionValuesCommand,
                 Group = TestMenuGroupWrite
             },
             new OptionMenuItem()
@@ -505,7 +505,7 @@ public partial class MainPanelViewModel : AbstractMainPanelViewModel
     }
 
     [RelayCommand]
-    private void ShowWriteWriteCorrectionValues()
+    private void ShowWriteCorrectionValues()
     {
         // 補正値の書込みにVNAは使わないため、隠す
         ShowDevicePanels(showVna: false);
