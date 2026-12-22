@@ -17,6 +17,7 @@
     </UserControl.Resources>
     <GroupBox Header="ビーム走査">
         <StackPanel>
+        <!-- 偏波は、画面の上部で選んだものを使うため、ここには置かない -->
         <!-- 実行中は、入力欄を押せなくする。「中断」は押せるよう、ボタンは別のGridに置く -->
         <Grid IsEnabled="{Binding CanEditInput}">
             <Grid.ColumnDefinitions>
@@ -25,7 +26,6 @@
                 <ColumnDefinition Width="auto" SharedSizeGroup="Unit" />
             </Grid.ColumnDefinitions>
             <Grid.RowDefinitions>
-                <RowDefinition Height="Auto" />
                 <RowDefinition Height="Auto" />
                 <RowDefinition Height="Auto" />
                 <RowDefinition Height="Auto" />
@@ -78,16 +78,8 @@
             <TextBox Style="{StaticResource SpacedTextBox}" Grid.Row="6" Grid.Column="1" />
             <TextBlock Grid.Row="6" Grid.Column="2" Text="°" Grid.ColumnSpan="2" />
 
-            <!-- 偏波。左旋と右旋でよいかは顧客に確認中。左の項目が左旋、右の項目が右旋 -->
-            <TextBlock Grid.Row="7" Grid.Column="0" Text="偏波" />
+            <TextBlock Grid.Row="7" Grid.Column="0" Text="軸比補正機能" />
             <ListBox Grid.Row="7" Grid.Column="1" Grid.ColumnSpan="2" HorizontalAlignment="Left"
-                     Style="{StaticResource CommonSegmentedListBox}" SelectedIndex="0">
-                <ListBoxItem Content="左旋" />
-                <ListBoxItem Content="右旋" />
-            </ListBox>
-
-            <TextBlock Grid.Row="8" Grid.Column="0" Text="軸比補正機能" />
-            <ListBox Grid.Row="8" Grid.Column="1" Grid.ColumnSpan="2" HorizontalAlignment="Left"
                      Style="{StaticResource CommonSegmentedListBox}" SelectedIndex="0">
                 <ListBoxItem Content="なし" />
                 <ListBoxItem Content="あり" />

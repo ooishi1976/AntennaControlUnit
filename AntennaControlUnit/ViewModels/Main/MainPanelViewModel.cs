@@ -40,11 +40,6 @@ public partial class MainPanelViewModel : AbstractMainPanelViewModel
     private const string TestMenuGroupWrite = "ReadWrite";
 
     /// <summary>
-    /// テストメニューのグループ名: 切り替え。試験とは独立した機能
-    /// </summary>
-    private const string TestMenuGroupSwitch = "Switch";
-
-    /// <summary>
     /// オプションメニューのグループ名: モック用の仮の項目
     /// </summary>
     private const string OptionMenuGroupMock = "Mock";
@@ -444,13 +439,6 @@ public partial class MainPanelViewModel : AbstractMainPanelViewModel
                 Command = ShowWriteWriteCorrectionValuesCommand,
                 Group = TestMenuGroupWrite
             },
-            new OptionMenuItem()
-            {
-                Name = "偏波切替",
-                IconKind = MaterialDesignThemes.Wpf.PackIconKind.SwapHorizontalCircleOutline,
-                Command = ShowPolarizationSwitchCommand,
-                Group = TestMenuGroupSwitch
-            },
         ];
     }
 
@@ -513,15 +501,5 @@ public partial class MainPanelViewModel : AbstractMainPanelViewModel
         writeCorrectionValuesPanelViewModel.SelectedRow = null;
         ContentService.Navigate<WriteCorrectionValuesPanel, WriteCorrectionValuesPanelViewModel>(nameof(TestPanel));
         ContentService.Navigate<CorrectionTableViewPanel, WriteCorrectionValuesPanelViewModel>(nameof(CenterPanel));
-    }
-
-    [RelayCommand]
-    private void ShowPolarizationSwitch()
-    {
-        // 偏波の切り替えにVNAは使わないため、隠す
-        ShowDevicePanels(showVna: false);
-        ContentService.Navigate<PolarizationSwitchPanel, PolarizationSwitchPanelViewModel>(nameof(TestPanel));
-        // 中央に出すものは無い
-        CenterPanel = null;
     }
 }

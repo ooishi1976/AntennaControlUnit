@@ -36,6 +36,8 @@ public partial class ModuleSelectionPanelViewModel : ObservableObject
     /// 選んでいる種類
     /// </summary>
     [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(IsKaBand))]
+    [NotifyPropertyChangedFor(nameof(SelectedPolarization))]
     public partial ModuleKinds SelectedKind { get; set; } = ModuleKinds.Kind1;
 
     /// <summary>
@@ -43,6 +45,45 @@ public partial class ModuleSelectionPanelViewModel : ObservableObject
     /// </summary>
     [ObservableProperty]
     public partial ModuleGroups SelectedGroup { get; set; } = ModuleGroups.Group1;
+
+    /// <summary>
+    /// 偏波の選択肢
+    /// </summary>
+    public Dictionary<PolarizationTypes, string> PolarizationItems { get; } = new()
+    {
+        { PolarizationTypes.LeftHanded, PolarizationTypes.LeftHanded.Name() },
+        { PolarizationTypes.RightHanded, PolarizationTypes.RightHanded.Name() },
+    };
+
+    /// <summary>
+    /// 種類ごとの偏波。送信と受信を個別に切り替えるため、種類ごとに覚えておく(要求機能 6-5)
+    /// </summary>
+    private readonly Dictionary<ModuleKinds, PolarizationTypes> polarizations = new()
+    {
+        { ModuleKinds.Kind1, PolarizationTypes.LeftHanded },
+        { ModuleKinds.Kind2, PolarizationTypes.LeftHanded },
+        { ModuleKinds.Kind3, PolarizationTypes.LeftHanded },
+        { ModuleKinds.Kind4, PolarizationTypes.LeftHanded },
+    };
+
+    /// <summary>
+    /// 選んでいる種類の偏波。ビーム走査の位相の計算にも使う。
+    /// 通信仕様が未定のため、モックでは選択を覚えるだけで、装置には送らない
+    /// </summary>
+    public PolarizationTypes SelectedPolarization
+    {
+        get => polarizations[SelectedKind];
+        set
+        {
+            polarizations[SelectedKind] = value;
+            OnPropertyChanged();
+        }
+    }
+
+    /// <summary>
+    /// 選んでいるモジュールがKa帯か。偏波を切り替えられるのはKa帯だけ
+    /// </summary>
+    public bool IsKaBand => SelectedKind is ModuleKinds.Kind1 or ModuleKinds.Kind2;
 
     /// <summary>
     /// RF-ICの電源がONか

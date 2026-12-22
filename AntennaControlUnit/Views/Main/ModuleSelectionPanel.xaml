@@ -6,7 +6,7 @@
              xmlns:models="clr-namespace:AntennaControlUnit.ViewModels.Main"
              mc:Ignorable="d"
              d:DataContext="{d:DesignInstance models:ModuleSelectionPanelViewModel, IsDesignTimeCreatable=False}"
-             d:DesignHeight="90" d:DesignWidth="360">
+             d:DesignHeight="90" d:DesignWidth="500">
     <UserControl.Resources>
         <ResourceDictionary>
             <ResourceDictionary.MergedDictionaries>
@@ -14,7 +14,7 @@
             </ResourceDictionary.MergedDictionaries>
         </ResourceDictionary>
     </UserControl.Resources>
-    <!-- 左で対象のモジュールを選び、右でそのモジュールの電源とRFを操作する -->
+    <!-- 左で対象のモジュールを選び、右でそのモジュールの電源とRFと偏波を操作する -->
     <Grid TextElement.FontSize="{StaticResource BodyFontSize}" VerticalAlignment="Bottom">
         <Grid.Resources>
             <Style TargetType="TextBlock" BasedOn="{StaticResource CaptionTextBlock}"/>
@@ -23,6 +23,9 @@
             </Style>
         </Grid.Resources>
         <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="Auto" />
+            <ColumnDefinition Width="Auto" />
+            <ColumnDefinition Width="12" />
             <ColumnDefinition Width="Auto" />
             <ColumnDefinition Width="Auto" />
             <ColumnDefinition Width="12" />
@@ -56,5 +59,15 @@
         <!-- 電源を入れてから、RF出力を入れる(図10.2) -->
         <ToggleButton Grid.Row="1" Grid.Column="4" IsChecked="{Binding IsRfIcRfOutputOn}"
                       IsEnabled="{Binding IsRfIcPowerOn}" />
+
+        <!-- 偏波はKa帯だけ。X帯のときも、幅が変わらないように、消さずに押せなくする -->
+        <TextBlock Grid.Row="1" Grid.Column="6" Text="偏波" />
+        <ListBox Grid.Row="1" Grid.Column="7" VerticalAlignment="Center"
+                 Style="{StaticResource CommonSegmentedListBox}"
+                 ItemsSource="{Binding PolarizationItems}"
+                 SelectedValue="{Binding SelectedPolarization}"
+                 SelectedValuePath="Key"
+                 DisplayMemberPath="Value"
+                 IsEnabled="{Binding IsKaBand}" />
     </Grid>
 </UserControl>
