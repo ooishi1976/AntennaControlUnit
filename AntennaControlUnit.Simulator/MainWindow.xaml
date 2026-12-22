@@ -1,0 +1,96 @@
+﻿<Window x:Class="AntennaControlUnit.Simulator.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:common="clr-namespace:MwCommonTools.Simulator.ViewModels;assembly=MwCommonTools.Simulator"
+        Title="Antenna Control Unit シミュレータ" Height="600" Width="900">
+    <Window.Resources>
+        <Style TargetType="Button">
+            <Setter Property="Margin" Value="0,0,6,6" />
+            <Setter Property="Padding" Value="10,4" />
+        </Style>
+        <Style TargetType="TextBlock">
+            <Setter Property="VerticalAlignment" Value="Center" />
+        </Style>
+        <Style TargetType="TextBox">
+            <Setter Property="VerticalContentAlignment" Value="Center" />
+            <Setter Property="Margin" Value="0,0,6,6" />
+        </Style>
+        <Style x:Key="LogBox" TargetType="TextBox">
+            <Setter Property="IsReadOnly" Value="True" />
+            <Setter Property="FontFamily" Value="Consolas" />
+            <Setter Property="VerticalScrollBarVisibility" Value="Auto" />
+            <Setter Property="HorizontalScrollBarVisibility" Value="Auto" />
+        </Style>
+        <Style x:Key="RunButton" TargetType="Button" BasedOn="{StaticResource {x:Type Button}}">
+            <Setter Property="Content" Value="開始" />
+            <Style.Triggers>
+                <DataTrigger Binding="{Binding IsRunning}" Value="True">
+                    <Setter Property="Content" Value="停止" />
+                </DataTrigger>
+            </Style.Triggers>
+        </Style>
+    </Window.Resources>
+
+    <TabControl Margin="8">
+        <TabItem Header="VNA (N5244B)">
+            <DockPanel Margin="8" DataContext="{Binding Vna}">
+                <StackPanel DockPanel.Dock="Top">
+                    <!-- 待ち受け -->
+                    <StackPanel Orientation="Horizontal">
+                        <TextBlock Text="TCPポート" Margin="0,0,6,6" />
+                        <TextBox Width="70" Text="{Binding Port}"
+                                 IsEnabled="{Binding IsRunning, Converter={x:Static common:InverseBooleanConverter.Instance}}" />
+                        <TextBlock Text="応答遅延(ms)" Margin="6,0,6,6" />
+                        <TextBox Width="60" Text="{Binding ResponseDelayMs, UpdateSourceTrigger=PropertyChanged}" />
+                        <Button Style="{StaticResource RunButton}" Command="{Binding ToggleCommand}" Width="60" />
+                        <TextBlock Text="アプリのVISAアドレス: " Margin="12,0,0,6" />
+                        <TextBox Text="{Binding VisaAddress, Mode=OneWay}" IsReadOnly="True" Width="240" />
+                    </StackPanel>
+                    <TextBlock Text="{Binding ErrorMessage}" Foreground="Red" TextWrapping="Wrap" Margin="0,0,0,6" />
+
+                    <!-- 状態 -->
+                    <Grid Margin="0,0,0,8">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto" />
+                            <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
+                        <Grid.RowDefinitions>
+                            <RowDefinition />
+                            <RowDefinition />
+                            <RowDefinition />
+                            <RowDefinition />
+                        </Grid.RowDefinitions>
+                        <TextBlock Grid.Row="0" Text="チャネル " VerticalAlignment="Top" />
+                        <TextBlock Grid.Row="0" Grid.Column="1" Text="{Binding ChannelText}" FontWeight="Bold" TextWrapping="Wrap" />
+                        <TextBlock Grid.Row="1" Text="測定 " VerticalAlignment="Top" />
+                        <TextBlock Grid.Row="1" Grid.Column="1" Text="{Binding MeasurementText}" FontWeight="Bold" TextWrapping="Wrap" />
+                        <TextBlock Grid.Row="2" Text="RF出力 " />
+                        <TextBlock Grid.Row="2" Grid.Column="1" Text="{Binding RfOutputText}" FontWeight="Bold" />
+                        <TextBlock Grid.Row="3" Text="エラーキュー " />
+                        <TextBlock Grid.Row="3" Grid.Column="1" Text="{Binding ErrorQueueText}" FontWeight="Bold" />
+                    </Grid>
+
+                    <!-- 返す値 -->
+                    <StackPanel Orientation="Horizontal">
+                        <TextBlock Text="測定で返す透過係数レベル(dB)" Margin="0,0,6,6" />
+                        <TextBox Width="70" Text="{Binding TransmissionLevelDb, UpdateSourceTrigger=PropertyChanged}" />
+                        <TextBlock Text="出力電力の範囲(dBm)" Margin="12,0,6,6" />
+                        <TextBox Width="60" Text="{Binding MinPowerDbm, UpdateSourceTrigger=PropertyChanged}" />
+                        <TextBlock Text="～" Margin="0,0,6,6" />
+                        <TextBox Width="60" Text="{Binding MaxPowerDbm, UpdateSourceTrigger=PropertyChanged}" />
+                    </StackPanel>
+
+                    <!-- 通信の失敗 -->
+                    <StackPanel Orientation="Horizontal">
+                        <TextBlock Text="失敗させるコマンド(前方一致)" Margin="0,0,6,6" />
+                        <TextBox Width="160" Text="{Binding FaultCommand, UpdateSourceTrigger=PropertyChanged}" />
+                        <CheckBox Content="接続を切る(外すと、返事を返さない)" IsChecked="{Binding IsFaultDisconnect}"
+                                  VerticalAlignment="Center" Margin="0,0,6,6" />
+                        <Button Content="ログ消去" Command="{Binding ClearLogCommand}" />
+                    </StackPanel>
+                </StackPanel>
+                <TextBox Style="{StaticResource LogBox}" Text="{Binding LogText, Mode=OneWay}" TextChanged="LogText_TextChanged" />
+            </DockPanel>
+        </TabItem>
+    </TabControl>
+</Window>

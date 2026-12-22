@@ -1,4 +1,10 @@
 <Solution>
+  <Folder Name="/submodules/" />
+  <Folder Name="/submodules/MwCommonTools/">
+    <Project Path="submodules/MwCommonTools/MwCommonTools/MwCommonTools.csproj" />
+    <Project Path="submodules/MwCommonTools/MwCommonTools.Devices/MwCommonTools.Devices.csproj" />
+    <Project Path="submodules/MwCommonTools/MwCommonTools.Simulator/MwCommonTools.Simulator.csproj" />
+  </Folder>
   <Folder Name="/ソリューション項目/" />
   <Folder Name="/ソリューション項目/Docs/">
     <File Path="Directory.Build.props" />
@@ -11,9 +17,11 @@
     <File Path="Docs/補正値書込_検討.md" />
     <File Path="Docs/軸比補正・放射パターン・ビーム走査_入力項目.md" />
   </Folder>
+  <Project Path="AntennaControlUnit.Devices/AntennaControlUnit.Devices.csproj" />
+  <Project Path="AntennaControlUnit.Simulator/AntennaControlUnit.Simulator.csproj" />
+  <Project Path="AntennaControlUnit.Tests/AntennaControlUnit.Tests.csproj" />
   <Project Path="AntennaControlUnit/AntennaControlUnit.csproj" />
   <Project Path="SetupAntennaControlUnit/SetupAntennaControlUnit.vdproj" Type="Installer">
     <Build />
   </Project>
-  <Project Path="submodules/MwCommonTools/MwCommonTools/MwCommonTools.csproj" />
 </Solution>

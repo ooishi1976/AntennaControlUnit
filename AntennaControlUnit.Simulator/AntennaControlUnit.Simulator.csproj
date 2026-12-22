@@ -1,0 +1,14 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- 実機の代わりに、アプリと通信するシミュレータアプリ -->
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <UseWPF>true</UseWPF>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\submodules\MwCommonTools\MwCommonTools.Simulator\MwCommonTools.Simulator.csproj" />
+  </ItemGroup>
+
+</Project>

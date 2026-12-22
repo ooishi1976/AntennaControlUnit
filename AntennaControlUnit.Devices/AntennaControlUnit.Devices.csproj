@@ -1,0 +1,9 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- VNA、ACU と直接やり取りする層(Controller)。画面を持たないため、WPF は使わない -->
+
+  <ItemGroup>
+    <ProjectReference Include="..\submodules\MwCommonTools\MwCommonTools.Devices\MwCommonTools.Devices.csproj" />
+  </ItemGroup>
+
+</Project>

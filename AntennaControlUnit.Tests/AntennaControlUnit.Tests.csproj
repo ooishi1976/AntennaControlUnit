@@ -1,0 +1,26 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <IsPackable>false</IsPackable>
+    <!-- xUnit v3 は、テストプロジェクトが実行ファイルになる -->
+    <OutputType>Exe</OutputType>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="coverlet.collector" Version="10.1.1" />
+    <PackageReference Include="Microsoft.NET.Test.Sdk" Version="18.13.0" />
+    <PackageReference Include="xunit.v3" Version="4.0.4" />
+    <PackageReference Include="xunit.runner.visualstudio" Version="4.0.2" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Using Include="Xunit" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\AntennaControlUnit.Devices\AntennaControlUnit.Devices.csproj" />
+    <!-- シミュレータの、VNA の模擬(Protocol)を、画面なしで確かめるため -->
+    <ProjectReference Include="..\AntennaControlUnit.Simulator\AntennaControlUnit.Simulator.csproj" />
+  </ItemGroup>
+
+</Project>
