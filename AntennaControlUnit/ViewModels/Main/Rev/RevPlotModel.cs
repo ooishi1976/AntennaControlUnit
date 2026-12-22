@@ -50,7 +50,7 @@ public class RevPlotModel
             states.Select(n => $"{n}回\n{(n - 1) * 11.25:0.##}°").ToArray());
         plot.Axes.Bottom.MinimumSize = 60;
         plot.XLabel("位相状態(回数、角度)");
-        plot.YLabel("透過係数レベル S21 [dB]");
+        plot.YLabel("透過係数レベル [dB]");
         plot.Axes.AutoScale();
         plot.Axes.SetLimitsX(-5, 365);
         // 日本語が出るフォントをPCから探して指定する(Meiryoを名前で指定すると、日本語が四角になる)。
