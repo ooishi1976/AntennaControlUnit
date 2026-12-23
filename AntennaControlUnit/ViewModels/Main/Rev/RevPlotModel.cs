@@ -18,6 +18,9 @@ public class RevPlotModel
     /// </summary>
     public RevPlotModel()
     {
+        // 拡大や移動のたびに描き直されるので、その前に目盛りを決める。
+        // RenderStartingは目盛りの計算より後に呼ばれ、間に合わない
+        Control.Plot.RenderManager.PreRenderLock += (_, _) => UpdateAngleTicks();
         Draw(null);
     }
 
@@ -43,19 +46,26 @@ public class RevPlotModel
             plot.ShowLegend();
         }
 
-        // 横軸は、位相状態の回数と角度を併記する
-        var states = new[] { 1, 5, 9, 13, 17, 21, 25, 29, 32 };
-        plot.Axes.Bottom.TickGenerator = new ScottPlot.TickGenerators.NumericManual(
-            states.Select(n => (n - 1) * 11.25).ToArray(),
-            states.Select(n => $"{n}回\n{(n - 1) * 11.25:0.##}°").ToArray());
-        plot.Axes.Bottom.MinimumSize = 60;
-        plot.XLabel("位相状態(回数、角度)");
+        plot.XLabel("位相 [deg]");
         plot.YLabel("透過係数レベル [dB]");
         plot.Axes.AutoScale();
         plot.Axes.SetLimitsX(-5, 365);
         // 日本語が出るフォントをPCから探して指定する(Meiryoを名前で指定すると、日本語が四角になる)。
         // 指定した時点にある文字に効くため、内容を作った後に呼ぶ
-        plot.Font.Set(ScottPlot.Fonts.Detect("位相状態"));
+        plot.Font.Set(ScottPlot.Fonts.Detect("位相"));
         Control.Refresh();
+    }
+
+    /// <summary>
+    /// 横軸の目盛りを決める。全体(0～360°)を見ているときは45°刻みにする。
+    /// 拡大や縮小をしたときは、見えている幅に合わせて自動で決める(45°刻みのままでは、数字が消えたり重なったりする)。
+    /// </summary>
+    private void UpdateAngleTicks()
+    {
+        var axes = Control.Plot.Axes;
+        var isWholeView = axes.GetLimits().HorizontalSpan is > 180 and < 450;
+        axes.Bottom.TickGenerator = isWholeView
+            ? new ScottPlot.TickGenerators.NumericFixedInterval(45)
+            : new ScottPlot.TickGenerators.NumericAutomatic();
     }
 }
