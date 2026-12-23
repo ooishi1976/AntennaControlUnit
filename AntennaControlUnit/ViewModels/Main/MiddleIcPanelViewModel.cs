@@ -66,7 +66,6 @@ public partial class MiddleIcPanelViewModel : ObservableObject
     /// 一括で指定する利得[dB]
     /// </summary>
     [ObservableProperty]
-    [NotifyPropertyChangedFor(nameof(Summary))]
     public partial decimal CommonGain { get; set; } = 0.0M;
 
     /// <summary>
@@ -95,7 +94,7 @@ public partial class MiddleIcPanelViewModel : ObservableObject
     }
 
     /// <summary>
-    /// 枠を畳んだときに見せる要約
+    /// 枠を畳んだときに見せる要約。利得は画面で隠しているため、入れない
     /// </summary>
     public string Summary
     {
@@ -104,7 +103,7 @@ public partial class MiddleIcPanelViewModel : ObservableObject
             var settingTypeName = SettingType.Name();
 
             return SettingType == MiddleIcSettingTypes.Common
-                ? $"{settingTypeName}  利得 {CommonGain} dB / 位相 {CommonPhase}°"
+                ? $"{settingTypeName}  位相 {CommonPhase}°"
                 : $"{settingTypeName}  {PortValues.Count} port";
         }
     }

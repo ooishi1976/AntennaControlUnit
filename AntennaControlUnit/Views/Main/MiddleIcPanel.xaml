@@ -30,7 +30,8 @@
             </Style>
         </ResourceDictionary>
     </UserControl.Resources>
-    <!-- 指定する場所は仕様に無いため、顧客に確認するための仮の画面 -->
+    <!-- 指定する場所は仕様に無いため、顧客に確認するための仮の画面。
+         利得は、G01でユーザが指定するかが決まっていないため、隠しておく(要ると決まったら、VisibilityのCollapsedを外す) -->
     <controls:CollapsibleGroupBox Header="Middle IC設定" Style="{StaticResource CollapsibleGroupBoxStyle}"
                                  IsExpanded="{Binding IsExpanded}">
         <controls:CollapsibleGroupBox.CollapsedContent>
@@ -73,13 +74,14 @@
                     <RowDefinition Height="Auto" />
                 </Grid.RowDefinitions>
 
-                <TextBlock Grid.Row="0" Grid.Column="0" Text="利得" />
+                <TextBlock Grid.Row="0" Grid.Column="0" Text="利得" Visibility="Collapsed" />
                 <materialDesign:DecimalUpDown Style="{StaticResource SpacedDecimalUpDown}" Grid.Row="0" Grid.Column="1"
                                               Value="{Binding CommonGain}"
                                               Minimum="0"
                                               Maximum="{x:Static models:MiddleIcPanelViewModel.GainMax}"
-                                              ValueStep="{x:Static models:MiddleIcPanelViewModel.GainStep}" />
-                <TextBlock Grid.Row="0" Grid.Column="2" Text="dB" />
+                                              ValueStep="{x:Static models:MiddleIcPanelViewModel.GainStep}"
+                                              Visibility="Collapsed" />
+                <TextBlock Grid.Row="0" Grid.Column="2" Text="dB" Visibility="Collapsed" />
 
                 <TextBlock Grid.Row="1" Grid.Column="0" Text="位相" />
                 <materialDesign:DecimalUpDown Style="{StaticResource SpacedDecimalUpDown}" Grid.Row="1" Grid.Column="1"
@@ -122,7 +124,7 @@
                         <DataGridTextColumn Header="port" Width="60" IsReadOnly="True"
                                             Binding="{Binding Port}"
                                             ElementStyle="{StaticResource NumberCellText}" />
-                        <DataGridTextColumn Header="利得(dB)" Width="*"
+                        <DataGridTextColumn Header="利得(dB)" Width="*" Visibility="Collapsed"
                                             Binding="{Binding Gain}"
                                             ElementStyle="{StaticResource NumberCellText}"
                                             EditingElementStyle="{StaticResource NumberCellEditor}" />
