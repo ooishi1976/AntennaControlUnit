@@ -42,14 +42,16 @@
                   ItemsSource="{Binding ModuleKindItems}"
                   SelectedValue="{Binding SelectedKind}"
                   SelectedValuePath="Key"
-                  DisplayMemberPath="Value" />
+                  DisplayMemberPath="Value"
+                  IsHitTestVisible="False" Focusable="False" />
 
         <TextBlock Grid.Row="1" Grid.Column="0" Text="系統" />
         <ComboBox Grid.Row="1" Grid.Column="1"
                   ItemsSource="{Binding ModuleGroupItems}"
                   SelectedValue="{Binding SelectedGroup}"
                   SelectedValuePath="Key"
-                  DisplayMemberPath="Value" />
+                  DisplayMemberPath="Value"
+                  IsHitTestVisible="False" Focusable="False" />
 
         <TextBlock Grid.Row="0" Grid.Column="3" Text="RF-IC 電源" />
         <ToggleButton Grid.Row="0" Grid.Column="4" IsChecked="{Binding IsRfIcPowerOn}"
