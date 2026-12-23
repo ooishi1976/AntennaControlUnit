@@ -7,7 +7,7 @@
 		<Copyright>Copyright Microwave Factory 2027</Copyright>
 		<TargetFramework>net10.0-windows10.0.22000.0</TargetFramework>
 		<Product>AntennaControlUnit</Product>
-		<VersionPrefix>0.1.0.0</VersionPrefix>
+		<VersionPrefix>0.1.1.0</VersionPrefix>
 		<VersionSuffix></VersionSuffix>
 		<WarningLevel>6</WarningLevel>
 		<IncludeSourceRevisionInInformationalVersion>false</IncludeSourceRevisionInInformationalVersion>

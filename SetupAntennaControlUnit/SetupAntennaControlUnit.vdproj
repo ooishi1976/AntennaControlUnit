@@ -172,15 +172,15 @@
         {
         "Name" = "8:Microsoft Visual Studio"
         "ProductName" = "8:AntennaControlUnit"
-        "ProductCode" = "8:{51324B85-D82C-4EAB-8211-3F6B9AF7D195}"
-        "PackageCode" = "8:{16FCC40B-BDE2-40B1-94FF-29D98A7B6685}"
+        "ProductCode" = "8:{91AA8782-C9FD-4C15-8271-EBB6DBFBAE73}"
+        "PackageCode" = "8:{E70FA5CB-E4E9-4295-9B5D-A61E00E07761}"
         "UpgradeCode" = "8:{AED92A52-F6DE-4D61-BCBE-6E2A14908952}"
         "AspNetVersion" = "8:4.0.30319.0"
         "RestartWWWService" = "11:FALSE"
         "RemovePreviousVersions" = "11:TRUE"
         "DetectNewerInstalledVersion" = "11:TRUE"
         "InstallAllUsers" = "11:FALSE"
-        "ProductVersion" = "8:0.1.0"
+        "ProductVersion" = "8:0.1.1"
         "Manufacturer" = "8:Microwave Factory"
         "ARPHELPTELEPHONE" = "8:"
         "ARPHELPLINK" = "8:"
@@ -708,7 +708,7 @@
         {
             "{5259A561-127C-4D43-A0A1-72F10C7B3BF8}:_C66B12EFEE0543F996692D5DA687FB2D"
             {
-            "SourcePath" = "8:..\\AntennaControlUnit\\obj\\Release\\net10.0-windows10.0.22000.0\\apphost.exe"
+            "SourcePath" = "8:..\\AntennaControlUnit\\obj\\Release\\net10.0-windows10.0.22000.0\\win-x64\\apphost.exe"
             "TargetName" = "8:"
             "Tag" = "8:"
             "Folder" = "8:_ADB49340BF3F47E7B6C94ACA27FB41CE"
