@@ -18,7 +18,12 @@ public enum RunningKinds
     /// <summary>
     /// 書込み。補正値書込、REV結果のDUT書込
     /// </summary>
-    Write = 2
+    Write = 2,
+
+    /// <summary>
+    /// 偏波の切替
+    /// </summary>
+    PolarizationSwitch = 3
 }
 
 public static class RunningKindsExtensions
@@ -32,6 +37,20 @@ public static class RunningKindsExtensions
         {
             RunningKinds.Test => "試験を実行中です。",
             RunningKinds.Write => "書き込み中です。",
+            RunningKinds.PolarizationSwitch => "偏波を切り替え中です。",
+            _ => string.Empty
+        };
+    }
+
+    /// <summary>
+    /// 実行中にアプリを閉じようとしたときに、どうすればよいかを知らせる文
+    /// </summary>
+    public static string CloseGuide(this RunningKinds kind)
+    {
+        return kind switch
+        {
+            RunningKinds.Test or RunningKinds.Write => "中断してから終了してください。",
+            RunningKinds.PolarizationSwitch => "終わるまでお待ちください。",
             _ => string.Empty
         };
     }

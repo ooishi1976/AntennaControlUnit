@@ -229,7 +229,7 @@ public partial class MainPanelViewModel : AbstractMainPanelViewModel
         if (AppStatus.IsBusy)
         {
             ContentService.ShowMessage(
-                $"{AppStatus.RunningKind.Message()}\n中断してから終了してください。",
+                $"{AppStatus.RunningKind.Message()}\n{AppStatus.RunningKind.CloseGuide()}",
                 title: AppStatus.WindowTitle,
                 type: MessageDialogTypes.OK,
                 status: MessageStatusTypes.Warning);

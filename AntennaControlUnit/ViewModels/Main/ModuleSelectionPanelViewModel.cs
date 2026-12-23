@@ -1,6 +1,8 @@
 ﻿using System.Collections.Generic;
+using System.Threading.Tasks;
 using AntennaControlUnit.Enums;
 using CommunityToolkit.Mvvm.ComponentModel;
+using CommunityToolkit.Mvvm.Input;
 
 namespace AntennaControlUnit.ViewModels.Main;
 
@@ -9,6 +11,24 @@ namespace AntennaControlUnit.ViewModels.Main;
 /// </summary>
 public partial class ModuleSelectionPanelViewModel : ObservableObject
 {
+    /// <summary>
+    /// 偏波の切替にかかる時間[ms]。モックの仮の値
+    /// </summary>
+    private const int SwitchPolarizationDelayMs = 5000;
+
+    /// <summary>
+    /// アプリ全体の状態。偏波の切替中を知らせる
+    /// </summary>
+    private readonly AppStatusModel appStatus;
+
+    /// <summary>
+    /// コンストラクタ
+    /// </summary>
+    public ModuleSelectionPanelViewModel(AppStatusModel appStatus)
+    {
+        this.appStatus = appStatus;
+    }
+
     /// <summary>
     /// モジュール種類の選択肢
     /// </summary>
@@ -56,7 +76,7 @@ public partial class ModuleSelectionPanelViewModel : ObservableObject
     };
 
     /// <summary>
-    /// 種類ごとの偏波。送信と受信を個別に切り替えるため、種類ごとに覚えておく(要求機能 6-5)
+    /// 種類ごとに選んでいる偏波。送信と受信を個別に切り替えるため、種類ごとに覚えておく(要求機能 6-5)
     /// </summary>
     private readonly Dictionary<ModuleKinds, PolarizationTypes> polarizations = new()
     {
@@ -67,8 +87,7 @@ public partial class ModuleSelectionPanelViewModel : ObservableObject
     };
 
     /// <summary>
-    /// 選んでいる種類の偏波。ビーム走査の位相の計算にも使う。
-    /// 通信仕様が未定のため、モックでは選択を覚えるだけで、装置には送らない
+    /// 選んでいる種類の偏波。選ぶだけでは切り替わらず、切替の操作で装置に入れる
     /// </summary>
     public PolarizationTypes SelectedPolarization
     {
@@ -78,6 +97,36 @@ public partial class ModuleSelectionPanelViewModel : ObservableObject
             polarizations[SelectedKind] = value;
             OnPropertyChanged();
         }
+    }
+
+    /// <summary>
+    /// 偏波の切替中か。終わるまで、試験などの操作をできなくする
+    /// </summary>
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(SwitchingPolarizationText))]
+    public partial bool IsSwitchingPolarization { get; set; } = false;
+
+    partial void OnIsSwitchingPolarizationChanged(bool value)
+    {
+        appStatus.RunningKind = value ? RunningKinds.PolarizationSwitch : RunningKinds.None;
+    }
+
+    /// <summary>
+    /// 偏波の切替中に出す文
+    /// </summary>
+    public string SwitchingPolarizationText => $"偏波を{SelectedPolarization.Name()}に切り替えています";
+
+    /// <summary>
+    /// 選んでいる偏波に切り替える。同じ偏波を、もう一度入れ直すこともできる。
+    /// 切替の方法と時間が未定のため、モックでは装置に送らず、一定の時間のあと、切り替わったものとして扱う。
+    /// 途中で止めると、一部のportだけ切り替わった状態になりうるため、中断は用意しない
+    /// </summary>
+    [RelayCommand]
+    private async Task SwitchPolarizationAsync()
+    {
+        IsSwitchingPolarization = true;
+        await Task.Delay(SwitchPolarizationDelayMs);
+        IsSwitchingPolarization = false;
     }
 
     /// <summary>

@@ -14,6 +14,7 @@
             <ResourceDictionary.MergedDictionaries>
                 <ResourceDictionary Source="/Styles/CommonResources.xaml" />
             </ResourceDictionary.MergedDictionaries>
+            <BooleanToVisibilityConverter x:Key="BooleanToVisibilityConverter" />
         </ResourceDictionary>
     </UserControl.Resources>
     <DockPanel LastChildFill="True">
@@ -22,7 +23,7 @@
                 <ColumnDefinition Width="auto" />
                 <ColumnDefinition />
             </Grid.ColumnDefinitions>
-            <!-- 種類・系統とRF-ICの操作は、試験や書込みの実行中は押せない -->
+            <!-- 種類・系統とRF-ICの操作は、試験や書込みの実行中と、偏波の切替中は押せない -->
             <materialDesign:Card Grid.Row="0" Grid.Column="0" Style="{StaticResource GroupCardStyle}" Padding="3, 3, 10, 3"
                                  IsEnabled="{Binding AppStatus.IsIdle}">
                 <views:ModuleSelectionPanel DataContext="{Binding ModuleSelectionPanelViewModel}" />
@@ -31,6 +32,34 @@
                 <views:RfIcStatusPanel DataContext="{Binding RfIcStatusPanelViewModel}" />
             </materialDesign:Card>
         </Grid>
-        <views:MainTestPanel DataContext="{Binding }" />
+        <Grid>
+            <!-- 偏波の切替中は、試験を操作できなくする -->
+            <Grid>
+                <Grid.Style>
+                    <Style TargetType="Grid">
+                        <Style.Triggers>
+                            <DataTrigger Binding="{Binding ModuleSelectionPanelViewModel.IsSwitchingPolarization}" Value="True">
+                                <Setter Property="IsEnabled" Value="False" />
+                            </DataTrigger>
+                        </Style.Triggers>
+                    </Style>
+                </Grid.Style>
+                <views:MainTestPanel DataContext="{Binding }" />
+            </Grid>
+            <!-- 切替中の表示。終わるまでの時間が分からないため、回り続ける円にする -->
+            <Grid Background="#B0FFFFFF"
+                  DataContext="{Binding ModuleSelectionPanelViewModel}"
+                  Visibility="{Binding IsSwitchingPolarization, Converter={StaticResource BooleanToVisibilityConverter}}">
+                <StackPanel VerticalAlignment="Center">
+                    <Viewbox Width="120" Height="120">
+                        <ProgressBar Width="40" Height="40"
+                                     Style="{StaticResource MaterialDesignCircularProgressBar}"
+                                     IsIndeterminate="{Binding IsSwitchingPolarization, Mode=OneWay}" />
+                    </Viewbox>
+                    <TextBlock HorizontalAlignment="Center" Margin="0,12,0,0"
+                               Style="{StaticResource GroupHeaderTextBlock}" Text="{Binding SwitchingPolarizationText}" />
+                </StackPanel>
+            </Grid>
+        </Grid>
     </DockPanel>
 </UserControl>

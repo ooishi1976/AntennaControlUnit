@@ -31,6 +31,7 @@
             <ColumnDefinition Width="12" />
             <ColumnDefinition Width="Auto" />
             <ColumnDefinition Width="Auto" />
+            <ColumnDefinition Width="Auto" />
         </Grid.ColumnDefinitions>
         <Grid.RowDefinitions>
             <RowDefinition Height="Auto" />
@@ -62,7 +63,8 @@
         <ToggleButton Grid.Row="1" Grid.Column="4" IsChecked="{Binding IsRfIcRfOutputOn}"
                       IsEnabled="{Binding IsRfIcPowerOn}" />
 
-        <!-- 偏波はKa帯だけ。X帯のときも、幅が変わらないように、消さずに押せなくする -->
+        <!-- 偏波は、選んでから「切替」を押すと切り替わる。
+             Ka帯だけにあり、X帯のときも、幅が変わらないように、消さずに押せなくする -->
         <TextBlock Grid.Row="1" Grid.Column="6" Text="偏波" />
         <ListBox Grid.Row="1" Grid.Column="7" VerticalAlignment="Center"
                  Style="{StaticResource CommonSegmentedListBox}"
@@ -71,5 +73,9 @@
                  SelectedValuePath="Key"
                  DisplayMemberPath="Value"
                  IsEnabled="{Binding IsKaBand}" />
+        <Button Grid.Row="1" Grid.Column="8" MinWidth="0" Margin="6,0,3,0" VerticalAlignment="Center"
+                Style="{StaticResource CommonButton}"
+                Content="切替" Command="{Binding SwitchPolarizationCommand}"
+                IsEnabled="{Binding IsKaBand}" />
     </Grid>
 </UserControl>
