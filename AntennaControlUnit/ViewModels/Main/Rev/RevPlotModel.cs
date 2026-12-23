@@ -124,8 +124,8 @@ public class RevPlotModel
                 pointLabel.LabelAlignment = isRightHalf ? ScottPlot.Alignment.MiddleRight : ScottPlot.Alignment.MiddleLeft;
                 pointLabel.OffsetX = isRightHalf ? -12 : 12;
                 pointLabel.Location = nearest.Coordinates;
-                // 値は右、単位は左にそろうように、文字数を空白でそろえる
-                pointLabel.LabelText = $"{nearest.X,6:0.00} deg\n{nearest.Y,6:0.00} dB ";
+                // 2行の小数点がそろうように、文字数を空白でそろえる
+                pointLabel.LabelText = $"{nearest.X,6:0.00}°  \n{nearest.Y,6:0.00} dB";
                 pointLabel.IsVisible = true;
                 Control.Refresh();
             }
